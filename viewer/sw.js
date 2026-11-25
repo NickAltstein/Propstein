@@ -1,5 +1,5 @@
 // PropStein Service Worker (offline shell only; market data always fails closed)
-const CACHE_NAME = 'propstein-v292-main-line-spread-gate';
+const CACHE_NAME = 'propstein-v295-mlb-league-logo';
 const STATIC_ASSETS = [
   '/tokens.css?v=2026_v1',
   '/index.html',
@@ -7,9 +7,9 @@ const STATIC_ASSETS = [
   '/app.js',
   '/style.css?v=2026_v267',
   '/feed-status.css?v=2026_v260',
-  '/app.js?v=2026_v288',
+  '/app.js?v=2026_v291',
   '/design-system.css?v=2026_v231',
-  '/terminal-ui.css?v=2026_v279',
+  '/terminal-ui.css?v=2026_v281',
   '/js/market-status.js?v=2026_v5',
   '/js/price-state.js?v=2026_v2',
   '/js/instrument-panel.js?v=2026_v1',
@@ -30,6 +30,7 @@ const STATIC_ASSETS = [
   '/check/check.js?v=2026_v283',
   '/r/ticket-core.js?v=2026_v284',
   '/t/ticket.js?v=2026_v284',
+  '/league-logos/mlb.png',
   '/league-logos/nba.png',
   '/league-logos/nfl.png',
   '/league-logos/ufc.svg',
