@@ -53,10 +53,23 @@ and Kalshi NBA rows are from `data/close_quality_captures.jsonl` (Nov 19 to 26).
 |---|---|---|---|---|---|---|---|
 | Kalshi NFL props, all rungs | 2 | 672 | 672 (100%) | 99.6% | 97.2% | **653 (97.2%)** | 100% |
 | Kalshi NFL props, main line per player and stat | 2 | 102 | 102 | 100% | 100% | **102 (100%)** | 100% |
+| **Sunday Nov 29, 1 PM ET slate, all rungs** | 6 | 1,858 | 1,824 (98.2%) | 97.3% | 95.1% | **1,701 (91.6%; 93.3% of closes)** | 98.0% of markets |
+| Sunday Nov 29, main line per player and stat | 6 | 279 | 279 | 99.6% | 99.3% | **276 (98.9%)** | 100% |
 | PHI@DAL alone | 1 | 335 | 335 | 99.4% | 96.4% | 323 (96.4%) | 100% |
 | KC@BUF alone | 1 | 337 | 337 | 99.7% | 97.9% | 330 (97.9%) | 100% |
 | Polymarket NFL (registered today) | 12 | 564 | 244 | 16.0% | 49.2% | **21 (3.7% of markets; 8.6% of closes)** | 38.3% of markets |
 | Kalshi NBA (for reference) | 45 | 632 | 416 | 96.9% | 93.5% | 380 (60.1%; 91.3% of closes) | 64.7% of markets |
+
+**Sunday slate (the §4 condition).** The six 1 PM ET games on 2026-11-29
+(start 18:00Z, T-5 closes captured 17:46 to 17:55Z) survive per game at:
+ATL@MIN 98.5% (261 of 265), NYJ@MIA 94.7%, TEN@JAX 94.9%, BAL@HOU 93.0%,
+NYG@IND 86.3% and NO@CIN 83.2% (282 of 339). Median T-5 spread is 1pp. The 34
+markets with no fresh close count as non-survivors. The four later games
+(NE@LAC, SEA@SF, WAS@ARI, LV@CLE) were captured, but the captures file passed
+GitHub's 100 MB limit, so those pushes were refused and that data is lost.
+They are not in the sample. The six games are a regular Sunday slate of
+non-marquee games, and every one clears the more-than-50% rule by a wide
+margin.
 
 Median T-5 spread is 1pp on Kalshi NFL against 9pp on Polymarket NFL. The 19
 Kalshi NFL markets that fail are deep tails and fringe players (for example
@@ -86,14 +99,15 @@ floors do.
 
 ## 4. Change (if approved)
 
-Kalshi clears the rule: 97.2% of measured Kalshi NFL prop markets survive,
-against 3.7% for Polymarket. The draft therefore registers Kalshi for NFL.
+Kalshi clears the rule: 97.2% of measured Kalshi NFL prop markets survive on
+Thanksgiving, and 91.6% on the Sunday Nov 29 1 PM ET slate (six games, 1,858
+markets), against 3.7% for Polymarket. The draft therefore registers Kalshi for
+NFL.
 
-The sample is two Thanksgiving games, so the recommended condition is: **the
-effective date is set only after one regular Sunday slate's closes are
-measured the same way and most markets survive.** If a Sunday slate does not
-clear the rule, NFL stays out rather than getting a thin close source, and this
-draft is withdrawn.
+The condition set in the first draft, that **the effective date is set only
+after one regular Sunday slate's closes are measured the same way and most
+markets survive**, is met by the Nov 29 measurement. The effective date is
+still not set: that waits on approval of this draft and the open items in §5.
 
 `docs/EDGE_GATE.md` §3, NFL column, for signals registered on or after the
 effective timestamp:
@@ -117,8 +131,9 @@ classes).
 ## 5. Open items for review
 
 1. Confirm what the 115% check is (§3).
-2. Sample size: two Thanksgiving games (672 markets, 102 main lines). The
-   Sunday-slate condition in §4 covers this.
+2. Sample size: two Thanksgiving games (672 markets) plus six Sunday 1 PM ET
+   games (1,858 markets), 8 games and 2,530 markets in all. No late-afternoon
+   or night Sunday game is in the sample (§3).
 3. Whether a source switch inside the current NFL attempt counts as a new
    attempt under §1 ("maximum two prospective attempts"; a second attempt must
    be registered before new observations).
