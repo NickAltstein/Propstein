@@ -1,13 +1,13 @@
 {
   "feed_status": "LIVE_POLYMARKET_CLOB_RECEIPTED",
-  "updated_at": "2026-11-30T04:46:21.176464Z",
+  "updated_at": "2026-11-30T05:01:21.007520Z",
   "quotes": [
     {
-      "quote_id": "pm_152287431b5f58c3",
+      "quote_id": "pm_3b7d1b7ca25b1a15",
       "provider_quote_id": "7361520",
-      "receipt_id": "pm_152287431b5f58c3",
+      "receipt_id": "pm_3b7d1b7ca25b1a15",
       "source_url": "https://polymarket.com/market/nfl-car-tb-2026-12-01-recyd-emeka-egbuka-19pt5",
-      "content_hash": "152287431b5f58c39a11ab6b9a5d9f2159a939fd6f176683d7ba476c857133fc",
+      "content_hash": "3b7d1b7ca25b1a15a3605a6c299535a9c7eebb709aaf4f8e5ee32b9e66cd2ab1",
       "book": "Polymarket",
       "player_id": "00-0040129",
       "player_name": "Emeka Egbuka",
@@ -18,16 +18,16 @@
       "market": "receiving_yards",
       "line": 19.5,
       "fair_line": 42.5,
-      "over_odds": -335,
+      "over_odds": -355,
       "under_odds": 163,
-      "observed_at": "2026-11-30T04:46:21.176464+00:00",
+      "observed_at": "2026-11-30T05:01:21.007520+00:00",
       "source": "https://clob.polymarket.com",
       "liquidity_usd": 35.72,
       "over_token_id": "71739598559220329086212309960105554318920774908040799224166411840719765538777",
       "under_token_id": "84052251056945603581050253085794265673821309651339789943093821483416338299111",
-      "over_ask_price": 0.77,
+      "over_ask_price": 0.78,
       "under_ask_price": 0.38,
-      "over_ask_depth_usd": 59.29,
+      "over_ask_depth_usd": 468.0,
       "under_ask_depth_usd": 35.72,
       "event_title": "Panthers vs. Buccaneers - Player Props",
       "end_date": "2026-12-01T01:15:00Z",
@@ -35,9 +35,9 @@
         "is_qualified": true,
         "status": "OBSERVED",
         "best_side": "OVER",
-        "prob_edge": 0.1736,
-        "break_even_adv": 0.1734,
-        "expected_return": 0.2252,
+        "prob_edge": 0.1636,
+        "break_even_adv": 0.1633,
+        "expected_return": 0.2093,
         "actionable_stake": 0.0,
         "catalyst": "none",
         "injury_context": "",
@@ -45,7 +45,7 @@
       },
       "verification_engine": "verification.v1",
       "verification_status": "OBSERVED",
-      "verification_receipt_id": "pmr_bf0590e42b08b922",
+      "verification_receipt_id": "pmr_7b907edff45d39e9",
       "verification_clauses": [
         {
           "clause_id": "V1_receipt",
@@ -72,154 +72,8 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-11-30T04:46:21.170293+00:00",
-      "quoted_at": "2026-11-30T04:46:21.176464+00:00"
-    },
-    {
-      "quote_id": "pm_482b921408b2be34",
-      "provider_quote_id": "7361528",
-      "receipt_id": "pm_482b921408b2be34",
-      "source_url": "https://polymarket.com/market/nfl-car-tb-2026-12-01-recyd-john-metchie-iii-19pt5",
-      "content_hash": "482b921408b2be34ed176036c4a7d0248237979cdc4d10ae17f20c1323eb4805",
-      "book": "Polymarket",
-      "player_id": "00-0037614",
-      "player_name": "John Metchie III",
-      "team": "CAR",
-      "opponent": "TB",
-      "game_id": "2026_12_CAR_TB",
-      "position": "WR",
-      "market": "receiving_yards",
-      "line": 19.5,
-      "fair_line": 15.0,
-      "over_odds": 285,
-      "under_odds": -426,
-      "observed_at": "2026-11-30T04:46:21.176465+00:00",
-      "source": "https://clob.polymarket.com",
-      "liquidity_usd": 45.36,
-      "over_token_id": "61519439336536720235295971807863221287871489721850432631168431673587494286265",
-      "under_token_id": "102577606445341510032604071567886436820456575169516813067760905411923755518146",
-      "over_ask_price": 0.26,
-      "under_ask_price": 0.81,
-      "over_ask_depth_usd": 251.16,
-      "under_ask_depth_usd": 45.36,
-      "event_title": "Panthers vs. Buccaneers - Player Props",
-      "end_date": "2026-12-01T01:15:00Z",
-      "evaluation": {
-        "is_qualified": true,
-        "status": "OBSERVED",
-        "best_side": "OVER",
-        "prob_edge": 0.2625,
-        "break_even_adv": 0.2628,
-        "expected_return": 1.0118,
-        "actionable_stake": 0.0,
-        "catalyst": "none",
-        "injury_context": "",
-        "method": "normal-approximation (see viewer line simulator)"
-      },
-      "verification_engine": "verification.v1",
-      "verification_status": "OBSERVED",
-      "verification_receipt_id": "pmr_04df1d90a02ea674",
-      "verification_clauses": [
-        {
-          "clause_id": "V1_receipt",
-          "description": "receipt log match for (market, book, payload hash)",
-          "operator": "==",
-          "actual": "receipt_found",
-          "threshold": "receipt_found",
-          "passed": true
-        },
-        {
-          "clause_id": "V2_staleness",
-          "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
-          "operator": "<=",
-          "actual": 0.004,
-          "threshold": 90.0,
-          "passed": true
-        },
-        {
-          "clause_id": "V3_conflict",
-          "description": "sharp-book no-vig divergence (percentage points); None = uncheckable (fewer sharp quotes than min_sharp_books)",
-          "operator": "<=",
-          "actual": null,
-          "threshold": 5.0,
-          "passed": false
-        }
-      ],
-      "verification_checked_at": "2026-11-30T04:46:21.170293+00:00",
-      "quoted_at": "2026-11-30T04:46:21.176465+00:00"
-    },
-    {
-      "quote_id": "pm_127db1094bc60707",
-      "provider_quote_id": "7361590",
-      "receipt_id": "pm_127db1094bc60707",
-      "source_url": "https://polymarket.com/market/nfl-car-tb-2026-12-01-rec-emeka-egbuka-1pt5",
-      "content_hash": "127db1094bc60707b74215743e6c448a85b6fe80d498c94369a399c8384c0e7a",
-      "book": "Polymarket",
-      "player_id": "00-0040129",
-      "player_name": "Emeka Egbuka",
-      "team": "TB",
-      "opponent": "CAR",
-      "game_id": "2026_12_CAR_TB",
-      "position": "WR",
-      "market": "receptions",
-      "line": 1.5,
-      "fair_line": 3.5,
-      "over_odds": -733,
-      "under_odds": 285,
-      "observed_at": "2026-11-30T04:46:21.176466+00:00",
-      "source": "https://clob.polymarket.com",
-      "liquidity_usd": 16.12,
-      "over_token_id": "65563745387826453352592232282555437721502163787558601318081232259633060950294",
-      "under_token_id": "103954853694315621850844815050777280737304153347482000736049165762946199486997",
-      "over_ask_price": 0.88,
-      "under_ask_price": 0.26,
-      "over_ask_depth_usd": 83.6,
-      "under_ask_depth_usd": 16.12,
-      "event_title": "Panthers vs. Buccaneers - Player Props",
-      "end_date": "2026-12-01T01:15:00Z",
-      "evaluation": {
-        "is_qualified": false,
-        "status": "OBSERVED",
-        "best_side": "OVER",
-        "prob_edge": 0.0126,
-        "break_even_adv": 0.0127,
-        "expected_return": 0.0144,
-        "actionable_stake": 0.0,
-        "catalyst": "none",
-        "injury_context": "",
-        "method": "normal-approximation (see viewer line simulator)"
-      },
-      "verification_engine": "verification.v1",
-      "verification_status": "OBSERVED",
-      "verification_receipt_id": "pmr_7f5fd66a729c1e6d",
-      "verification_clauses": [
-        {
-          "clause_id": "V1_receipt",
-          "description": "receipt log match for (market, book, payload hash)",
-          "operator": "==",
-          "actual": "receipt_found",
-          "threshold": "receipt_found",
-          "passed": true
-        },
-        {
-          "clause_id": "V2_staleness",
-          "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
-          "operator": "<=",
-          "actual": 0.004,
-          "threshold": 90.0,
-          "passed": true
-        },
-        {
-          "clause_id": "V3_conflict",
-          "description": "sharp-book no-vig divergence (percentage points); None = uncheckable (fewer sharp quotes than min_sharp_books)",
-          "operator": "<=",
-          "actual": null,
-          "threshold": 5.0,
-          "passed": false
-        }
-      ],
-      "verification_checked_at": "2026-11-30T04:46:21.170293+00:00",
-      "quoted_at": "2026-11-30T04:46:21.176466+00:00"
+      "verification_checked_at": "2026-11-30T05:01:21.002480+00:00",
+      "quoted_at": "2026-11-30T05:01:21.007520+00:00"
     },
     {
       "quote_id": "pm_8f45eea7381fc430",
@@ -239,7 +93,7 @@
       "fair_line": 4.5,
       "over_odds": -104,
       "under_odds": -104,
-      "observed_at": "2026-11-30T04:46:21.176467+00:00",
+      "observed_at": "2026-11-30T05:01:21.007521+00:00",
       "source": "https://clob.polymarket.com",
       "liquidity_usd": 10.2,
       "over_token_id": "29505017261541849427993986257155254349167309029797689567161313460612810961830",
@@ -291,8 +145,8 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-11-30T04:46:21.170293+00:00",
-      "quoted_at": "2026-11-30T04:46:21.176467+00:00"
+      "verification_checked_at": "2026-11-30T05:01:21.002480+00:00",
+      "quoted_at": "2026-11-30T05:01:21.007521+00:00"
     },
     {
       "quote_id": "pm_b2f9c5d3fb5a62c7",
@@ -312,7 +166,7 @@
       "fair_line": 20.0,
       "over_odds": -108,
       "under_odds": -104,
-      "observed_at": "2026-11-30T04:46:21.176468+00:00",
+      "observed_at": "2026-11-30T05:01:21.007522+00:00",
       "source": "https://clob.polymarket.com",
       "liquidity_usd": 10.2,
       "over_token_id": "93093123814219744511205299674479831017588914991118107489868026155563131096062",
@@ -364,15 +218,15 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-11-30T04:46:21.170293+00:00",
-      "quoted_at": "2026-11-30T04:46:21.176468+00:00"
+      "verification_checked_at": "2026-11-30T05:01:21.002480+00:00",
+      "quoted_at": "2026-11-30T05:01:21.007522+00:00"
     }
   ],
-  "total_quotes": 5,
-  "polymarket_quotes_count": 5,
+  "total_quotes": 3,
+  "polymarket_quotes_count": 3,
   "verified_books_count": 0,
   "verified_quotes_count": 0,
-  "receipt_matched_quotes_count": 5,
+  "receipt_matched_quotes_count": 3,
   "slate": "2026-W12",
   "unverified_books": [
     "BetMGM",
@@ -389,6 +243,6 @@
     "Polymarket"
   ],
   "qualified_count": 0,
-  "polymarket_observed_at": "2026-11-30T04:46:21.176464+00:00",
+  "polymarket_observed_at": "2026-11-30T05:01:21.007520+00:00",
   "line_collisions_excluded_count": 0
 }
