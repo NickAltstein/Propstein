@@ -4,9 +4,9 @@
     "nba": {
       "last_success_at": "2026-11-29T23:22:08Z",
       "last_success_quotes": 138,
-      "last_error": "empty/zero-event response: 0 Kalshi quotes",
-      "last_error_at": "2026-11-29T23:22:08Z",
-      "last_attempt_at": "2026-11-29T23:22:08Z",
+      "last_error": "HTTP Error 429: Too Many Requests",
+      "last_error_at": "2026-11-30T02:20:50Z",
+      "last_attempt_at": "2026-11-30T02:20:50Z",
       "schedule": {
         "observed_at": "2026-11-29T23:22:08Z",
         "state": "pending",
@@ -23,38 +23,38 @@
       }
     },
     "nfl": {
-      "last_success_at": "2026-11-30T02:01:21Z",
-      "last_success_quotes": 42,
+      "last_success_at": "2026-11-30T02:20:53Z",
+      "last_success_quotes": 6,
       "last_error": "empty/zero-event response: 0 Polymarket quotes",
       "last_error_at": "2026-11-24T05:04:41Z",
-      "last_attempt_at": "2026-11-30T02:01:21Z",
+      "last_attempt_at": "2026-11-30T02:20:53Z",
       "schedule": {
         "observed_at": null,
         "state": null,
         "starts": []
       },
       "slate_state": {
-        "observed_at": "2026-11-30T02:01:21Z",
+        "observed_at": "2026-11-30T02:20:53Z",
         "state_since": "2026-11-24T21:01:28Z",
         "state": "OK",
-        "detail": "slate '2026_w12' has 65 priced row(s)",
+        "detail": "slate '2026_w12' has 33 priced row(s)",
         "slate_key": "2026_w12",
         "since": null,
         "alarm_after": null,
         "overdue": false,
         "exclusions": [],
-        "priced_rows": 65,
+        "priced_rows": 33,
         "markets": null
       },
       "line_collisions_excluded": 0,
       "fetch_counters": {
-        "observed_at": "2026-11-30T02:01:21Z",
+        "observed_at": "2026-11-30T02:20:53Z",
         "events": 3,
-        "matched": 42,
-        "skipped_low_liquidity": 74,
-        "skipped_off_slate": 14,
+        "matched": 6,
+        "skipped_low_liquidity": 79,
+        "skipped_off_slate": 126,
         "skipped_unparsed": 0,
-        "skipped_no_book": 149,
+        "skipped_no_book": 68,
         "unparsed_market_ids": [],
         "line_collisions_excluded": 0
       }
