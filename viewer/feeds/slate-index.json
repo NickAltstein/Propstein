@@ -1,10 +1,10 @@
 {
   "schema_version": "slate-index.v1",
-  "generated_at": "2026-11-30T23:57:21Z",
+  "generated_at": "2026-12-01T07:49:10Z",
   "source": "scripts/autopilot.py",
   "sports": {
     "nfl": {
-      "default_slate": "2026_w12",
+      "default_slate": null,
       "slates": {
         "2026_w1": {
           "season": 2026,
@@ -57,16 +57,16 @@
         "2026_w12": {
           "season": 2026,
           "week": 12,
-          "shortLabel": "W12 Live",
-          "state": "Upcoming slate \u00b7 Nov 25-30",
+          "shortLabel": "W12 Audit",
+          "state": "Historical audit \u00b7 Nov 25-30",
           "slate": "slate_2026_w12.json",
           "games": "games_2026_w12.json",
           "picks": "current_picks_2026_w12.json",
           "livePicks": null,
-          "injuries": "injuries_2026_w12.json",
-          "odds": "live_odds_feed.json",
+          "injuries": null,
+          "odds": null,
           "snapshots": "snapshots_2026_w12.json",
-          "historical": false,
+          "historical": true,
           "modelContextStatus": "AVAILABLE",
           "actionLocked": false
         },
@@ -121,7 +121,7 @@
       }
     },
     "nba": {
-      "default_slate": "2026-11-30",
+      "default_slate": "2026-12-01",
       "slates": {
         "2026-10-22": {
           "season": 2026,
@@ -542,13 +542,29 @@
         "2026-11-30": {
           "season": 2026,
           "date": "2026-11-30",
-          "shortLabel": "Nov 30 Slate",
-          "state": "Slate \u00b7 2026-11-30",
+          "shortLabel": "Nov 30 Audit",
+          "state": "Historical audit \u00b7 2026-11-30",
           "slate": "nba_slate_2026-11-30.json",
           "games": "nba_games_2026-11-30.json",
           "picks": null,
           "injuries": "nba_injuries_2026-11-30.json",
           "odds": "nba_odds_2026-11-30.json",
+          "snapshots": null,
+          "historical": true,
+          "timezone": "America/New_York",
+          "marketOnly": true,
+          "fixture": false
+        },
+        "2026-12-01": {
+          "season": 2026,
+          "date": "2026-12-01",
+          "shortLabel": "Dec 1 Slate",
+          "state": "Slate \u00b7 2026-12-01",
+          "slate": "nba_slate_2026-12-01.json",
+          "games": "nba_games_2026-12-01.json",
+          "picks": null,
+          "injuries": "nba_injuries_2026-12-01.json",
+          "odds": "nba_odds_2026-12-01.json",
           "snapshots": null,
           "historical": false,
           "timezone": "America/New_York",
