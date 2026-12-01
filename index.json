@@ -311,11 +311,17 @@
       "gap_minutes": 1391.87,
       "note": "dropped_tick_chain_continued",
       "to": "2026-12-01T00:58:42.848910+00:00"
+    },
+    {
+      "from": "2026-12-01T00:58:42.848910+00:00",
+      "gap_minutes": 130.27,
+      "note": "dropped_tick_chain_continued",
+      "to": "2026-12-01T03:08:59.122212+00:00"
     }
   ],
-  "last_record_hash": "10ed7956fd08953e60d67f06727ef3aa201c8c947e46a608f8a13457335cacab",
-  "last_record_id": "b92cf2723f68689ea4d0593f",
-  "last_tick_at": "2026-12-01T00:58:42.848910+00:00",
+  "last_record_hash": "685833cb8a0b32db31183eaee4531a308df18843c3308f9a570c165764881644",
+  "last_record_id": "0fc3f5022d01d76c991eb6df",
+  "last_tick_at": "2026-12-01T03:08:59.122212+00:00",
   "schema": "propwire.ladder_capture_index.v1",
   "ticks": [
     {
@@ -887,7 +893,17 @@
       "last_record_id": "b92cf2723f68689ea4d0593f",
       "record_count": 109,
       "sha256": "e9dccd78a410c0911f7e0770f13df31cdf246223874f269e9e4a8c235c984a86"
+    },
+    {
+      "captured_at": "2026-12-01T03:08:59.122212+00:00",
+      "file_name": "ticks/2026-12-01/tick_20261201T030859Z.jsonl.gz",
+      "first_prev_record_hash": "10ed7956fd08953e60d67f06727ef3aa201c8c947e46a608f8a13457335cacab",
+      "first_record_id": "cb99aa525cc97a7ecd4ee95f",
+      "last_record_hash": "685833cb8a0b32db31183eaee4531a308df18843c3308f9a570c165764881644",
+      "last_record_id": "0fc3f5022d01d76c991eb6df",
+      "record_count": 146,
+      "sha256": "2f9469db6c1e9dc5a5a4d4b96754ddfb012fe9d05ea5aaebd37a470f79184d1f"
     }
   ],
-  "total_records": 7022
+  "total_records": 7168
 }
