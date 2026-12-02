@@ -42,6 +42,9 @@ import { canonical, normalizeTokens, buildSandbox, loadApp, attachSyntheticQuote
  *      renders_cards_research_receptions.json) change; evaluations,
  *      projections, detail modal, ledger, breaker config, dom_access_log, and
  *      table renders stay byte-identical.
+ *  10. Detail edge consistency: the detail golden changes only where the hero,
+ *      probability comparison and simulator now use the same quoted side and
+ *      model distribution. Board evaluations and ledger entries remain pinned.
  */
 
 process.env.TZ = 'America/New_York';
