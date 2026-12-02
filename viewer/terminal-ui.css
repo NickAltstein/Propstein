@@ -802,9 +802,10 @@ html body.terminal-ui .pw-topbar-left { flex: 0 0 auto; }
 html body.terminal-ui .pw-telemetry-pod { display: none !important; }
 html body.terminal-ui .terminal-leagues { margin-right: auto; }
 html body.terminal-ui .pw-topbar-right { flex: 0 1 auto; min-width: 0; gap: var(--sp-2) !important; }
-html body.terminal-ui .pw-topbar-right > :not(#headerSearchTrigger):not(#slateSelector):not(#terminalQuoteStatus):not(#frontMenuBtn):not(#mobileSearchBtn):not(#terminalHeaderSearch):not(.terminal-desktop-nav) { display: none !important; }
+html body.terminal-ui .pw-topbar-right > :not(#headerSearchTrigger):not(#headerSavedBtn):not(#slateSelector):not(#terminalQuoteStatus):not(#frontMenuBtn):not(#mobileSearchBtn):not(#terminalHeaderSearch):not(.terminal-desktop-nav) { display: none !important; }
 html body.terminal-ui .pw-topbar-right > #terminalHeaderSearch,
 html body.terminal-ui .pw-topbar-right > .terminal-desktop-nav { display: flex !important; }
+html body.terminal-ui .pw-topbar-right > #headerSavedBtn { display: none !important; }
 html body.terminal-ui .terminal-desktop-nav { align-items: center; gap: 2px; border-inline: 1px solid rgb(169 173 178 / 8%); padding-inline: var(--sp-2); }
 html body.terminal-ui .terminal-desktop-nav button,
 html body.terminal-ui .pw-topbar-right > :is(#headerSearchTrigger, #slateSelector, #frontMenuBtn),
@@ -991,6 +992,18 @@ html body.terminal-ui #detailDialog .detail-sticky-log-btn {
   html body.terminal-ui .pw-topbar-right > .terminal-desktop-nav { display: none !important; }
 }
 @media (max-width: 768px) {
+  html body.terminal-ui .pw-topbar-right > #headerSavedBtn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 44px;
+    width: 44px;
+    min-height: 44px;
+    padding: 0 !important;
+    color: var(--ink-dim);
+    font-size: 23px;
+  }
+  html body.terminal-ui .pw-topbar-right > #headerSavedBtn[aria-pressed="true"] { color: #e3bd72; }
   html body.terminal-ui .pw-avatar-team-badge,
   html body.terminal-ui .card-id-block .pw-avatar-team-badge { display: block !important; }
   html body.terminal-ui .pw-topbar { gap: var(--sp-1) !important; }

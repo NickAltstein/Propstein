@@ -1865,6 +1865,23 @@
     const bottomNavWatchlist = $('#bottomNavWatchlist');
     const bottomNavLedger = $('#bottomNavLedger');
     const bottomNavAudit = $('#bottomNavAudit');
+    const headerSavedBtn = $('#headerSavedBtn');
+
+    headerSavedBtn?.addEventListener('click', () => {
+      triggerHaptic('light');
+      if (state.bottomTab === 'watchlist') {
+        state.bottomTab = 'slate';
+        headerSavedBtn.setAttribute('aria-pressed', 'false');
+        renderBoard();
+        window.scrollTo({ top: state.slateScrollY || 0, behavior: 'smooth' });
+        return;
+      }
+      state.slateScrollY = window.scrollY;
+      state.bottomTab = 'watchlist';
+      headerSavedBtn.setAttribute('aria-pressed', 'true');
+      renderBoard();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
 
     if (bottomNavSlate) {
       bottomNavSlate.addEventListener('click', () => {
@@ -1877,6 +1894,7 @@
         if (clvDialog && clvDialog.open) clvDialog.close();
 
         state.bottomTab = 'slate';
+        headerSavedBtn?.setAttribute('aria-pressed', 'false');
         $$('.bottom-nav-item').forEach((b) => b.classList.remove('active'));
         bottomNavSlate.classList.add('active');
         renderBoard();
@@ -1898,6 +1916,7 @@
           state.slateScrollY = window.scrollY;
         }
         state.bottomTab = 'watchlist';
+        headerSavedBtn?.setAttribute('aria-pressed', 'true');
         $$('.bottom-nav-item').forEach((b) => b.classList.remove('active'));
         bottomNavWatchlist.classList.add('active');
         renderBoard();
@@ -3754,7 +3773,7 @@
           <div class="anti-tout-empty-wrap watchlist-empty-wrap">
             <div class="anti-tout-shield">${SVG_ICONS.shield}</div>
             <div class="anti-tout-title">No players watched yet</div>
-            <p class="anti-tout-desc">Star modeled projections to track line movements, steam alerts, and closing line value.</p>
+            <p class="anti-tout-desc">Star a player to keep their model projection and available quote in your saved list.</p>
             <div class="watchlist-suggestions-card">
               <div class="watchlist-suggestions-header">SUGGESTED HIGH-VOLUME MODELS</div>
               <div class="watchlist-suggestions-list">
@@ -9042,7 +9061,7 @@
         <div class="portfolio-summary-stat"><span>Lose</span><strong>${loseN}</strong></div>
         <div class="portfolio-summary-stat"><span>No close</span><strong>${noCloseN}</strong></div>
       </div>
-      <p class="cell-sub">Grading off. Staged tickets stay UNGRADED until a proved close tape exists.</p>
+      <p class="cell-sub" role="status">Auto-grading off. Staged tickets stay UNGRADED until a proved close tape exists.</p>
       <div style="display:flex; justify-content:space-between; align-items:center; margin:8px 0 10px;">
         <div style="display:flex; gap:6px;">
           <button type="button" class="view-chip ${state.ledgerFilter === 'all' ? 'active' : ''}" data-ledger-filter="all" style="font-size:11px; padding:3px 8px;">All (${portfolio.length})</button>
