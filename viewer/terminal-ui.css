@@ -1597,6 +1597,20 @@ html body.terminal-ui .ps-scan-card:hover {
   padding-top: var(--sp-2);
   margin-top: 2px;
 }
+.price-line-quick {
+  flex: 0 0 auto;
+  border: 1px solid rgba(112, 196, 206, 0.42);
+  border-radius: 6px;
+  background: rgba(112, 196, 206, 0.1);
+  color: #a7e4e8;
+  padding: 5px 7px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.price-line-quick:focus-visible { outline: 2px solid #a7e4e8; outline-offset: 2px; }
+.player-info > .price-line-quick { margin: 3px 0 0 29px; }
+.ps-card-footer-row > .price-line-quick { align-self: center; }
 .ps-card-details {
   flex: 1 1 auto;
   min-width: 0;

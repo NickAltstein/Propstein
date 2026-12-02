@@ -2896,6 +2896,11 @@
     if (!banner) return;
     const health = feedHealthStates();
     const derived = marketStatus();
+    const verifiedPrices = $('#homeVerifiedPrices');
+    if (verifiedPrices) {
+      const count = Number(derived.verifiedCount) || 0;
+      verifiedPrices.textContent = `${count ? `${count} verified ${count === 1 ? 'price' : 'prices'}` : 'No verified prices'} · ${derived.venue} · ${derived.providerRelativeAge || 'Age unavailable'}`;
+    }
     const quoteStatus = elById('terminalQuoteStatus');
     if (quoteStatus) {
       const compact = {
@@ -7061,6 +7066,7 @@
           <span class="position-box">${esc(row.position)}</span>
           <div class="player-info">
             <div class="player-name">${starBtn} ${avatarFor(row.player_id, row.player_display_name, row.team)}<span class="player-name-text" title="${esc(row.player_display_name)}">${esc(row.player_display_name)}</span>${injury ? `<span class="injury-tag">${esc(injury.report_status)}</span>` : ''}</div>
+            ${adapter.model ? `<button type="button" class="price-line-quick" data-price-player="${esc(row.player_id)}">Price a line</button>` : ''}
             <div class="player-meta-line">
               <span class="cell-sub">${esc(row.team)} · ${esc(marketLabel)}</span>
               ${keyDriverTag(row, beneficiary)}${sportCalibrationBadge()}
@@ -7632,6 +7638,7 @@
               ${trustLineHtml}
             </div>
           </details>
+          ${adapter.model ? `<button type="button" class="price-line-quick" data-price-player="${esc(row.player_id)}">Price a line</button>` : ''}
           ${renderShareReceiptButton({
             player: row.player_display_name,
             market: marketLabel,
@@ -8379,6 +8386,25 @@
   }
 
   function inspectFromEvent(event) {
+    const pricePlayer = event.target.closest('[data-price-player]');
+    if (pricePlayer) {
+      event.preventDefault();
+      event.stopPropagation();
+      const row = state.slate.find((item) => item.player_id === pricePlayer.dataset.pricePlayer);
+      if (!row || !adapter.model) return;
+      const gameSelect = $('#pickGame');
+      const playerSelect = $('#pickPlayer');
+      const marketSelect = $('#pickMarket');
+      if (gameSelect) gameSelect.value = row.game_id;
+      state.pickLineTouched = false;
+      renderPickFlow();
+      if (playerSelect) playerSelect.value = row.player_id;
+      if (marketSelect) marketSelect.value = PICK_MARKETS[state.filters.market] ? state.filters.market : 'receiving_yards';
+      renderPickFlow();
+      $('#pickFlow')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      $('#pickLine')?.focus({ preventScroll: true });
+      return;
+    }
     if (event.target.closest('.price-rail summary')) { trackProductEvent('price_rail_open'); return; }
     if (event.target.closest('.price-rail')) return;
     if (wasCardSwiped) {
