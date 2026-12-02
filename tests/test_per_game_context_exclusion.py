@@ -294,6 +294,11 @@ def test_autopilot_sync_week_files_marks_excluded_games_unpriced(tmp_path, monke
         ]
     }), encoding="utf-8")
 
+    # The week's [] placeholder is already on main, so the full rows are
+    # written (a brand-new week lands as [] first; see
+    # tests/test_autopilot_slate_placeholder.py).
+    (viewer_dir / "slate_2026_w11.json").write_text("[]\n", encoding="utf-8")
+
     monkeypatch.setattr(autopilot, "SRC", src_dir)
     monkeypatch.setattr(autopilot, "VIEWER", viewer_dir)
     monkeypatch.setattr(autopilot, "ROOT", root_dir)
