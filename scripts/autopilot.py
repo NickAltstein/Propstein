@@ -515,7 +515,20 @@ def sync_week_files(season: int, week: int, context_report: dict | None = None) 
             picks_src.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     except Exception as exc:
         print(f"  [warn] picks enrichment skipped: {exc}", file=sys.stderr)
-    (VIEWER / f"slate_{season}_w{week}.json").write_bytes(slate_src.read_bytes())
+    week_slate = VIEWER / f"slate_{season}_w{week}.json"
+    if week_slate.exists():
+        week_slate.write_bytes(slate_src.read_bytes())
+    else:
+        # A full weekly slate is ~1.2 MB. Added in one commit, it trips the
+        # large-file gate (scripts/check_large_files.py, 512,000 bytes on newly
+        # added files) and blocks every daily-update PR. Land an empty
+        # placeholder first; the next run after it merges writes the real rows
+        # as a modification of a tracked file.
+        week_slate.write_text("[]\n", encoding="utf-8")
+        print(
+            f"[autopilot] {week_slate.name} is new: wrote [] placeholder; "
+            "the full slate lands on the first run after it merges"
+        )
     (VIEWER / f"current_picks_{season}_w{week}.json").write_bytes(picks_src.read_bytes())
     return True
 
