@@ -1732,3 +1732,11 @@ html[data-theme="light"] body.terminal-ui .ps-scan-primary {
 html[data-theme="light"] body.terminal-ui .ps-scan-value-book {
   color: #1d4ed8;
 }
+.offline-slate-notice {
+  margin: 8px 0;
+  padding: 8px 10px;
+  border-left: 3px solid var(--warn);
+  background: var(--surface-1);
+  color: var(--warn);
+  font: 11px/1.5 "IBM Plex Mono", ui-monospace, monospace;
+}
