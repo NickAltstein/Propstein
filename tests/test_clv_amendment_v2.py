@@ -74,7 +74,7 @@ def test_legacy_line_changed_preserved_pre_amendment():
         scheduled_start="2026-11-18T01:00:00+00:00",
     )
     assert match_close(expected, observed).reason_code == LINE_CHANGED
-    # Observations captured on 2026-11-18 (before 2026-12-01T00:00:00Z) stay under pre-amendment rules
+    # Observations captured on 2026-11-18 (before 2026-12-04T05:00:00Z) stay under pre-amendment rules
     res = evaluate_post_amendment_close(
         event_id="evt-1",
         market="receiving_yards",
@@ -157,7 +157,7 @@ def test_post_amendment_close_exact_and_translated_ladder():
         entry_devig_p=0.50,
         observed=observed_shifted,
         closing_ladder=ladder,
-        observed_at="2026-12-01T12:00:00+00:00",
+        observed_at="2026-12-04T12:00:00+00:00",
         raw_provider_payload_sha256="b" * 64,
         closing_spread_prob=0.03,
         closing_depth_usd=500.0,
@@ -183,7 +183,7 @@ def test_post_amendment_close_exact_and_translated_ladder():
         entry_devig_p=0.50,
         observed=observed_shifted,
         closing_ladder=[],
-        observed_at="2026-12-01T12:00:00+00:00",
+        observed_at="2026-12-04T12:00:00+00:00",
         close_quality_config=approved_cfg,
     )
     assert uneval.close_state == CLOSE_UNEVALUABLE
@@ -211,7 +211,7 @@ def test_close_quality_thresholds_polymarket_and_kalshi():
             over_american_odds=-110,
             under_american_odds=-110,
             quote_source=venue,
-            quoted_at="2026-12-01T12:00:00+00:00",
+            quoted_at="2026-12-04T12:00:00+00:00",
         )
         unapproved = evaluate_post_amendment_close(
             event_id="evt-q",
@@ -220,7 +220,7 @@ def test_close_quality_thresholds_polymarket_and_kalshi():
             entry_line=49.5,
             entry_devig_p=0.50,
             observed=obs,
-            observed_at="2026-12-01T12:00:00+00:00",
+            observed_at="2026-12-04T12:00:00+00:00",
             closing_spread_prob=0.02,
             closing_depth_usd=500.0,
         )
@@ -234,7 +234,7 @@ def test_close_quality_thresholds_polymarket_and_kalshi():
             entry_line=49.5,
             entry_devig_p=0.50,
             observed=obs,
-            observed_at="2026-12-01T12:00:00+00:00",
+            observed_at="2026-12-04T12:00:00+00:00",
             closing_spread_prob=0.09,
             closing_depth_usd=500.0,
             close_quality_config=approved_cfg,
@@ -249,7 +249,7 @@ def test_close_quality_thresholds_polymarket_and_kalshi():
             entry_line=49.5,
             entry_devig_p=0.50,
             observed=obs,
-            observed_at="2026-12-01T12:00:00+00:00",
+            observed_at="2026-12-04T12:00:00+00:00",
             closing_spread_prob=0.02,
             closing_depth_usd=100.0,
             close_quality_config=approved_cfg,
@@ -480,7 +480,7 @@ def test_amendment_003_effective_timestamp_matches_doc_and_code():
     hist_match = re.search(r"captured before `([^`]+)`", doc)
     assert eff_match is not None
     assert hist_match is not None
-    assert eff_match.group(1) == AMENDMENT_003_EFFECTIVE_AT_ISO == "2026-12-01T00:00:00Z"
+    assert eff_match.group(1) == AMENDMENT_003_EFFECTIVE_AT_ISO == "2026-12-04T05:00:00Z"
     assert hist_match.group(1) == AMENDMENT_003_EFFECTIVE_AT_ISO
     assert AMENDMENT_003_EFFECTIVE_AT == datetime.fromisoformat(
         AMENDMENT_003_EFFECTIVE_AT_ISO.replace("Z", "+00:00")
