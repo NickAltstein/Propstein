@@ -3977,14 +3977,13 @@
       const started = Boolean((game?.tipoff_utc && Date.parse(game.tipoff_utc) <= Date.now()) || q.pre_start === false);
       const overPrice = formatOfferPrice(q, 'OVER');
       const underPrice = formatOfferPrice(q, 'UNDER');
-      const ageText = offerAgeLabel(q);
       const quoteKey = q.quote_id || `${q.player_name || ''}::${q.line ?? ''}`;
       const avatar = avatarFor(q.player_id, q.player_name, q.team);
       const matchupMeta = game
         ? `<span class="nba-market-matchup" title="${esc(String(game.away_team))} @ ${esc(String(game.home_team))}">${teamCrest(game.away_team, 'sm')}<span class="nba-market-vs">@</span>${teamCrest(game.home_team, 'sm')}<span class="nba-market-vs">${esc(String(game.away_team))} @ ${esc(String(game.home_team))}</span></span>`
         : '<span class="nba-market-vs">NBA</span>';
       return `<article class="nba-market-quote" data-testid="nba-market-quote" data-quote-key="${esc(quoteKey)}" tabindex="0" role="button" aria-label="View quote details for ${esc(q.player_name)}">
-        <div class="nba-market-id">${avatar}<div class="nba-market-id-text"><strong>${esc(q.player_name)}</strong><span class="offer-market-pill">Points</span><span>${matchupMeta} · ${esc(q.book)} · ${esc(ageText)}${started ? ' · GAME STARTED' : ''}</span></div></div>
+        <div class="nba-market-id">${avatar}<div class="nba-market-id-text"><strong>${esc(q.player_name)}</strong><span class="offer-market-pill">Points</span><span>${matchupMeta} · ${esc(q.book)} · ${quoteAgeMarkup(q)}${started ? ' · GAME STARTED' : ''}</span></div></div>
         <div class="nba-market-sides"><span>Over ${esc(q.line)} <b>${esc(overPrice)}</b></span><span>Under ${esc(q.line)} <b>${esc(underPrice)}</b></span></div>
         <div class="nba-market-actions"><button type="button" class="view-quote-details-btn" data-inspect-quote="${esc(quoteKey)}">View quote details</button></div>
       </article>`;
@@ -7538,13 +7537,13 @@
       const sideLabel = mainSide === 'UNDER' ? 'Under' : 'Over';
       const priceText = formatOfferPrice(mainQuote, mainSide, shownEval.state !== 'none' ? shownEval.odds : null);
       bookValueHtml = `<strong class="ps-scan-value ps-scan-value-book">${sideLabel} ${Number(mainQuote.line).toFixed(1)} · ${esc(priceText)}</strong>`;
-      bookSubHtml = `<span class="ps-scan-sub">${esc([priceState.source, offerAgeLabel(mainQuote)].filter(Boolean).join(' · '))}</span><span class="ps-scan-sub ps-scan-state" data-price-state="${esc(priceState.kind)}">${esc(priceState.label)}</span>`;
+      bookSubHtml = `<span class="ps-scan-sub">${esc(priceState.source)} · ${quoteAgeMarkup(mainQuote)}</span><span class="ps-scan-sub ps-scan-state" data-price-state="${esc(priceState.kind)}">${esc(priceState.label)}</span>`;
     } else if (priceState.quote) {
       // No main line: show the alt quote, labelled as an alt line, never as the book line.
       const alt = priceState.quote;
       const altSide = String(alt.evaluation?.best_side || 'OVER').toUpperCase();
       bookValueHtml = `<strong class="ps-scan-value ps-scan-value-alt" data-alt-line="1">Alt line ${Number(alt.line).toFixed(1)}</strong>`;
-      bookSubHtml = `<span class="ps-scan-sub">${altSide === 'UNDER' ? 'Under' : 'Over'} ${esc(formatOfferPrice(alt, altSide))}${priceState.age ? ` · ${esc(priceState.age)}` : ''}</span><span class="ps-scan-sub ps-scan-state" data-price-state="${esc(priceState.kind)}">${esc(priceState.label)}</span>`;
+      bookSubHtml = `<span class="ps-scan-sub">${altSide === 'UNDER' ? 'Under' : 'Over'} ${esc(formatOfferPrice(alt, altSide))} · ${quoteAgeMarkup(alt)}</span><span class="ps-scan-sub ps-scan-state" data-price-state="${esc(priceState.kind)}">${esc(priceState.label)}</span>`;
     }
 
     // Secondary row: probability / band · confidence tier (never edge/Kelly when !qualifiedGreen)
@@ -7575,7 +7574,7 @@
         : (simVal !== null ? cardDistStripSvg(dist, { simLine: simVal }) : densityCurveSvg(dist, marketDef().unit || '')));
     const receiptHtml = shownEval.state === 'verified' ? terminalReceiptBadge(shownEval.quote) : '';
     const trustLineHtml = qualifiedGreen
-      ? `<div class="ps-details-trust">VERIFIED QUOTE · <span class="offer-market-pill">${esc(marketLabel)}</span> · ${esc(priceState.source || '')} · ${esc(offerAgeLabel(shownEval.quote))}</div>`
+      ? `<div class="ps-details-trust">VERIFIED QUOTE · <span class="offer-market-pill">${esc(marketLabel)}</span> · ${esc(priceState.source || '')} · ${quoteAgeMarkup(shownEval.quote)}</div>`
       : '<div class="ps-details-trust" data-research-trust="1">MODEL FAIR · RESEARCH ONLY</div>';
 
     return `
@@ -7657,11 +7656,8 @@
       .filter((item) => Number.isFinite(item.price) && item.price !== 0)
       .sort((a, b) => b.price - a.price || String(a.quote.book).localeCompare(String(b.quote.book)));
     if (!offers.length) return '';
-    const now = Date.now();
     const offerStates = marketStatus(state.filters.market).offers;
     const rows = offers.map(({ quote, price }) => {
-      const timestamp = Date.parse(String(quote.quoted_at || ''));
-      const age = Number.isFinite(timestamp) && timestamp <= now ? Math.ceil((now - timestamp) / 60000) : null;
       const offer = offerStates.find((item) => item.quote === quote);
       const status = offer?.opportunity ? 'Verified opportunity'
         : offer?.lifecycle === 'started' || offer?.lifecycle === 'final' ? 'Event started · research only'
@@ -7669,7 +7665,7 @@
             : offer?.freshness === 'unknown' ? 'Time unknown · research only'
               : offer?.verification === 'rejected' ? 'Rejected · research only'
                 : 'Unverified · research only';
-      return `<tr><th scope="row">${esc(quote.book)}</th><td>${oddsText(price)}</td><td>${age === null ? 'Unknown' : `${age}m ago`}</td><td>${status}</td></tr>`;
+      return `<tr><th scope="row">${esc(quote.book)}</th><td>${oddsText(price)}</td><td>${quoteAgeMarkup(quote)}</td><td>${status}</td></tr>`;
     }).join('');
     return `<details class="price-rail" aria-label="Compare prices for ${esc(row.player_display_name)}">
       <summary>Compare ${offers.length} price${offers.length === 1 ? '' : 's'} · ${side} ${line.toFixed(1)}</summary>
@@ -7805,9 +7801,32 @@
     const now = Date.now();
     if (ms > now) return 'Quote time unknown';
     const sec = Math.max(0, (now - ms) / 1000);
-    if (sec < 60) return 'Just now';
+    if (sec < 60) return '0m ago';
     if (sec < 3600) return `${Math.floor(sec / 60)}m ago`;
     return `${Math.floor(sec / 3600)}h ago`;
+  }
+
+  function quoteAgeState(quote) {
+    const quotedAt = offerQuotedMs(quote);
+    const windows = state.verificationWindows;
+    if (quotedAt === null || quotedAt > Date.now() || windows?.contract !== 'verification.v1') return 'unknown';
+    const game = marketGameStates()[quote.game_id] || {};
+    if (!['upcoming', 'started', 'final', 'postponed'].includes(game.lifecycle)) return 'unknown';
+    const start = Date.parse(game.startAt || '');
+    const untilStart = Number.isFinite(start) ? (start - Date.now()) / 60000 : null;
+    const limit = game.lifecycle === 'started' || game.lifecycle === 'final'
+      ? Number(windows.staleness_in_game_minutes)
+      : untilStart !== null && untilStart <= Number(windows.near_kickoff_window_minutes)
+        ? Number(windows.staleness_near_kickoff_minutes)
+        : Number(windows.staleness_pregame_minutes);
+    if (!Number.isFinite(limit) || limit <= 0) return 'unknown';
+    const ageMinutes = (Date.now() - quotedAt) / 60000;
+    return ageMinutes > limit ? 'stale' : ageMinutes > limit / 2 ? 'aging' : 'fresh';
+  }
+
+  function quoteAgeMarkup(quote) {
+    const state = quoteAgeState(quote);
+    return `<span class="quote-age quote-age-${state}" data-quote-age-state="${state}">${esc(offerAgeLabel(quote))}</span>`;
   }
 
   function offerTimestampLabel(quote) {
@@ -7818,6 +7837,10 @@
       hour: 'numeric', minute: '2-digit', hour12: true
     }).format(new Date(ms));
     return `${formatted} ET (${offerAgeLabel(quote)})`;
+  }
+
+  function offerTimestampAbsolute(quote) {
+    return offerTimestampLabel(quote).replace(/ \([^)]*\)$/, '');
   }
 
   function isOfferQualifiedGreen(evaluation) {
@@ -8127,7 +8150,6 @@
 
     const isOver = evaluation.side === 'OVER';
     const priceText = formatOfferPrice(quote, evaluation.side, evaluation.odds);
-    const ageText = offerAgeLabel(quote);
     const sparklineHtml = renderPriceSparkline(row, quote, evaluation);
     const disc = row ? detectBookDiscrepancy(row) : null;
     const discHtml = disc ? `<span class="discrepancy-indicator" title="Cross-Book Discrepancy: ${esc(disc.label)}">${SVG_ICONS.edge} ${esc(disc.label)}</span>` : '';
@@ -8146,7 +8168,7 @@
       ${implied > 0 ? `<span class="book-implied" title="${esc(quoteSourceClass(evaluation.book) === 'kalshi' || quoteSourceClass(evaluation.book) === 'polymarket' ? `Raw implied probability from the listed ${quoteSourceClassLabel(evaluation.book)} ${evaluation.side} price` : `Raw implied probability from listed ${evaluation.side} odds; includes bookmaker margin`)}">Implied ${(implied * 100).toFixed(1)}%</span>` : ''}
       ${sparklineHtml}
       <div class="book-meta">
-        <span class="book-tag">${esc(quote?.book || evaluation.book)} · ${esc(ageText)}</span>
+        <span class="book-tag">${esc(quote?.book || evaluation.book)} · ${quoteAgeMarkup(quote)}</span>
         ${evaluation.state === 'verified' ? terminalReceiptBadge(quote) : ''}
         ${statusPill}
         ${injury ? `<span class="injury-warning-tag" title="Snap risk unpriced">${SVG_ICONS.warn} ${esc(injury.report_status)}</span>` : ''}
@@ -9495,7 +9517,7 @@
       <section class="quote-details-lead" aria-label="Quote details">
         <div class="quote-lead-row"><span class="quote-lead-k">Quote source</span><strong class="quote-lead-v">${esc(q.book || 'Unknown venue')} · ${esc(q.source || 'Market feed')}</strong></div>
         <div class="quote-lead-row"><span class="quote-lead-k">Offered terms</span><strong class="quote-lead-v font-mono">Over ${esc(q.line)} · ${esc(overPrice)} / Under ${esc(q.line)} · ${esc(underPrice)}</strong></div>
-        <div class="quote-lead-row"><span class="quote-lead-k">Provider timestamp</span><strong class="quote-lead-v">${esc(providerStamp)}</strong></div>
+        <div class="quote-lead-row"><span class="quote-lead-k">Provider timestamp</span><strong class="quote-lead-v">${esc(offerTimestampAbsolute(q))} · ${quoteAgeMarkup(q)}</strong></div>
         <div class="quote-lead-row"><span class="quote-lead-k">Qualification result</span><strong class="quote-lead-v">${esc(qualResult)}</strong></div>
       </section>
       <div class="quote-model-unavailable">
@@ -10300,7 +10322,7 @@
       <section class="quote-details-lead ${qualifiedGreen ? 'offer-qualified-green' : ''}" aria-label="Quote summary">
         <div class="quote-lead-row"><span class="quote-lead-k">Quote source</span><strong class="quote-lead-v">${quote ? `${esc(quote.book || 'Book')} · ${esc(quote.source || 'Market feed')}` : 'No live quote'}</strong></div>
         <div class="quote-lead-row"><span class="quote-lead-k">Offered terms</span><strong class="quote-lead-v font-mono">${esc(offeredTerms)}</strong></div>
-        <div class="quote-lead-row"><span class="quote-lead-k">Provider timestamp</span><strong class="quote-lead-v">${esc(providerStamp)}</strong></div>
+        <div class="quote-lead-row"><span class="quote-lead-k">Provider timestamp</span><strong class="quote-lead-v">${quote ? `${esc(offerTimestampAbsolute(quote))} · ${quoteAgeMarkup(quote)}` : esc(providerStamp)}</strong></div>
         <div class="quote-lead-row"><span class="quote-lead-k">Qualification result</span><strong class="quote-lead-v ${qualifiedGreen ? 'offer-qualified-green' : ''}">${esc(qualVerdict)}</strong></div>
         ${modelProbText ? `<div class="quote-lead-row"><span class="quote-lead-k">Model probability</span><strong class="quote-lead-v font-mono">${esc(modelProbText)}</strong></div>` : ''}
         ${targetText ? `<div class="quote-lead-row"><span class="quote-lead-k">Qualifying line</span><strong class="quote-lead-v font-mono">${esc(targetText)}</strong></div>` : ''}

@@ -1726,3 +1726,10 @@ html[data-theme="light"] body.terminal-ui .ps-scan-primary {
 html[data-theme="light"] body.terminal-ui .ps-scan-value-book {
   color: #1d4ed8;
 }
+.quote-age { font-family: "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.quote-age-fresh { color: #86c9a6; }
+.quote-age-aging { color: #e3bd72; }
+.quote-age-stale, .quote-age-unknown { color: #d58d85; }
+html[data-theme="light"] body.terminal-ui .quote-age-fresh { color: #1d7350; }
+html[data-theme="light"] body.terminal-ui .quote-age-aging { color: #8b5a12; }
+html[data-theme="light"] body.terminal-ui :is(.quote-age-stale, .quote-age-unknown) { color: #a33d38; }
