@@ -1286,8 +1286,8 @@ html body.terminal-ui #sportSwitcher .sport-switch-label small {
 /* Keep league identity visible above the board filters on the mobile front page. */
 @media (max-width: 768px) {
   html body.terminal-ui .pw-filterbar {
-    height: 96px !important;
-    min-height: 96px !important;
+    height: 100px !important;
+    min-height: 100px !important;
     max-height: none !important;
     flex-direction: column;
     align-items: stretch;
@@ -1343,7 +1343,10 @@ html body.terminal-ui #sportSwitcher .sport-switch-label small {
     font-size: var(--fs-1);
     font-weight: 500;
   }
-  html body.terminal-ui .pw-filterbar .terminal-board-controls { flex: 0 0 44px; }
+  html body.terminal-ui .pw-filterbar .terminal-board-controls { flex: 0 0 44px; margin-top: 4px; }
+  html body.terminal-ui #slateBoard {
+    padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px)) !important;
+  }
   html body.terminal-ui.coming-soon-active .pw-filterbar {
     height: 52px !important;
     min-height: 52px !important;
