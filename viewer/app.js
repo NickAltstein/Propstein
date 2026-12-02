@@ -1255,12 +1255,14 @@
     // 4s abort guard keeps boot honest on a dead network.
     await initPlayerPhotos();
     renderSportChrome();
+    window.PropSteinLocalAnalytics?.visit();
     bindControls();
     initInstall();
     initPollingTimer();
     initPullToRefresh();
     showMigrationNoticeOnce();
     await loadSlate(defaultBootSlate());
+    window.PropSteinLocalAnalytics?.record('slate');
     checkDeepLinks();
     if ('serviceWorker' in navigator && location.protocol !== 'file:') {
       navigator.serviceWorker.register('/sw.js').catch(() => {});
@@ -1378,7 +1380,7 @@
     if ($('#pickPlayer')) $('#pickPlayer').addEventListener('change', () => { state.pickLineTouched = false; renderPickFlow(); });
     if ($('#pickMarket')) $('#pickMarket').addEventListener('change', () => { state.pickLineTouched = false; renderPickFlow(); });
     if ($('#pickBreakeven')) $('#pickBreakeven').addEventListener('change', () => renderPickFlow());
-    if ($('#pickLine')) $('#pickLine').addEventListener('input', () => { state.pickLineTouched = true; renderPickFlow(); });
+    if ($('#pickLine')) $('#pickLine').addEventListener('input', () => { state.pickLineTouched = true; window.PropSteinLocalAnalytics?.record('price'); renderPickFlow(); });
     if ($('#marketFilter')) $('#marketFilter').addEventListener('change', syncFilters);
     if ($('#positionFilter')) $('#positionFilter').addEventListener('change', syncFilters);
     if ($('#teamFilter')) $('#teamFilter').addEventListener('input', syncFilters);
@@ -4737,6 +4739,7 @@
       showToast('Removed from Watchlist');
     } else {
       state.watchlist.push(playerId);
+      window.PropSteinLocalAnalytics?.record('save');
       showToast('Added to Watchlist');
     }
     saveWatchlist(state.watchlist);
@@ -9573,6 +9576,7 @@
     $('#detailSummary').textContent = `Model fair ${fair.toFixed(1)} ${marketDef().unit || 'units'} · ${evaluation.closed ? 'Game started' : evaluation.state === 'verified' ? 'Feed-verified quote' : 'Quote unverified'}`;
     updateModalWatchlistBtn(row.player_id);
     $('#detailContent').innerHTML = detailMarkup(row, evaluation, injury, beneficiary, fair, projection);
+    window.PropSteinLocalAnalytics?.record('player');
     bindPlayerDetailHero(row);
 
     // Line History: load continuous B1 observations asynchronously if unpopulated
@@ -9693,6 +9697,7 @@
           state.portfolio[existingIdx] = entry;
         } else {
           state.portfolio.unshift(entry);
+          window.PropSteinLocalAnalytics?.record('ledger_created');
         }
         savePortfolio(state.portfolio);
         updatePortfolioBadge();
