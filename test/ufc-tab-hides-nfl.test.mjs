@@ -104,6 +104,10 @@ for (const { width, height, switcher } of [
       assert.equal(ufc.exploreBtn, false, 'the button that opens the NFL board is hidden on the UFC tab');
       assert.equal(ufc.chips, false, 'the NFL filter chips are hidden on the UFC tab');
 
+      // showUfc() scrolls to the schedule, and at phone width the league strip hides
+      // while the page is scrolled (existing behaviour), so scroll back up first, as a user would.
+      await page.evaluate(() => { document.scrollingElement.style.scrollBehavior = 'auto'; window.scrollTo(0, 0); });
+      await page.waitForSelector(`${switcher} [data-sport="nfl"]`, { state: 'visible', timeout: 15000 });
       await page.click(`${switcher} [data-sport="nfl"]`);
       await page.waitForFunction(() => !document.body.classList.contains('ufc-active'));
       const back = await surfaces(page);
