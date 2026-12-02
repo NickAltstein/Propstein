@@ -1,6 +1,6 @@
 {
   "schema_version": "slate-index.v1",
-  "generated_at": "2026-12-02T00:59:47Z",
+  "generated_at": "2026-12-02T13:48:51Z",
   "source": "scripts/autopilot.py",
   "sports": {
     "nfl": {
@@ -137,7 +137,7 @@
       }
     },
     "nba": {
-      "default_slate": null,
+      "default_slate": "2026-12-02",
       "slates": {
         "2026-10-22": {
           "season": 2026,
@@ -567,6 +567,22 @@
           "odds": "nba_odds_2026-11-30.json",
           "snapshots": null,
           "historical": true,
+          "timezone": "America/New_York",
+          "marketOnly": true,
+          "fixture": false
+        },
+        "2026-12-02": {
+          "season": 2026,
+          "date": "2026-12-02",
+          "shortLabel": "Dec 2 Slate",
+          "state": "Slate \u00b7 2026-12-02",
+          "slate": "nba_slate_2026-12-02.json",
+          "games": "nba_games_2026-12-02.json",
+          "picks": null,
+          "injuries": "nba_injuries_2026-12-02.json",
+          "odds": "nba_odds_2026-12-02.json",
+          "snapshots": null,
+          "historical": false,
           "timezone": "America/New_York",
           "marketOnly": true,
           "fixture": false
