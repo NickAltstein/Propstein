@@ -19,6 +19,11 @@
   --u-mono: var(--mono, 'IBM Plex Mono', ui-monospace, Menlo, monospace);
 }
 body.ufc-active #homeEdgePreview, body.ufc-active .toast { display: none !important; }
+/* The UFC schedule owns the slate while its tab is selected. Keep the league
+   switcher available, but do not expose NFL research controls or rows below it. */
+body.ufc-active #slateBoard > :not(#todaySchedule),
+body.ufc-active .pw-filterbar > :not(.mobile-league-nav) { display: none !important; }
+body.ufc-active .pw-filterbar { padding-bottom: 0 !important; }
 
 .ufc-honesty { grid-column: 1 / -1; padding: var(--sp-3) var(--sp-4); border: 1px solid rgba(245,158,11,.25); border-left: 3px solid var(--u-warn); border-radius: var(--r-3); background: rgba(245,158,11,.07); color: #cbd5e1; font: 500 var(--fs-3)/1.45 var(--u-sans); }
 .ufc-honesty strong { color: #fbbf24; }
