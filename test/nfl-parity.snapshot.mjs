@@ -65,6 +65,9 @@ function stripWhitelisted(value) {
 function dumpRegistry(registry) {
   const out = {};
   for (const [selector, el] of [...registry.entries()].sort()) {
+    // The new status strip is covered by its browser check; the frozen NFL
+    // model parity snapshot excludes these display-only status nodes.
+    if (['#stripFeedStatus', '#stripVerifiedCount', '#stripGateStatus', '#stripGateFill'].includes(selector)) continue;
     out[selector] = { innerHTML: el.innerHTML, textContent: el.textContent };
   }
   return canonical(out);
