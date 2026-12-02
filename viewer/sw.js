@@ -1,5 +1,5 @@
 // PropStein Service Worker (offline shell only; market data always fails closed)
-const CACHE_NAME = 'propstein-v297-mobile-header-clearance';
+const CACHE_NAME = 'propstein-v298-offline-slate';
 const STATIC_ASSETS = [
   '/tokens.css?v=2026_v1',
   '/index.html',
@@ -7,7 +7,7 @@ const STATIC_ASSETS = [
   '/app.js',
   '/style.css?v=2026_v267',
   '/feed-status.css?v=2026_v260',
-  '/app.js?v=2026_v291',
+  '/app.js?v=2026_v292',
   '/design-system.css?v=2026_v231',
   '/terminal-ui.css?v=2026_v282',
   '/js/market-status.js?v=2026_v5',
@@ -73,7 +73,7 @@ const STATIC_ASSETS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(STATIC_ASSETS).catch(() => {});
+      return Promise.allSettled(STATIC_ASSETS.map((asset) => cache.add(asset)));
     })
   );
   self.skipWaiting();
