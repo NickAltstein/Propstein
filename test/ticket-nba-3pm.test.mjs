@@ -100,6 +100,13 @@ test('NBA 3PM ticket: real empty state, fixture comparison, side by side with NF
       };
       return json(200, pinnedIndex);
     }
+    // Pinned like slate-index above: this test is about ticket rendering, not live feed
+    // health. Serving the committed viewer/feeds/feed_status.json made it fail whenever the
+    // feed-age watcher (correctly) marked a real feed stale, which blocked those data PRs.
+    if (urlPath === '/feeds/feed_status.json') {
+      const ok = { level: 'ok', fail_closed: false, show_edges: true, stale_since: null, age_hours: 0, last_error: null };
+      return json(200, { schema_version: 'feed-status.v1', generated_at: '2026-11-24T17:30:00Z', sports: { nba: ok, nfl: ok } });
+    }
     if (fx.on && urlPath === '/fx_nba_slate.json') return json(200, []);
     if (fx.on && urlPath === '/fx_nba_odds.json') return fx.status === 200 ? json(200, fx.feed) : json(fx.status, { error: 'down' });
     let rel = urlPath;
