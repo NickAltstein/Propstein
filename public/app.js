@@ -2356,7 +2356,7 @@
       switcher.innerHTML = items.map((item) => `
         <button type="button" class="sport-switch-btn${item.active ? ' active' : ''}" role="radio"
           aria-checked="${item.active}" aria-label="${esc(item.label)}${item.id === 'mlb' ? ' coming soon' : ''}" data-sport="${esc(item.id)}" title="${item.id === 'mlb' ? 'MLB coming soon' : `Switch to ${esc(item.label)}`}">
-          ${item.id === 'mlb' ? '' : `<img class="league-badge league-badge-${esc(item.id)}" src="/league-logos/${esc(item.id)}.${item.id === 'ufc' ? 'svg' : 'png'}" width="${item.id === 'ufc' ? 69 : 40}" height="${item.id === 'ufc' ? 24 : 40}" decoding="async" alt="" aria-hidden="true">`}<span class="sport-switch-label">${esc(item.label)}${item.id === 'mlb' ? '<small>Coming soon</small>' : ''}</span></button>`).join('');
+          <img class="league-badge league-badge-${esc(item.id)}" src="/league-logos/${esc(item.id)}.${item.id === 'ufc' ? 'svg' : 'png'}" width="${item.id === 'ufc' ? 69 : 40}" height="${item.id === 'ufc' ? 24 : 40}" decoding="async" alt="" aria-hidden="true"><span class="sport-switch-label">${esc(item.label)}${item.id === 'mlb' ? '<small>Coming soon</small>' : ''}</span></button>`).join('');
       switcher.addEventListener('click', (e) => {
         const btn = e.target && e.target.closest ? e.target.closest('[data-sport]') : null;
         if (btn) switchToSport(btn.dataset.sport);

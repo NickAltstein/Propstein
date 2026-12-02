@@ -1,5 +1,5 @@
 // PropStein Service Worker (offline shell only; market data always fails closed)
-const CACHE_NAME = 'propstein-v294-remove-demo-sniper-snapshot';
+const CACHE_NAME = 'propstein-v296-ufc-tab-hides-nfl';
 const STATIC_ASSETS = [
   '/tokens.css?v=2026_v1',
   '/index.html',
@@ -7,9 +7,9 @@ const STATIC_ASSETS = [
   '/app.js',
   '/style.css?v=2026_v267',
   '/feed-status.css?v=2026_v260',
-  '/app.js?v=2026_v290',
+  '/app.js?v=2026_v291',
   '/design-system.css?v=2026_v231',
-  '/terminal-ui.css?v=2026_v280',
+  '/terminal-ui.css?v=2026_v281',
   '/js/market-status.js?v=2026_v5',
   '/js/price-state.js?v=2026_v2',
   '/js/instrument-panel.js?v=2026_v1',
@@ -21,7 +21,7 @@ const STATIC_ASSETS = [
   '/js/today-schedule.js?v=2026_v274',
   '/js/feed-status.js?v=2026_v260',
   '/js/sports/ufc.js?v=2026_v200',
-  '/ufc.css?v=2026_v201',
+  '/ufc.css?v=2026_v202',
   '/js/ufc-fighter.js?v=2026_v199',
   '/js/front-page.js?v=2026_v254',
   '/r/receipt.css?v=2026_v282',
@@ -30,6 +30,7 @@ const STATIC_ASSETS = [
   '/check/check.js?v=2026_v283',
   '/r/ticket-core.js?v=2026_v284',
   '/t/ticket.js?v=2026_v284',
+  '/league-logos/mlb.png',
   '/league-logos/nba.png',
   '/league-logos/nfl.png',
   '/league-logos/ufc.svg',
