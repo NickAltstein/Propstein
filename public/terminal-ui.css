@@ -1285,9 +1285,13 @@ html body.terminal-ui #sportSwitcher .sport-switch-label small {
 
 /* Keep league identity visible above the board filters on the mobile front page. */
 @media (max-width: 768px) {
+  /* Two rows sized to what they hold: the league tabs (44px buttons in a well with
+     3px padding = 50px, plus 4px above) and the mode chips (also a 50px well).
+     At 52px + 44px the tab well spilled 2px into the chip row and the chip well
+     spilled 3px out of its own, so they overlapped by up to 5px at 375-768px. */
   html body.terminal-ui .pw-filterbar {
-    height: 96px !important;
-    min-height: 96px !important;
+    height: 104px !important;
+    min-height: 104px !important;
     max-height: none !important;
     flex-direction: column;
     align-items: stretch;
@@ -1296,10 +1300,10 @@ html body.terminal-ui #sportSwitcher .sport-switch-label small {
   html body.terminal-ui.front-board-open .pw-filterbar .mobile-league-nav,
   html body.terminal-ui .pw-filterbar .mobile-league-nav {
     display: block !important;
-    flex: 0 0 52px;
+    flex: 0 0 54px;
     width: 100%;
-    height: 52px;
-    padding: var(--sp-1) 0 !important;
+    height: 54px;
+    padding: var(--sp-1) 0 0 !important;
     box-sizing: border-box;
     overflow-x: auto;
   }
@@ -1343,11 +1347,11 @@ html body.terminal-ui #sportSwitcher .sport-switch-label small {
     font-size: var(--fs-1);
     font-weight: 500;
   }
-  html body.terminal-ui .pw-filterbar .terminal-board-controls { flex: 0 0 44px; }
+  html body.terminal-ui .pw-filterbar .terminal-board-controls { flex: 0 0 50px; }
   html body.terminal-ui.coming-soon-active .pw-filterbar {
-    height: 52px !important;
-    min-height: 52px !important;
-    max-height: 52px !important;
+    height: 54px !important;
+    min-height: 54px !important;
+    max-height: 54px !important;
   }
   html body.terminal-ui .terminal-scrolled .pw-filterbar {
     height: 40px !important;
@@ -1356,6 +1360,8 @@ html body.terminal-ui #sportSwitcher .sport-switch-label small {
     flex-direction: row;
   }
   html body.terminal-ui .terminal-scrolled .pw-filterbar .mobile-league-nav { display: none !important; }
+  /* The compact (scrolled) bar keeps its previous chip row size. */
+  html body.terminal-ui .terminal-scrolled .pw-filterbar .terminal-board-controls { flex: 0 0 44px; }
 }
 
 /* ── 2027 Scan-First Player Prop Cards ─────────────────────────────────── */

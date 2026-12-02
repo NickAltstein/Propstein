@@ -1,5 +1,5 @@
 // PropStein Service Worker (offline shell only; market data always fails closed)
-const CACHE_NAME = 'propstein-v296-ufc-tab-hides-nfl';
+const CACHE_NAME = 'propstein-v297-mobile-header-clearance';
 const STATIC_ASSETS = [
   '/tokens.css?v=2026_v1',
   '/index.html',
@@ -9,7 +9,7 @@ const STATIC_ASSETS = [
   '/feed-status.css?v=2026_v260',
   '/app.js?v=2026_v291',
   '/design-system.css?v=2026_v231',
-  '/terminal-ui.css?v=2026_v281',
+  '/terminal-ui.css?v=2026_v282',
   '/js/market-status.js?v=2026_v5',
   '/js/price-state.js?v=2026_v2',
   '/js/instrument-panel.js?v=2026_v1',
