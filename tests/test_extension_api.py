@@ -16,7 +16,9 @@ Covers the security contract from docs/LIVE_SNIPER_AUDIT.md:
 
 from __future__ import annotations
 
+import json
 import time
+from pathlib import Path
 
 import pytest
 from fastapi import FastAPI
@@ -37,6 +39,7 @@ ENV_VARS = (
     "WHOP_API_KEY",
     "EXTENSION_SESSION_SECRET",
     "EXTENSION_KILL_SWITCH",
+    "EXTENSION_OBSERVED_PREGAME_ADAPTERS",
     "EXTENSION_SESSION_TTL_SECONDS",
     "ALLOW_INSECURE_DEV_TOKENS",
     "EXTENSION_SESSION_STORE",
@@ -114,6 +117,110 @@ def test_health_reports_ok_by_default(client):
     assert body["killSwitch"] is False
     assert body["minExtensionVersion"] == "0.1.0"
     assert body["sessionTtlSeconds"] == DEFAULT_SESSION_TTL_SECONDS
+    caps = body["capabilities"]
+    assert caps["mode"] == "OBSERVED_RESEARCH"
+    assert caps["alertingEnabled"] is False
+    assert caps["liveDriveFeedEnabled"] is False
+    assert caps["betPlacementEnabled"] is False
+    assert caps["minParseConfidence"] == 0.90
+    assert caps["adapters"] == {
+        "demobook": True,
+        "draftkings": False,
+        "fanduel": False,
+        "prizepicks": False,
+        "polymarket": False,
+    }
+    assert set(caps["markets"]) == {
+        "anytime_td",
+        "first_td",
+        "two_plus_td",
+        "nba_points",
+        "nba_rebounds",
+        "nba_assists",
+        "nba_threes",
+        "nba_pra",
+    }
+
+
+def test_health_capabilities_enable_observed_pregame_adapters_and_halt_on_kill_switch(client, monkeypatch):
+    monkeypatch.setenv("EXTENSION_OBSERVED_PREGAME_ADAPTERS", "draftkings,fanduel,prizepicks")
+    r = client.get("/api/v1/extension/health")
+    assert r.status_code == 200
+    caps = r.json()["capabilities"]
+    assert caps["mode"] == "OBSERVED_RESEARCH"
+    assert caps["alertingEnabled"] is False
+    assert caps["betPlacementEnabled"] is False
+    assert caps["adapters"]["draftkings"] is True
+    assert caps["adapters"]["fanduel"] is True
+    assert caps["adapters"]["prizepicks"] is True
+    assert caps["adapters"]["polymarket"] is False
+
+    # Kill switch overrides everything and forces HALTED with all adapters False.
+    monkeypatch.setenv("EXTENSION_KILL_SWITCH", "1")
+    r_killed = client.get("/api/v1/extension/health")
+    assert r_killed.status_code == 200
+    body_killed = r_killed.json()
+    assert body_killed["ok"] is False
+    assert body_killed["killSwitch"] is True
+    assert body_killed["capabilities"]["mode"] == "HALTED"
+    assert all(v is False for v in body_killed["capabilities"]["adapters"].values())
+    assert body_killed["capabilities"]["markets"] == []
+
+
+def test_receipt_verify_route_resolves_committed_hash_and_fails_closed_on_unknown(client):
+    # Real committed content_hash prefix from viewer/snapshots_2026_w7.json
+    r_ok = client.get("/api/v1/receipts/9f123b87")
+    assert r_ok.status_code == 200
+    body = r_ok.json()
+    assert body["verified"] is True
+    assert body["status"] == "VERIFIED"
+    assert body["snapshotHash"].startswith("9f123b87")
+    assert body["timestampUtc"]
+    assert body["player"]
+    assert body["market"]
+
+    # Alias /r/<hash> behaves identically
+    r_alias = client.get("/r/9f123b87")
+    assert r_alias.status_code == 200
+    assert r_alias.json()["snapshotHash"] == body["snapshotHash"]
+
+    # Unknown hash fails closed with 404 NOT_FOUND
+    r_missing = client.get("/api/v1/receipts/deadbeef")
+    assert r_missing.status_code == 404
+    assert r_missing.json()["detail"]["verified"] is False
+    assert r_missing.json()["detail"]["status"] == "NOT_FOUND"
+
+    # Malformed hash fails closed with 404
+    r_bad = client.get("/api/v1/receipts/not-hex!!")
+    assert r_bad.status_code == 404
+
+
+def test_receipt_verify_resolves_full_committed_content_hash(client):
+    # Share links now carry the full committed content_hash, not a client hash.
+    rows = json.loads((Path(__file__).resolve().parent.parent / "viewer" / "snapshots_2026_w7.json").read_text())
+    full = next(r["content_hash"] for r in rows if r["content_hash"].startswith("9f123b87"))
+    r_ok = client.get(f"/api/v1/receipts/{full}")
+    assert r_ok.status_code == 200
+    body = r_ok.json()
+    assert body["snapshotHash"] == full
+    assert body["fairLine"] == 46.5
+
+    # A client-side FNV-style 8-hex hash of card fields is not a committed hash.
+    assert client.get("/api/v1/receipts/0badc0de").status_code == 404
+
+
+def test_receipt_verify_fails_closed_on_ambiguous_prefix(client, monkeypatch, tmp_path):
+    rows = [
+        {"content_hash": "abcdef01" + "0" * 56, "player_name": "A", "market": "receptions"},
+        {"content_hash": "abcdef02" + "0" * 56, "player_name": "B", "market": "receptions"},
+    ]
+    (tmp_path / "snapshots_test.json").write_text(json.dumps(rows))
+    monkeypatch.setattr(ext, "_RECEIPT_SNAPSHOT_DIR", tmp_path)
+    r_amb = client.get("/api/v1/receipts/abcdef")
+    assert r_amb.status_code == 404
+    assert r_amb.json()["detail"]["status"] == "NOT_FOUND"
+    # A unique prefix still verifies.
+    assert client.get("/api/v1/receipts/abcdef01").status_code == 200
 
 
 def test_kill_switch_fails_everything_closed(client, monkeypatch, dev_auth):

@@ -693,3 +693,268 @@ def test_provenance_report_blocks_when_pricing_window_lacks_weather():
     stale = evaluate_pricing_context(schedule, journal, stale_now, games_ingested=1)
     assert stale["ready_for_pricing"] is True
     assert stale["stale_captures"][0]["game_id"] == "2026_09_NYJ_KC"
+
+
+def test_nws_user_agent_includes_contact():
+    """NWS api.weather.gov requires a User-Agent identifying the app and contact."""
+    from scripts.ingest_espn_game_context import NWS_USER_AGENT
+
+    assert "PropSteinGameContext" in NWS_USER_AGENT
+    assert "@" in NWS_USER_AGENT
+
+
+def test_nws_neutral_site_uses_venue_id_not_home_team():
+    """Known US venue (Highmark 11938) resolves to its own coords even when DAL is listed home."""
+    from scripts.ingest_espn_game_context import lookup_nws_venue
+
+    highmark = lookup_nws_venue("11938", country="USA")
+    assert highmark is not None
+    assert highmark[2] == "Highmark Stadium"
+    assert abs(highmark[0] - 42.7738) < 0.01
+
+    captured_venue_ids: list[str | None] = []
+    neutral_event = {
+        "id": "401999001",
+        "date": "2026-11-27T01:20Z",
+        "status": {"type": {"state": "pre"}},
+        "competitions": [
+            {
+                "competitors": [
+                    {"homeAway": "home", "team": {"abbreviation": "DAL"}},
+                    {"homeAway": "away", "team": {"abbreviation": "KC"}},
+                ],
+                "odds": [{"provider": {"name": "DraftKings"}, "spread": -2.5, "overUnder": 46.5}],
+                "venue": {"id": "11938", "fullName": "Highmark Stadium", "indoor": False, "address": {"country": "USA"}},
+            }
+        ],
+    }
+
+    def capture_fallback(venue_id, kickoff_utc, **_kw):
+        captured_venue_ids.append(venue_id)
+        info = lookup_nws_venue(venue_id, country="USA")
+        assert info is not None and info[2] == "Highmark Stadium"
+        return {
+            "temp": 37.0,
+            "wind": 10.0,
+            "observed_at": "2026-11-24T14:00:05+00:00",
+            "weather_source": "nws_hourly_forecast",
+            "payload": b"{}",
+        }
+
+    recs = parse_espn_games(
+        {"events": [neutral_event]},
+        2026,
+        12,
+        "2026-11-24T14:00:00+00:00",
+        fetch_weather=True,
+        weather_fetcher=lambda _eid: None,
+        fallback_weather_fetcher=capture_fallback,
+        expected_game_ids={"2026_12_KC_DAL"},
+    )
+    assert captured_venue_ids == ["11938"]
+    assert recs[0]["temp"] == 37.0
+
+
+def test_nws_international_venues_fail_closed():
+    """Each of the 3 international venue IDs (Mexico, Germany, Spain) fails closed."""
+    from scripts.ingest_espn_game_context import OUTDOOR_VENUE_COORDS, fetch_nws_weather, lookup_nws_venue
+
+    kickoff = datetime(2026, 11, 27, 1, 20, tzinfo=timezone.utc)
+    for intl_id, country in (("8219", "Mexico"), ("11930", "Germany"), ("1353", "Spain")):
+        assert intl_id not in OUTDOOR_VENUE_COORDS
+        assert lookup_nws_venue(intl_id, country=country) is None
+        assert fetch_nws_weather(intl_id, kickoff, country=country) is None
+
+
+def test_nws_unknown_venue_and_non_us_country_fail_closed():
+    """Unknown venue ID or non-US country fails closed."""
+    from scripts.ingest_espn_game_context import fetch_nws_weather, lookup_nws_venue
+
+    kickoff = datetime(2026, 11, 27, 1, 20, tzinfo=timezone.utc)
+    assert lookup_nws_venue("999999", country="USA") is None
+    assert fetch_nws_weather("999999", kickoff, country="USA") is None
+    assert lookup_nws_venue("11938", country="UK") is None
+
+
+def test_retractable_roof_closed_uses_enclosure_and_skips_nws():
+    """Closed retractable roof (AT&T Stadium 3687, indoor=True) uses enclosure and never calls NWS."""
+    closed_retractable = {
+        "id": "401999002",
+        "date": "2026-11-27T01:20Z",
+        "status": {"type": {"state": "pre"}},
+        "competitions": [
+            {
+                "competitors": [
+                    {"homeAway": "home", "team": {"abbreviation": "DAL"}},
+                    {"homeAway": "away", "team": {"abbreviation": "KC"}},
+                ],
+                "odds": [{"provider": {"name": "DraftKings"}, "spread": -2.5, "overUnder": 46.5}],
+                "venue": {"id": "3687", "fullName": "AT&T Stadium", "indoor": True, "address": {"country": "USA"}},
+            }
+        ],
+    }
+    called = []
+    closed_recs = parse_espn_games(
+        {"events": [closed_retractable]},
+        2026,
+        12,
+        "2026-11-24T14:00:00+00:00",
+        fetch_weather=True,
+        weather_fetcher=lambda _eid: None,
+        fallback_weather_fetcher=lambda *a, **k: called.append(a) or None,
+        expected_game_ids={"2026_12_KC_DAL"},
+    )
+    assert closed_recs[0]["roof"] == "closed"
+    assert closed_recs[0]["weather_source"] == "espn_venue_enclosure"
+    assert called == []
+
+
+def test_retractable_roof_unknown_indoor_status_is_explicitly_tagged():
+    """When ESPN omits 'indoor' on a retractable stadium, roof_state is explicitly 'retractable_unknown'."""
+    unknown_retractable = {
+        "id": "401999003",
+        "date": "2026-11-27T01:20Z",
+        "status": {"type": {"state": "pre"}},
+        "competitions": [
+            {
+                "competitors": [
+                    {"homeAway": "home", "team": {"abbreviation": "DAL"}},
+                    {"homeAway": "away", "team": {"abbreviation": "KC"}},
+                ],
+                "odds": [{"provider": {"name": "DraftKings"}, "spread": -2.5, "overUnder": 46.5}],
+                # 'indoor' omitted (None) — ESPN has not reported roof status yet
+                "venue": {"id": "3687", "fullName": "AT&T Stadium", "address": {"country": "USA"}},
+            }
+        ],
+    }
+    seen_roof_states: list[str | None] = []
+
+    def capture_unknown(venue_id, kickoff_utc, roof_state=None, **_kw):
+        seen_roof_states.append(roof_state)
+        return {
+            "temp": 62.0,
+            "wind": 8.0,
+            "observed_at": "2026-11-24T14:00:05+00:00",
+            "weather_source": "nws_hourly_forecast_retractable_unknown",
+            "payload": b'{"retractable_roof_status":"unknown"}',
+        }
+
+    recs = parse_espn_games(
+        {"events": [unknown_retractable]},
+        2026,
+        12,
+        "2026-11-24T14:00:00+00:00",
+        fetch_weather=True,
+        weather_fetcher=lambda _eid: None,
+        fallback_weather_fetcher=capture_unknown,
+        expected_game_ids={"2026_12_KC_DAL"},
+    )
+    assert seen_roof_states == ["retractable_unknown"]
+    assert recs[0]["weather_source"] == "nws_hourly_forecast_retractable_unknown"
+
+
+def test_non_sunday_outdoor_game_uses_nws_fallback_and_checks_weather_staleness():
+    """Thursday outdoor game (Thanksgiving KC @ BUF) where ESPN omits wind/gust:
+    - Missing fallback fails closed (CONTEXT_MISSING).
+    - NWS fallback supplies real forecast with weather_source='nws_hourly_forecast'.
+    - Stale weather_observed_at (>36h) blocks pricing when block_on_stale=True.
+    """
+    from scripts.ingest_espn_game_context import ET, weather_ok
+
+    fetch_ts = "2026-11-24T14:00:00+00:00"
+    event = {
+        "id": "401873082",
+        "date": "2026-11-27T01:20Z",  # Thursday 2026-11-26 20:20 ET (non-Sunday)
+        "status": {"type": {"state": "pre"}},
+        "weather": {"temperature": 43},
+        "competitions": [
+            {
+                "competitors": [
+                    {"homeAway": "home", "team": {"abbreviation": "BUF"}},
+                    {"homeAway": "away", "team": {"abbreviation": "KC"}},
+                ],
+                "odds": [{"provider": {"name": "DraftKings"}, "spread": -3.0, "overUnder": 47.5}],
+                "venue": {"id": "11938", "fullName": "Highmark Stadium", "indoor": False, "address": {"country": "USA"}},
+            }
+        ],
+    }
+    payload = {"events": [event]}
+    schedule = [
+        {
+            "game_id": "2026_12_KC_BUF",
+            "season": "2026",
+            "week": "12",
+            "gameday": "2026-11-26",
+            "gametime": "20:20",
+            "away_team": "KC",
+            "home_team": "BUF",
+            "stadium": "Highmark Stadium",
+            "roof": "outdoors",
+            "spread_line": "",
+            "total_line": "",
+            "temp": "",
+            "wind": "",
+            "result": "",
+        }
+    ]
+    now = datetime(2026, 11, 24, 9, 30, tzinfo=ET)
+
+    # 1. ESPN omits wind/gust, fallback fails -> fail closed
+    records_missing = parse_espn_games(
+        payload,
+        2026,
+        12,
+        fetch_ts,
+        fetch_weather=True,
+        weather_fetcher=lambda _eid: None,
+        fallback_weather_fetcher=lambda _vid, _ko, **_kw: None,
+        expected_game_ids={"2026_12_KC_BUF"},
+    )
+    assert records_missing[0]["weather_observed_at"] is None
+    assert weather_ok(records_missing[0]) is False
+    report_blocked = evaluate_pricing_context(schedule, records_missing, now)
+    assert report_blocked["ready_for_pricing"] is False
+    assert report_blocked["per_game_readiness"]["2026_12_KC_BUF"]["status"] == "CONTEXT_MISSING"
+
+    # 2. NWS fallback supplies real hourly forecast -> READY with explicit source
+    def fake_nws(venue_id: str | None, kickoff_utc: datetime, espn_temp_f=None, **_kw):
+        assert venue_id == "11938"
+        assert espn_temp_f == 43.0
+        assert kickoff_utc.strftime("%Y-%m-%dT%H:%M") == "2026-11-27T01:20"
+        return {
+            "temp": 37.0,
+            "wind": 10.0,
+            "observed_at": "2026-11-24T14:00:05+00:00",
+            "weather_source": "nws_hourly_forecast",
+            "payload": b'{"source":"nws_hourly_forecast"}',
+        }
+
+    records_ok = parse_espn_games(
+        payload,
+        2026,
+        12,
+        fetch_ts,
+        fetch_weather=True,
+        weather_fetcher=lambda _eid: None,
+        fallback_weather_fetcher=fake_nws,
+        expected_game_ids={"2026_12_KC_BUF"},
+    )
+    assert records_ok[0]["temp"] == 37.0
+    assert records_ok[0]["wind"] == 10.0
+    assert records_ok[0]["weather_source"] == "nws_hourly_forecast"
+    assert weather_ok(records_ok[0]) is True
+    report_ready = evaluate_pricing_context(schedule, records_ok, now, block_on_stale=True)
+    assert report_ready["ready_for_pricing"] is True
+
+    # 3. Stale weather_observed_at (>36h before Thursday afternoon) blocks when block_on_stale=True
+    stale_weather_rec = {
+        **records_ok[0],
+        "spread_observed_at": "2026-11-26T12:00:00+00:00",
+        "total_observed_at": "2026-11-26T12:00:00+00:00",
+        "weather_observed_at": "2026-11-24T14:00:05+00:00",  # 46h old on Nov 26 12:00Z
+    }
+    thursday_noon = datetime(2026, 11, 26, 12, 0, tzinfo=timezone.utc).astimezone(ET)
+    report_stale = evaluate_pricing_context(schedule, [stale_weather_rec], thursday_noon, block_on_stale=True)
+    assert report_stale["ready_for_pricing"] is False
+    assert len(report_stale["stale_captures"]) == 1
+    assert report_stale["stale_captures"][0]["game_id"] == "2026_12_KC_BUF"

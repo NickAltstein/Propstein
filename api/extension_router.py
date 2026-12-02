@@ -362,10 +362,67 @@ def _no_coverage(reasons: list[str]) -> dict:
 # ---------------------------------------------------------------------------
 
 
+OBSERVED_PREGAME_MARKETS: tuple[str, ...] = (
+    "anytime_td",
+    "first_td",
+    "two_plus_td",
+    "nba_points",
+    "nba_rebounds",
+    "nba_assists",
+    "nba_threes",
+    "nba_pra",
+)
+MIN_PREGAME_PARSE_CONFIDENCE = 0.90
+
+
+def _observed_capabilities(killed: bool) -> dict:
+    """Return the exact capability-flag document for OBSERVED pregame mode.
+
+    When EXTENSION_KILL_SWITCH=1 is active, every adapter is forced False and
+    mode becomes HALTED. Real-user alerting, live drive feeds, and bet
+    placement are permanently False in OBSERVED mode.
+    """
+    raw = os.environ.get("EXTENSION_OBSERVED_PREGAME_ADAPTERS", "")
+    enabled = {token.strip().lower() for token in raw.split(",") if token.strip()}
+    if killed:
+        adapters = {
+            "demobook": False,
+            "draftkings": False,
+            "fanduel": False,
+            "prizepicks": False,
+            "polymarket": False,
+        }
+        return {
+            "mode": "HALTED",
+            "alertingEnabled": False,
+            "liveDriveFeedEnabled": False,
+            "betPlacementEnabled": False,
+            "minParseConfidence": MIN_PREGAME_PARSE_CONFIDENCE,
+            "adapters": adapters,
+            "markets": [],
+        }
+    return {
+        "mode": "OBSERVED_RESEARCH",
+        "alertingEnabled": False,
+        "liveDriveFeedEnabled": False,
+        "betPlacementEnabled": False,
+        "minParseConfidence": MIN_PREGAME_PARSE_CONFIDENCE,
+        "adapters": {
+            "demobook": True,
+            "draftkings": "draftkings" in enabled,
+            "fanduel": "fanduel" in enabled,
+            "prizepicks": "prizepicks" in enabled,
+            "polymarket": "polymarket" in enabled,
+        },
+        "markets": list(OBSERVED_PREGAME_MARKETS),
+    }
+
+
 @router.get("/api/v1/extension/health")
 def extension_health() -> dict:
-    """Public health + kill-switch document. The extension polls this before
-    operating; a switched-on kill switch is reported, never hidden."""
+    """Public health + kill-switch + capability-gate document. The extension
+    polls this before operating; a switched-on kill switch or missing
+    capability halts real-book adapters immediately."""
     killed = _kill_switch_on()
     return {
         "ok": not killed,
@@ -374,6 +431,7 @@ def extension_health() -> dict:
         "killSwitch": killed,
         "minExtensionVersion": MIN_EXTENSION_VERSION,
         "sessionTtlSeconds": DEFAULT_SESSION_TTL_SECONDS,
+        "capabilities": _observed_capabilities(killed),
         "ts": datetime.now(timezone.utc).isoformat(),
     }
 
@@ -717,3 +775,74 @@ def record_extension_telemetry(payload: MatchTelemetryBatch):
             f.write(json.dumps(d) + "\n")
 
     return {"ok": True, "count": len(payload.events)}
+
+
+# ---------------------------------------------------------------------------
+# Routes — Read-only verifiable receipt lookup (/r/<hash>, /api/v1/receipts/<hash>)
+# ---------------------------------------------------------------------------
+
+_RECEIPT_SNAPSHOT_DIR = Path(__file__).resolve().parent.parent / "viewer"
+
+
+def _lookup_committed_receipt(short_hash: str) -> dict | None:
+    """Resolve a 6..64 hex short hash against committed snapshot/manifest files."""
+    needle = (short_hash or "").strip().lower()
+    if len(needle) < 6 or len(needle) > 64 or any(c not in "0123456789abcdef" for c in needle):
+        return None
+
+    viewer_dir = _RECEIPT_SNAPSHOT_DIR
+    hits: dict[str, tuple[dict, str]] = {}
+    for snap_file in sorted(viewer_dir.glob("snapshots_*.json")):
+        try:
+            rows = json.loads(snap_file.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if not isinstance(rows, list):
+            continue
+        for row in rows:
+            if not isinstance(row, dict):
+                continue
+            ch = str(row.get("content_hash") or "").lower()
+            sid = str(row.get("snapshot_id") or "").replace("-", "").lower()
+            if (ch and ch.startswith(needle)) or (sid and sid.startswith(needle)):
+                hits.setdefault(ch or sid, (row, snap_file.name))
+    # Fail closed unless exactly one distinct committed snapshot matches.
+    if len(hits) != 1:
+        return None
+    row, source = next(iter(hits.values()))
+    ch = str(row.get("content_hash") or "").lower()
+    projection = row.get("projection") if isinstance(row.get("projection"), dict) else {}
+    fair_line = projection.get("fair_line")
+    return {
+        "verified": True,
+        "status": "VERIFIED",
+        "shortHash": needle[:12],
+        "snapshotHash": ch or str(row.get("snapshot_id")),
+        "timestampUtc": row.get("created_at") or row.get("timestamp"),
+        "player": row.get("player_name") or row.get("player_display_name"),
+        "team": row.get("team"),
+        "opponent": row.get("opponent"),
+        "market": row.get("market"),
+        "fairLine": fair_line if isinstance(fair_line, (int, float)) else None,
+        "slate": row.get("slate"),
+        "source": source,
+        "mode": "READ_ONLY_VERIFICATION",
+    }
+
+
+@router.get("/api/v1/receipts/{short_hash}")
+@router.get("/r/{short_hash}")
+def verify_receipt_hash(short_hash: str) -> dict:
+    """Read-only fail-closed receipt verification by short hash."""
+    record = _lookup_committed_receipt(short_hash)
+    if record is None:
+        raise HTTPException(
+            status_code=404,
+            detail={
+                "verified": False,
+                "status": "NOT_FOUND",
+                "shortHash": short_hash,
+                "message": "Receipt hash not found in committed PropStein snapshots.",
+            },
+        )
+    return record

@@ -886,9 +886,18 @@
     return null;
   }
 
-  function awaitingLivePriceCopy() {
-    const source = boardSourceClassLabel();
-    return source ? `No verified ${source} price yet` : 'No verified live price yet';
+  /** One sentence describing a row's price state; used by the hero note and the Line Pricer.
+   *  Names only Polymarket or Kalshi (priceState.source); never a sportsbook. May be empty:
+   *  with no quote and no named venue the state label already says it. */
+  function priceStateSentence(priceState) {
+    if (!priceState || priceState.kind === 'none') {
+      return priceState && priceState.source ? `No ${priceState.source} quote yet` : '';
+    }
+    if (priceState.kind === 'unavailable') return 'Live prices unavailable';
+    const quote = priceState.quote;
+    const lineText = `${priceState.isMain ? 'main line' : 'alt line'} ${Number(quote.line).toFixed(1)}`;
+    const lead = priceState.source ? `${priceState.source} ${lineText}` : lineText.charAt(0).toUpperCase() + lineText.slice(1);
+    return `${lead}${priceState.age ? ` · ${priceState.age}` : ''}`;
   }
 
   function pricesPostCopy() {
@@ -1254,7 +1263,7 @@
     await loadSlate(defaultBootSlate());
     checkDeepLinks();
     if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-      navigator.serviceWorker.register('sw.js').catch(() => {});
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
     }
   }
 
@@ -1568,6 +1577,19 @@
           syncFilterChipsUI();
           const positionMenu = posBtn.closest('.position-filter-menu');
           if (positionMenu) positionMenu.open = false;
+          renderBoard();
+          return;
+        }
+        const sigBtn = e.target.closest('[data-signal-chip]');
+        if (sigBtn) {
+          triggerHaptic('light');
+          const sig = sigBtn.dataset.signalChip;
+          state.filters.intent = state.filters.intent === sig ? 'all' : sig;
+          mobileFilterStrip.querySelectorAll('[data-signal-chip]').forEach((btn) => {
+            const on = btn.dataset.signalChip === state.filters.intent;
+            btn.classList.toggle('active', on);
+            btn.setAttribute('aria-pressed', String(on));
+          });
           renderBoard();
           return;
         }
@@ -2212,43 +2234,25 @@
           setView(currentView === 'table' ? 'cards' : 'table');
           break;
 
-        case 's': // Market alerts
-        case 'S':
-          e.preventDefault();
-          openSniperDialog('sniper_feed');
-          break;
-
-        case 'l': // Live Board (or bet log if shift held)
+        // S, L, P and E no longer open the market-alerts dialog: it rendered a static
+        // demo snapshot (see issue 312). Shift+L still logs the focused row.
+        case 'l':
         case 'L':
+          if (!e.shiftKey) break;
           e.preventDefault();
-          if (e.shiftKey) {
+          {
             const targetIdx = focusedRowIndex >= 0 ? focusedRowIndex : (rows.length ? 0 : -1);
             if (targetIdx >= 0 && rows[targetIdx]) {
               const playerId = rows[targetIdx].dataset.playerId;
               if (playerId) logBet(playerId);
             }
-          } else {
-            openSniperDialog('live_board');
           }
-          break;
-
-        case 'p': // Polymarket Board
-        case 'P':
-          e.preventDefault();
-          openSniperDialog('polymarket');
           break;
 
         case 'i': // Injuries Drawer
         case 'I':
           e.preventDefault();
           toggleInjuries();
-          break;
-
-        case 'e': // Explain Edge (toggle reasoning chains in the alert feed)
-        case 'E':
-          e.preventDefault();
-          state.sniperExplainAll = !state.sniperExplainAll;
-          openSniperDialog('sniper_feed');
           break;
       }
     };
@@ -2439,6 +2443,11 @@
     // unique URL. Keep this pattern in sync with viewer/sw.js and vercel.json.
     const revalidate = REVALIDATED_DATA_RE.test(String(path).split('?')[0]);
     try {
+      // Standalone routes are nested, while all viewer data is at /.
+      const pagePath = window.location?.pathname || '/';
+      if (pagePath !== '/' && !/^(?:[a-z][a-z\d+.-]*:|\/)/i.test(path)) {
+        path = `/${path}`;
+      }
       const url = revalidate ? path : `${path}?v=${Date.now()}`;
       const response = await fetch(url, { cache: revalidate ? 'no-cache' : 'no-store', signal: controller.signal });
       return { response, data: response.ok ? await response.json() : null };
@@ -2613,8 +2622,11 @@
 
     // Keep excluded players in the immutable slate artifact for audit, but
     // never surface confirmed nonparticipants as current prop candidates.
+    state.contextMissingGames = Array.isArray(slate)
+      ? slate.filter((row) => row && row.context_status === 'CONTEXT_MISSING')
+      : [];
     state.slate = Array.isArray(slate)
-      ? slate.filter(row => !String(row.excl_reason || '').trim())
+      ? slate.filter((row) => row && row.context_status !== 'CONTEXT_MISSING' && !String(row.excl_reason || '').trim())
       : [];
     state.games = Array.isArray(games) ? games : [];
     // Lock execution only when this slate's own context is unproven.
@@ -2652,6 +2664,7 @@
     // Build open snapshots map & price trajectory history
     state.openSnapshots = {};
     state.priceHistory = {};
+    state.committedReceipts = buildCommittedReceiptIndex(snapshots);
     if (Array.isArray(snapshots)) {
       snapshots.forEach(s => {
         if (s && s.quote && s.quote.line !== null && s.quote.line !== undefined) {
@@ -3075,19 +3088,6 @@
     return PICK_MARKETS[state.filters.market] ? state.filters.market : 'receiving_yards';
   }
 
-  function verifiedSportsbookQuote(row, market) {
-    if (!row) return null;
-    return (state.odds.quotes || []).find((quote) => {
-      if (!quote || quoteIsSynthetic(quote)) return false;
-      if (String(quote.book || '').toLowerCase() === 'polymarket') return false;
-      if (quote.market !== market) return false;
-      if (quoteState(quote) !== 'verified') return false;
-      const sameId = quote.player_id && quote.player_id === row.player_id;
-      const sameName = String(quote.player_name || '').toLowerCase() === String(row.player_display_name || '').toLowerCase();
-      return sameId || sameName;
-    }) || null;
-  }
-
   function priceLine(row, market, line) {
     if (!row || !adapter.model || !PICK_MARKETS[market] || !Number.isFinite(Number(line))) return null;
     const muRec = Number(row.mu_rec);
@@ -3173,11 +3173,9 @@
       result.innerHTML = '<p class="pick-caveat">This player does not have the published distribution inputs for this market.</p>';
       return;
     }
-    const book = verifiedSportsbookQuote(row, market);
+    const priceState = rowPriceState(row, market);
     const pct1 = (value) => `${(value * 100).toFixed(1)}%`;
-    const bookLine = book
-      ? `<p class="pick-book">Verified ${esc(book.book)} line ${Number(book.line).toFixed(1)}</p>`
-      : `<p class="pick-book">${awaitingLivePriceCopy()}</p>`;
+    const bookLine = `<p class="pick-book" data-price-state="${esc(priceState.kind)}"><strong>${esc(priceState.label)}</strong>${priceStateSentence(priceState) ? ` · ${esc(priceStateSentence(priceState))}` : ''}</p>`;
     result.innerHTML = `
       ${bookLine}
       <dl class="pick-metrics">
@@ -3451,7 +3449,11 @@
         </button>`;
       }).join('');
 
-      $('#primeChips').innerHTML = allBtn + gameBtns;
+      const missingList = state.contextMissingGames || [];
+      const missingBanner = missingList.length > 0
+        ? `<span class="chip-context-missing" data-context-missing-banner="1" style="font-size:11px;color:#fbbf24;padding:4px 8px;">${missingList.length} game${missingList.length === 1 ? '' : 's'} unpriced: context missing (${esc(missingList.map((r) => r.matchup || r.game_id).join(', '))})</span>`
+        : '';
+      $('#primeChips').innerHTML = allBtn + gameBtns + missingBanner;
       $$('#primeChips .game-chip').forEach((button) => button.addEventListener('click', () => {
         state.filters.gameId = button.dataset.gameId;
         if ($('#gameFilter')) $('#gameFilter').value = state.filters.gameId || 'ALL';
@@ -3600,7 +3602,16 @@
         if (!search.split(/\s+/).every((term) => haystack.includes(term))) return false;
       }
       if (intent === 'surge') {
-        return adapter.intentFilters.surge(row, beneficiaryFor(row));
+        return Boolean(row.role_surge) || Number(row.td_role_surge_z) >= 1.5 || adapter.intentFilters.surge(row, beneficiaryFor(row));
+      }
+      if (intent === 'high_var') {
+        if (Number.isFinite(Number(row.sd_points)) && Number(row.sd_points) >= 6.5) return true;
+        if (Number(row.td_vacated_rz_opps) > 0) return true;
+        const dist = distributionRange(row);
+        if (dist && Number.isFinite(dist.high) && Number.isFinite(dist.low) && Number(dist.proj) > 0) {
+          return ((dist.high - dist.low) / Math.max(Number(dist.proj), 1)) >= 0.85;
+        }
+        return false;
       }
       if (intent === 'volume') {
         return adapter.intentFilters.volume(row);
@@ -3654,6 +3665,8 @@
         if (sampleB !== sampleA) return sampleB - sampleA;
         return String(a.player_display_name).localeCompare(String(b.player_display_name));
       });
+    } else if (state.filters.market === 'anytime_td') {
+      rows.sort((a, b) => (num(b.p_anytime_td) - num(a.p_anytime_td)) || (num(b.proj_yards) - num(a.proj_yards)));
     } else if (typeof adapter.sortDefault === 'function') {
       // Adapter-owned default order (NBA: active-market projection, desc).
       rows.sort((a, b) => adapter.sortDefault(b, state.filters.market) - adapter.sortDefault(a, state.filters.market));
@@ -3671,11 +3684,29 @@
 
   function renderBoard() {
     renderHomeEdgePreview();
-    if (SPORT_ID === 'nba' && state.slate.length === 0 && SLATES[state.slateKey]?.marketOnly) {
+    // A sport with no model never lists fair lines: NBA (adapter.model === null) always uses the
+    // market-only list, on every night — including archived nights whose rows carry synthetic
+    // fixture fair lines.
+    if (SPORT_ID === 'nba' && (adapter.model === null || (state.slate.length === 0 && SLATES[state.slateKey]?.marketOnly))) {
       renderNbaMarketOnly();
       return;
     }
     if ($('#emptyState')) $('#emptyState').classList.remove('nba-market-only', 'nba-market-view-table', 'nba-market-view-cards', 'nba-market-view-compact-grid');
+    const missingCtx = state.contextMissingGames || [];
+    if (missingCtx.length > 0 && $('#terminalBoardTitle')?.parentElement) {
+      if (!state._contextMissingBannerEl) {
+        const el = document.createElement('p');
+        el.id = 'contextMissingBanner';
+        el.setAttribute('data-context-missing-banner', '1');
+        el.style.cssText = 'font-size:12px;color:#fbbf24;margin:4px 0 8px 0;';
+        $('#terminalBoardTitle').parentElement.insertAdjacentElement('afterend', el);
+        state._contextMissingBannerEl = el;
+      }
+      state._contextMissingBannerEl.textContent = `${missingCtx.length} game${missingCtx.length === 1 ? '' : 's'} unpriced: context missing (${missingCtx.map((r) => r.matchup || r.game_id).join(', ')})`;
+      state._contextMissingBannerEl.hidden = false;
+    } else if (state._contextMissingBannerEl) {
+      state._contextMissingBannerEl.hidden = true;
+    }
     const rows = filteredRows();
     if (rows.length && animatedSlateKey !== state.slateKey && document.body?.classList) {
       animatedSlateKey = state.slateKey;
@@ -4342,7 +4373,9 @@
     const asOf = health.oddsUpdatedAt && !Number.isNaN(Date.parse(health.oddsUpdatedAt))
       ? new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }).format(new Date(health.oddsUpdatedAt))
       : null;
-    if (SPORT_ID === 'nba' && SLATES[state.slateKey]?.marketOnly) {
+    // A sport with no model (adapter.model === null, e.g. NBA) never gets fair-line hero
+    // cards, on any night — including archived nights whose rows carry synthetic fixture lines.
+    if (SPORT_ID === 'nba' && (SLATES[state.slateKey]?.marketOnly || adapter.model === null)) {
       const quotes = (state.odds.quotes || []).filter((quote) => quote.market === 'points' && quote._fixture === false && isNbaReferenceQuote(quote) && matches(quote.player_name, quote.team, quote.market, quote.book));
       const title = $('#homeEdgeTitle');
       if (title) title.textContent = '0 NBA picks today';
@@ -4350,7 +4383,7 @@
       status.textContent = `${quotes.length} unverified ${refBook} reference lines · ${refBook.toLowerCase() === 'kalshi' ? 'Kalshi public API' : 'published lines'} · ${asOf || 'time unavailable'}`;
       if ($('#homeEdgeOpenBoard')) $('#homeEdgeOpenBoard').textContent = `Browse ${refBook} lines ↗`;
       if (mountEl) mountEl.innerHTML = '';
-      list.innerHTML = '<p class="home-edge-empty">No NBA model prediction or verified edge is available for this slate. No over or under is being recommended.</p>';
+      list.innerHTML = '<p class="home-edge-empty">NBA shows market prices only. There are no model fair lines for NBA yet.</p>';
       return;
     }
     const fresh = !SLATES[state.slateKey]?.historical && health.dataKind !== 'fixture'
@@ -4359,7 +4392,7 @@
       const research = (Array.isArray(state.livePicks?.picks) ? state.livePicks.picks : [])
         .filter((pick) => matches(pick.player, pick.team, pick.market, pick.book))
         .sort((a, b) => num(b.ev_per_unit) - num(a.ev_per_unit) || num(b.edge) - num(a.edge));
-      const modelRows = research.length ? [] : state.slate
+      const modelRows = research.length || adapter.model === null ? [] : state.slate
         .filter((row) => Number.isFinite(Number(fairValue(row))) && Number(fairValue(row)) > 0 && matches(row.player_display_name, row.team, state.filters.market))
         .sort((a, b) => projectionValue(b) - projectionValue(a))
         .slice(0, HOME_EDGE_LIMIT);
@@ -4418,14 +4451,14 @@
             const fair = Number(fairValue(row));
             const proj = Number(projectionValue(row));
             const rangeText = dist.isTd ? `P(TD) ${(dist.prob * 100).toFixed(0)}%` : `${dist.low}–${dist.high}`;
-            // The "No live price" badge is unconditional on purpose: this template only renders when
-            // research (picks with an observed price) is empty, so it repeats the MODEL FAIR · NO LIVE PRICE
-            // footer. Priced cards use the data-prop-card template above.
+            // Badge and footer read the same shared price state as the Player props list and
+            // the Line Pricer, so the hero can never say "no price" while the list shows one.
+            const priceState = rowPriceState(row, state.filters.market);
             return `<article class="home-edge-card home-research-card" data-rf-card>
             <div class="rf-prop-top">
               ${avatarFor(row.player_id, row.player_display_name, row.team)}
               <div class="home-edge-player"><strong>${esc(row.player_display_name)}</strong><span>${cardSubtitleMatchup(row, state.filters.market)}</span></div>
-              <span class="rf-badge">No live price</span>
+              <span class="rf-badge" data-price-state="${esc(priceState.kind)}">${esc(priceState.label)}</span>
             </div>
             <div class="rf-prop-stats">
               <div class="rf-stat"><small>Projection</small><b>${proj.toFixed(1)}</b></div>
@@ -4434,7 +4467,7 @@
             </div>
             ${dist.isTd ? '' : densityCurveSvg(dist, unit)}
             ${rfMethodStrip(row, state.filters.market)}
-            <p class="home-research-note"><span class="home-research-label">MODEL FAIR · NO LIVE PRICE</span> ${awaitingLivePriceCopy()}. Research only · no current edge or stake is available.</p>
+            <p class="home-research-note"><span class="home-research-label">MODEL FAIR · ${esc(priceState.label.toUpperCase())}</span> ${priceStateSentence(priceState) ? `${esc(priceStateSentence(priceState))}. ` : ''}Research only · no current edge or stake is available.</p>
           </article>`;
           }).join('')
           : '<p class="home-edge-empty">Prices or news are unavailable. No model slate is loaded; no picks are being recommended.</p>';
@@ -4923,13 +4956,9 @@
         return state.sniperTerminalData;
       }
     } catch (_) {}
-    try {
-      const snapRes = await fetch('/feeds/sniper_terminal_snapshot.json?v=' + Date.now(), { cache: 'no-store' });
-      if (snapRes && snapRes.ok) {
-        state.sniperTerminalData = await snapRes.json();
-        return state.sniperTerminalData;
-      }
-    } catch (_) {}
+    // Fail closed: no static fallback. The old static snapshot under /feeds/ was
+    // demo output with invented liquidity and edges (issue 312), so with the API down there
+    // is nothing to show.
     return null;
   }
 
@@ -5834,17 +5863,14 @@
         <button type="button" class="sniper-tab-btn ${activeTab === 'sniper_feed' ? 'is-active active' : ''}" data-sniper-tab="sniper_feed" role="tab">
           <span>Market alerts</span>
           <span class="sniper-tab-count">${alerts.length}</span>
-          <kbd class="sniper-kbd">S</kbd>
         </button>
         <button type="button" class="sniper-tab-btn ${activeTab === 'live_board' ? 'is-active active' : ''}" data-sniper-tab="live_board" role="tab">
           <span>Live Board</span>
           <span class="sniper-tab-count">${liveBoard.length}</span>
-          <kbd class="sniper-kbd">L</kbd>
         </button>
         <button type="button" class="sniper-tab-btn ${activeTab === 'polymarket' ? 'is-active active' : ''}" data-sniper-tab="polymarket" role="tab">
           <span>Polymarket CLOB</span>
           <span class="sniper-tab-count">${polyBoard.length}</span>
-          <kbd class="sniper-kbd">P</kbd>
         </button>
         <button type="button" class="sniper-tab-btn ${activeTab === 'arb_history' ? 'is-active active' : ''}" data-sniper-tab="arb_history" role="tab">
           <span>History</span>
@@ -7237,213 +7263,384 @@
     return `<p class="cell-sub card-hit-rate">${side} ${line.toFixed(1)} · ${hasBookLine ? 'Book line' : 'Model fair line'} · ${summarize(5)}${values.length > 5 ? ` · ${summarize(10)}` : ''}</p>`;
   }
 
+  function formatTdAmericanOdds(odds) {
+    const n = Number(odds);
+    if (!Number.isFinite(n) || n === 0) return '—';
+    return n > 0 ? `+${Math.round(n)}` : `${Math.round(n)}`;
+  }
+
+  // Receipt identity: a share link must point at a committed snapshot
+  // content_hash, never a client-side hash of card fields (those 404 on /r/).
+  // Index the active slate's committed snapshots by player_id::market.
+  const COMMITTED_HASH_RE = /^[0-9a-f]{64}$/;
+  const SNAPSHOT_TYPE_RANK = { pre_kickoff: 0, material_revision: 1, first_published: 2 };
+
+  function buildCommittedReceiptIndex(snapshots) {
+    const index = new Map();
+    if (!Array.isArray(snapshots)) return index;
+    snapshots.forEach((s) => {
+      if (!s || typeof s !== 'object') return;
+      const hash = String(s.content_hash || '').trim().toLowerCase();
+      if (!COMMITTED_HASH_RE.test(hash) || !s.player_id || !s.market) return;
+      const key = `${s.player_id}::${s.market}`;
+      if (!index.has(key)) index.set(key, []);
+      index.get(key).push({
+        hash,
+        snapshotId: s.snapshot_id || null,
+        snapshotType: s.snapshot_type || '',
+        createdAt: String(s.created_at || ''),
+        fairLine: Number(s.projection && s.projection.fair_line),
+      });
+    });
+    return index;
+  }
+
+  /** Committed receipt for this exact card, or null. When the card shows a
+   *  numeric fair line, the snapshot must carry the same fair line, so the
+   *  receipt backs the number being shared. No match means no share link. */
+  function committedReceiptFor(row, market, fairValue) {
+    const index = state.committedReceipts;
+    if (!(index instanceof Map) || !row || !row.player_id || !market) return null;
+    let candidates = index.get(`${row.player_id}::${market}`) || [];
+    const fair = Number(fairValue);
+    if (fairValue !== undefined && fairValue !== null && fairValue !== '') {
+      if (!Number.isFinite(fair)) return null;
+      candidates = candidates.filter((c) => Number.isFinite(c.fairLine) && Math.abs(c.fairLine - fair) < 1e-9);
+    }
+    if (!candidates.length) return null;
+    const best = candidates.slice().sort((a, b) => {
+      const ra = SNAPSHOT_TYPE_RANK[a.snapshotType] ?? 9;
+      const rb = SNAPSHOT_TYPE_RANK[b.snapshotType] ?? 9;
+      if (ra !== rb) return ra - rb;
+      return b.createdAt.localeCompare(a.createdAt);
+    })[0];
+    return { hash: best.hash, shortHash: best.hash.slice(0, 12), snapshotId: best.snapshotId };
+  }
+
+  function buildCardXShareUrl({ player, market, fair, book, receipt }) {
+    const text = [
+      `${player} · ${market}`,
+      `FAIR ${fair} vs BOOK ${book || '—'}`,
+      `#${receipt.shortHash}`,
+      `Verify: https://propstein.com/r/${receipt.hash}`,
+    ].join(' | ');
+    return `https://x.com/intent/post?text=${encodeURIComponent(text)}`;
+  }
+
+  /** Share link only for cards backed by a committed snapshot hash. */
+  function renderShareReceiptButton(spec) {
+    const receipt = spec && spec.receipt;
+    if (!receipt || !COMMITTED_HASH_RE.test(String(receipt.hash || ''))) return '';
+    const url = buildCardXShareUrl(spec);
+    return `<a class="ps-share-x-btn" data-share-receipt="1" data-share-player="${esc(spec.player)}" data-share-market="${esc(spec.market)}" data-share-fair="${esc(spec.fair)}" data-share-book="${esc(spec.book || '—')}" data-share-matchup="${esc(spec.matchup || '')}" data-share-hash="${esc(receipt.hash)}" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="Share ${esc(spec.player)} receipt to X">Share ↗</a>`;
+  }
+
+  function downloadCardReceiptPng({ player, market, fair, book, matchup, hash }) {
+    if (typeof document === 'undefined' || typeof document.createElement !== 'function') return;
+    try {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1200;
+      canvas.height = 675;
+      const ctx = canvas.getContext && canvas.getContext('2d');
+      if (!ctx) return;
+      ctx.fillStyle = '#0c0d0f';
+      ctx.fillRect(0, 0, 1200, 675);
+      ctx.fillStyle = '#17181b';
+      ctx.fillRect(44, 44, 1112, 587);
+      ctx.strokeStyle = '#2c3036';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(44, 44, 1112, 587);
+      ctx.fillStyle = '#9da3ab';
+      ctx.font = '600 22px monospace';
+      ctx.fillText(String(matchup || 'PROPSTEIN').toUpperCase(), 92, 114);
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = '700 54px sans-serif';
+      ctx.fillText(String(player || 'Player'), 92, 206);
+      ctx.fillStyle = '#9da3ab';
+      ctx.font = '500 30px sans-serif';
+      ctx.fillText(String(market || 'Prop'), 92, 260);
+      ctx.fillStyle = '#0f1114';
+      ctx.fillRect(92, 316, 1016, 172);
+      ctx.fillStyle = '#9da3ab';
+      ctx.font = '600 20px monospace';
+      ctx.fillText('MODEL FAIR', 136, 366);
+      ctx.fillText('BOOK', 620, 366);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 64px monospace';
+      ctx.fillText(String(fair || '—'), 136, 444);
+      ctx.fillStyle = '#8fb5ea';
+      ctx.fillText(String(book || '—'), 620, 444);
+      ctx.fillStyle = '#6b7077';
+      ctx.font = '600 20px monospace';
+      ctx.fillText(`RECEIPT #${String(hash).slice(0, 12)}`, 92, 560);
+      ctx.fillStyle = '#9da3ab';
+      ctx.font = '600 15px monospace';
+      ctx.fillText(`propstein.com/r/${hash}`, 92, 596);
+      const dataUrl = canvas.toDataURL('image/png');
+      const link = document.createElement('a');
+      link.href = dataUrl;
+      link.download = `propstein-receipt-${String(hash).slice(0, 12)}.png`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    } catch {
+      // Non-blocking in headless / restricted canvas environments
+    }
+  }
+
+  function tdScorerCard(row) {
+    const name = row.player_display_name || row.player_name || 'Unknown';
+    const pos = row.position || 'WR';
+    const matchup = `${row.team || ''} vs ${row.opponent_team || ''}`.trim();
+    const pAny = (Number(row.p_anytime_td) * 100).toFixed(1);
+    const p2p = Number.isFinite(Number(row.p_2plus_td)) ? (Number(row.p_2plus_td) * 100).toFixed(1) : '—';
+    const pFirst = Number.isFinite(Number(row.p_first_td)) ? (Number(row.p_first_td) * 100).toFixed(1) : '—';
+    const fairAny = formatTdAmericanOdds(row.fair_odds_anytime);
+    const fair2p = formatTdAmericanOdds(row.fair_odds_2plus);
+    const fairFirst = formatTdAmericanOdds(row.fair_odds_first);
+    const tier = row.td_confidence_tier || row.confidence_tier || 'THIN_SAMPLE';
+    const tdMean = Number.isFinite(Number(row.td_mean)) ? Number(row.td_mean).toFixed(2) : '—';
+    const roleSurge = Number(row.td_role_surge_z) >= 1.5;
+    const vacatedRz = Number(row.td_vacated_rz_opps) > 0;
+
+    let signalLabel = 'TD';
+    let signalClass = 'ps-signal-td';
+    if (roleSurge) {
+      signalLabel = 'ROLE SURGE';
+      signalClass = 'ps-signal-surge';
+    } else if (vacatedRz) {
+      signalLabel = 'VACATED RZ';
+      signalClass = 'ps-signal-var';
+    }
+
+    const detailTags = [`<span class="chip-pill">CONF: ${esc(tier)}</span>`, `<span class="chip-pill">TD λ ${esc(tdMean)}</span>`];
+    if (roleSurge) detailTags.push('<span class="chip-pill" style="color:#34d399;">ROLE SURGE</span>');
+    if (vacatedRz) detailTags.push(`<span class="chip-pill" style="color:#fbbf24;">VACATED RZ +${Number(row.td_vacated_rz_opps).toFixed(1)}</span>`);
+
+    return `<article class="prop-card ps-scan-card td-scorer-card" data-td-card="1" data-scan-card="1" data-player-id="${esc(row.player_id || '')}">
+      <header class="ps-scan-header">
+        <div class="ps-scan-who">
+        ${avatarFor(row.player_id, name, row.team)}
+        <div class="ps-scan-identity">
+          <div class="ps-scan-name-row">
+            <strong class="ps-scan-player">${esc(name)}</strong>
+          </div>
+          <span class="ps-scan-meta">${esc(pos)} · ${esc(matchup)}</span>
+        </div>
+        </div>
+        <span class="ps-signal-badge ${signalClass}">${esc(signalLabel)}</span>
+      </header>
+      <div class="ps-scan-primary">
+        <div class="ps-scan-metric ps-scan-metric-fair">
+          <span class="ps-scan-label">MODEL FAIR</span>
+          <strong class="ps-scan-value">${esc(fairAny)}</strong>
+          <span class="ps-scan-sub">Anytime ${esc(pAny)}%</span>
+        </div>
+        <div class="ps-scan-divider" aria-hidden="true"></div>
+        <div class="ps-scan-metric ps-scan-metric-book">
+          <span class="ps-scan-label">BOOK</span>
+          <strong class="ps-scan-value ps-scan-value-empty">—</strong>
+          <span class="ps-scan-sub">No quote</span>
+        </div>
+      </div>
+      <div class="ps-scan-secondary">
+        <span class="ps-scan-prob">2+ TD ${esc(p2p)}% · 1st TD ${esc(pFirst)}%</span>
+        <span class="ps-scan-tier">${esc(tier)}</span>
+      </div>
+      <div class="ps-card-footer-row">
+        <details class="ps-card-details" data-card-details="1">
+          <summary class="ps-card-details-summary"><span>Details</span><span class="ps-card-details-chevron" aria-hidden="true">▾</span></summary>
+          <div class="ps-card-details-body">
+            <div class="ps-details-grid">
+              <div class="ps-details-kv"><span>Anytime TD</span><strong>${esc(pAny)}% (${esc(fairAny)})</strong></div>
+              <div class="ps-details-kv"><span>2+ TD</span><strong>${esc(p2p)}% (${esc(fair2p)})</strong></div>
+              <div class="ps-details-kv"><span>First TD</span><strong>${esc(pFirst)}% (${esc(fairFirst)})</strong></div>
+            </div>
+            <div class="ps-details-tags">${detailTags.join('')}</div>
+            <div class="ps-details-trust" data-td-trust="1">MODEL FAIR · RESEARCH ONLY</div>
+          </div>
+        </details>
+        ${renderShareReceiptButton({
+          player: name,
+          market: 'Anytime TD',
+          fair: fairAny,
+          book: '—',
+          matchup: `${pos} · ${matchup}`,
+          receipt: committedReceiptFor(row, 'anytime_td', Number.isFinite(Number(row.fair_odds_anytime)) ? Number(row.fair_odds_anytime) : NaN),
+        })}
+      </div>
+    </article>`;
+  }
+
   function propCard(row, index = 0) {
+    if (state.filters.market === 'anytime_td' && row && Number.isFinite(Number(row.p_anytime_td))) {
+      return tdScorerCard(row);
+    }
     const evaluation = evaluateRow(row);
     const injury = injuryFor(row);
     const dist = distributionRange(row);
     const isLogged = (state.portfolio || []).some((b) => b.sport === SPORT_ID && b.player_id === row.player_id && b.market === state.filters.market);
-    const isWatched = (state.watchlist || []).includes(row.player_id);
     const isTopEdge = evaluation.edge >= 0.15;
     const beneficiary = beneficiaryFor(row);
-    const corrRisk = checkCorrelatedRisk(row, evaluation);
     const quote = findQuote(row, state.filters.market);
     const quoteKey = `${row.player_id}::${state.filters.market}`;
     const flash = state.tickFlashes ? state.tickFlashes[quoteKey] : null;
     const flashClass = flash === 'up' ? 'tick-flash-up' : flash === 'down' ? 'tick-flash-down' : '';
 
-    const crest = teamCrest(row.team, 'md');
     const fairVal = dist.fair;
-    const sparklineHtml = renderPriceSparkline(row, quote, evaluation);
-    const execution = executionDecision(row, evaluation);
-
-    const qualifiedGreen = isOfferQualifiedGreen(evaluation);
-    const statusSummary = offerStatusSummary(evaluation, quote);
-    const offerPriceText = evaluation.state !== 'none' ? formatOfferPrice(quote, evaluation.side, evaluation.odds) : '';
-    const offerAgeText = evaluation.state !== 'none' ? offerAgeLabel(quote) : '';
+    const priceState = rowPriceState(row, state.filters.market);
+    // What the card may DISPLAY about the evaluated quote: only when it is the shown main line
+    // of the board's venue. Other venues are hidden; evaluateRow()/gates are untouched.
+    const shownEval = priceState.isMain && evaluation.quote === priceState.quote ? evaluation : { state: 'none', tone: evaluation.tone, actionable: false, closed: evaluation.closed };
+    const qualifiedGreen = isOfferQualifiedGreen(shownEval);
     const marketLabel = marketDef().chipLabel || state.filters.market;
+    const isResearchCard = !priceState.quote;
+    const isHistorical = Boolean(SLATES[state.slateKey]?.historical);
 
-    // Row 1 Hero Edge & Context Subtag
-    let heroEdgeHtml = '';
-    let heroSubHtml = '';
-
-    if (state.feedFailClosed && !SLATES[state.slateKey]?.historical) {
-      heroEdgeHtml = '<span class="card-hero-edge none">—</span>';
-      heroSubHtml = `<span class="card-edge-sub status-no-line">stale since ${esc(state.feedStaleSince || '')}</span>`;
-    } else if (SLATES[state.slateKey]?.historical) {
-      const settled = evaluateSettledRow(row);
-      const isPos = settled.delta > 0;
-      heroEdgeHtml = `<span class="card-hero-edge ${isPos ? 'settled-pos' : 'negative'}">${isPos ? '+' : ''}${settled.delta}${settled.isYards ? 'y' : 'r'}</span>`;
-      heroSubHtml = `<span class="card-edge-sub">${settled.outcome}</span>`;
-    } else if (evaluation.closed) {
-      heroEdgeHtml = '<span class="card-hero-edge closed">CLOSED</span>';
-      heroSubHtml = '<span class="card-edge-sub status-no-line">EVENT STARTED</span>';
-    } else if (evaluation.state === 'none') {
-      const pid = row.player_id;
-      if (state.simulatedLines && state.simulatedLines[pid] !== undefined) {
-        const simVal = state.simulatedLines[pid];
-        const rawEdge = simVal > 0 ? (((dist.proj - simVal) / simVal) * 100) : 0;
-        const isPos = rawEdge > 0;
-        heroEdgeHtml = `<span class="card-hero-edge">${isPos ? '+' : ''}${rawEdge.toFixed(1)}%</span>`;
-        heroSubHtml = '<span class="card-edge-sub status-sub-gate">SIM EDGE</span>';
-      } else {
-        heroEdgeHtml = '<span class="card-hero-edge none">—</span>';
-        heroSubHtml = '<span class="card-edge-sub status-sub-gate">NO LIVE QUOTE</span>';
-      }
-    } else if (evaluation.volatilityHalt) {
-      heroEdgeHtml = `<span class="card-hero-edge text-shift" title="${esc(evaluation.haltReason)}">SHIFT</span>`;
-      heroSubHtml = '<span class="card-edge-sub status-verify">VERIFY</span>';
-    } else if (evaluation.highEdgeCaution) {
-      heroEdgeHtml = `<span class="card-hero-edge text-caution" title="${esc(evaluation.highEdgeWarning)}">${signedPct(evaluation.edge)}</span>`;
-      heroSubHtml = '<span class="card-edge-sub status-verify">VERIFY</span>';
-    } else if (evaluation.dataCheck) {
-      heroEdgeHtml = `<span class="card-hero-edge text-caution">${signedPct(evaluation.edge)}</span>`;
-      heroSubHtml = '<span class="card-edge-sub status-verify">VERIFY</span>';
+    // Single high-signal badge
+    const spreadRatio = (Number.isFinite(dist.high) && Number.isFinite(dist.low) && Number(dist.proj) > 0)
+      ? (dist.high - dist.low) / Math.max(Number(dist.proj), 1)
+      : 0;
+    let signalLabel = String(marketLabel || 'PROP').toUpperCase();
+    let signalClass = 'ps-signal-td';
+    if (evaluation.closed) {
+      signalLabel = 'CLOSED';
+      signalClass = 'ps-signal-var';
     } else if (qualifiedGreen) {
-      heroEdgeHtml = `<span class="card-hero-edge positive offer-qualified-green">+${(evaluation.edge * 100).toFixed(1)}%</span>`;
-      heroSubHtml = '<span class="card-edge-sub status-active offer-qualified-green">• QUALIFIED</span>';
-    } else if (evaluation.edge > 0) {
-      heroEdgeHtml = `<span class="card-hero-edge">+${(evaluation.edge * 100).toFixed(1)}%</span>`;
-      heroSubHtml = `<span class="card-edge-sub status-sub-gate">${esc(statusSummary.label.toUpperCase())}</span>`;
-    } else if (evaluation.edge < 0) {
-      heroEdgeHtml = `<span class="card-hero-edge negative">${(evaluation.edge * 100).toFixed(1)}%</span>`;
-      heroSubHtml = `<span class="card-edge-sub status-sub-gate">${esc(statusSummary.label.toUpperCase())}</span>`;
-    } else {
-      heroEdgeHtml = '<span class="card-hero-edge none">—</span>';
-      heroSubHtml = `<span class="card-edge-sub status-sub-gate">${esc(statusSummary.label.toUpperCase())}</span>`;
+      signalLabel = 'VERIFIED';
+      signalClass = 'ps-signal-verified';
+    } else if (beneficiary || Boolean(row.role_surge)) {
+      signalLabel = 'ROLE SURGE';
+      signalClass = 'ps-signal-surge';
+    } else if (spreadRatio >= 0.85) {
+      signalLabel = 'HIGH VAR';
+      signalClass = 'ps-signal-var';
+    } else if (injury && injury.report_status) {
+      signalLabel = String(injury.report_status).toUpperCase();
+      signalClass = 'ps-signal-var';
     }
 
-    const edgePctDisplay = evaluation.edge ? Math.abs(evaluation.edge * 100).toFixed(1) : '0.0';
-    const hasPositiveEdge = Number(evaluation.edge) > 0;
-    // v176: research-mode cards use the decision layout (money row + signal
-    // row + action bar) instead of the quoted-state tabular grid.
-    const isResearchCard = evaluation.state === 'none';
+    const fairDisplay = dist.isTd ? `${(dist.prob * 100).toFixed(0)}%` : fairVal.toFixed(1);
 
-    // Row 2 Data Grid Columns
-    let gridColsHtml = '';
-    if (SLATES[state.slateKey]?.historical) {
+    // Book column: verified quote or clean dash (no noisy status wall)
+    let bookValueHtml = '<strong class="ps-scan-value ps-scan-value-empty">—</strong>';
+    let bookSubHtml = '<span class="ps-scan-sub">No quote</span>';
+    if (isHistorical) {
       const settled = evaluateSettledRow(row);
-      gridColsHtml = `
-        <div class="card-grid-col col-book">
-          <span class="grid-col-lbl">BOOK</span>
-          <span class="grid-col-val">${settled.line.toFixed(1)}</span>
-          <span class="grid-col-sub">Line</span>
-        </div>
-        <div class="card-grid-col col-model">
-          <span class="grid-col-lbl">ACTUAL</span>
-          <span class="grid-col-val"><span class="settled-stat-box">${settled.actual} ${settled.isYards ? 'yds' : 'rec'}</span></span>
-          <span class="grid-col-sub"><span class="settled-badge ${settled.outcomeClass}">${settled.outcome}</span></span>
-        </div>
-        <div class="card-grid-col col-steam">
-          <span class="grid-col-lbl">DIFF</span>
-          <span class="grid-col-val ${settled.delta > 0 ? 'color-accent' : 'color-muted'}">${settled.delta > 0 ? '+' : ''}${settled.delta}</span>
-          <span class="grid-col-sub">Result</span>
-        </div>
-        <div class="card-grid-col col-action">
-          <button type="button" class="card-btn-view card-btn-view-ghost" data-inspect="${esc(row.player_id)}" aria-label="View Details">›</button>
-        </div>
-      `;
-    } else if (evaluation.state === 'none') {
-      // v176 decision-card: research mode leads with the money row (big
-      // PROJ | FAIR, 80% CI, distribution strip), a signal context line,
-      // and a thumb-zone action bar with SIM as the primary CTA. The old
-      // "AWAITING QUOTE" sportsbook block is demoted to a small honest tag:
-      // quotes stay fail-closed, the simulator lives INSIDE the card.
-      const simVal = (state.simulatedLines && state.simulatedLines[row.player_id] !== undefined)
-        ? state.simulatedLines[row.player_id]
-        : null;
-      const simOpen = state.inlineSim && state.inlineSim.pid === row.player_id;
-      let simCapHtml = '';
-      const distTitle = dist.isTd
-        ? `Anytime TD probability ${(dist.prob * 100).toFixed(0)}% (approx. share model)`
-        : `Approximate 80% model range ${dist.low}-${dist.high} · fair ${fairVal.toFixed(1)} (periwinkle dashed tick) · projection ${dist.proj.toFixed(1)} (bright blue tick)${simVal !== null ? ` · simulated line ${simVal.toFixed(1)} (blue tick)` : ''}`;
-      gridColsHtml = `
-        <div class="card-money-row">
-          <div class="card-money-cell">
-            <span class="card-money-lbl">Projection</span>
-            <span class="card-money-val font-mono">${dist.proj.toFixed(1)}</span>
-          </div>
-          <div class="card-money-div" aria-hidden="true"></div>
-          <div class="card-money-cell">
-            <span class="card-money-lbl">Fair</span>
-            <span class="card-money-val fair font-mono">${fairVal.toFixed(1)}</span>
-          </div>
-          ${simCapHtml}
-          <div class="card-dist-block" title="${esc(distTitle)}">
-            <span class="card-ci-chip">${dist.isTd ? `P(TD) ${(dist.prob * 100).toFixed(0)}%` : `80% CI ${dist.low}–${dist.high}`}</span>
-            ${dist.isTd || simVal !== null ? cardDistStripSvg(dist, { simLine: simVal }) : densityCurveSvg(dist, marketDef().unit || '')}
-          </div>
-        </div>
-        ${cardSignalRowHtml(row, beneficiary)}
-        <div class="card-action-bar">
-          <button type="button" class="card-sim-primary${simVal !== null ? ' has-sim' : ''}${simOpen ? ' open' : ''}" data-simulate-player="${esc(row.player_id)}" title="Open the approximate line simulator inside this card">⚡ ${simOpen ? 'Close sim' : simVal !== null ? `Sim ${simVal.toFixed(1)} · edit` : 'Sim line'}</button>
-          <button type="button" class="card-ghost-act" data-copy-fair="${esc(row.player_id)}" title="Copy model fair line + range to clipboard">Copy fair</button>
-          <span class="card-research-tag${simVal !== null ? ' sim-active' : ''}">${simVal !== null ? 'SIMULATED · NOT A BOOK QUOTE' : 'NO LIVE QUOTE'}</span>
-          ${simVal !== null ? '' : `<span class="card-book-absent">${awaitingLivePriceCopy()}</span>`}
-        </div>
-        ${inlineSimPanelHtml(row, dist)}`;
-    } else {
-      const sideLabel = evaluation.side === 'UNDER' ? 'Under' : 'Over';
-      const distTitle = dist.isTd
-        ? `Anytime TD probability ${(dist.prob * 100).toFixed(0)}% (approx. share model)`
-        : `Approximate 80% model range ${dist.low}-${dist.high} · fair ${fairVal.toFixed(1)} (periwinkle dashed tick) · projection ${dist.proj.toFixed(1)} (bright blue tick) · book line ${evaluation.line.toFixed(1)} (blue tick)`;
-      gridColsHtml = `
-        <div class="card-grid-col col-book offer-terms-stack">
-          <span class="grid-col-lbl offer-market-pill">${esc(marketLabel)}</span>
-          <span class="grid-col-val font-mono text-white dens-val-700 offer-terms-line">${sketchSideArrow(evaluation.side)} ${sideLabel} ${evaluation.line.toFixed(1)} · ${esc(offerPriceText)}</span>
-          <span class="offer-venue-age">${esc(quote?.book || evaluation.book)} · ${esc(offerAgeText)}</span>
-          ${listedSideBoxes(quote)}
-          ${evaluation.state === 'verified' ? terminalReceiptBadge(quote) : ''}
-        </div>
-        <div class="card-grid-col col-model">
-          <span class="grid-col-lbl">MODEL</span>
-          <div class="card-proj-fair-row font-mono dens-row-6">
-            <span class="font-mono text-white dens-proj-val">PROJ ${dist.proj.toFixed(1)}</span>
-            ${qualifiedGreen && hasPositiveEdge ? `<span class="card-edge-badge-lime offer-qualified-green">+${edgePctDisplay}%</span>` : hasPositiveEdge ? `<span class="card-edge-badge-muted">+${edgePctDisplay}%</span>` : ''}
-            <span class="font-mono dens-fair-sub">FAIR ${fairVal.toFixed(1)}</span>
-          </div>
-          <div class="card-dist-block" title="${esc(distTitle)}">
-            <span class="card-ci-chip">${dist.isTd ? `P(TD) ${(dist.prob * 100).toFixed(0)}%` : `80% CI ${dist.low}–${dist.high}`}</span>
-            ${cardDistStripSvg(dist, { bookLine: dist.isTd ? null : evaluation.line })}
-          </div>
-        </div>
-        <div class="card-grid-col col-steam">
-          <span class="grid-col-lbl">STEAM</span>
-          <div class="grid-col-spark">${sparklineHtml}</div>
-        </div>
-        <div class="card-grid-col col-action">
-          <button type="button" class="view-quote-details-btn" data-inspect="${esc(row.player_id)}">View quote details</button>
-          <button type="button" class="card-btn-sim-quick${state.inlineSim && state.inlineSim.pid === row.player_id ? ' open' : ''}" data-simulate-player="${esc(row.player_id)}" aria-label="Simulate Line" title="Quick line stress-test (approx. model)">⚡ Sim</button>
-          ${qualifiedGreen ? `<button type="button" class="card-btn-log ${isLogged ? 'logged' : ''}" data-log-bet="${esc(row.player_id)}" aria-label="${isLogged ? 'Remove from Ledger' : 'Stage ticket'}" title="${isLogged ? 'Remove from Ledger' : 'Stage ticket'}">${isLogged ? 'Logged' : 'Stage ticket'}</button>` : ''}
-        </div>
-        ${inlineSimPanelHtml(row, dist)}
-      `;
+      bookValueHtml = `<strong class="ps-scan-value ps-scan-value-book">${settled.line.toFixed(1)}</strong>`;
+      bookSubHtml = `<span class="ps-scan-sub">Actual ${settled.actual} · ${esc(settled.outcome)}</span>`;
+    } else if (priceState.kind === 'unavailable') {
+      bookSubHtml = `<span class="ps-scan-sub ps-scan-state" data-price-state="unavailable">${esc(priceState.label)}</span>`;
+    } else if (priceState.quote && priceState.isMain) {
+      // Main line only: this is the one book number placed beside the fair line.
+      const mainQuote = priceState.quote;
+      const mainSide = String((shownEval.state !== 'none' ? shownEval.side : mainQuote.evaluation?.best_side) || 'OVER').toUpperCase();
+      const sideLabel = mainSide === 'UNDER' ? 'Under' : 'Over';
+      const priceText = formatOfferPrice(mainQuote, mainSide, shownEval.state !== 'none' ? shownEval.odds : null);
+      bookValueHtml = `<strong class="ps-scan-value ps-scan-value-book">${sideLabel} ${Number(mainQuote.line).toFixed(1)} · ${esc(priceText)}</strong>`;
+      bookSubHtml = `<span class="ps-scan-sub">${esc([priceState.source, offerAgeLabel(mainQuote)].filter(Boolean).join(' · '))}</span><span class="ps-scan-sub ps-scan-state" data-price-state="${esc(priceState.kind)}">${esc(priceState.label)}</span>`;
+    } else if (priceState.quote) {
+      // No main line: show the alt quote, labelled as an alt line, never as the book line.
+      const alt = priceState.quote;
+      const altSide = String(alt.evaluation?.best_side || 'OVER').toUpperCase();
+      bookValueHtml = `<strong class="ps-scan-value ps-scan-value-alt" data-alt-line="1">Alt line ${Number(alt.line).toFixed(1)}</strong>`;
+      bookSubHtml = `<span class="ps-scan-sub">${altSide === 'UNDER' ? 'Under' : 'Over'} ${esc(formatOfferPrice(alt, altSide))}${priceState.age ? ` · ${esc(priceState.age)}` : ''}</span><span class="ps-scan-sub ps-scan-state" data-price-state="${esc(priceState.kind)}">${esc(priceState.label)}</span>`;
     }
+
+    // Secondary row: probability / band · confidence tier (never edge/Kelly when !qualifiedGreen)
+    let secondaryLeft = dist.isTd
+      ? `Anytime TD ${(dist.prob * 100).toFixed(1)}%`
+      : `Proj ${dist.proj.toFixed(1)} · 80% CI ${dist.low}–${dist.high}`;
+    if (shownEval.state !== 'none' && Number.isFinite(Number(shownEval.modelProb))) {
+      const sideLabel = evaluation.side === 'UNDER' ? 'Under' : 'Over';
+      secondaryLeft = `P(${sideLabel}) ${(Number(evaluation.modelProb) * 100).toFixed(1)}% · Proj ${dist.proj.toFixed(1)}`;
+    }
+    const tierText = isHistorical
+      ? 'SETTLED'
+      : evaluation.closed
+        ? 'EVENT STARTED'
+        : qualifiedGreen
+          ? 'QUALIFIED'
+          : String(row.confidence_tier || marketLabel || 'MODEL').toUpperCase();
+
+    // Collapsible details body: math breakdown, CI, simulator, receipt & disclaimer
+    const simVal = (state.simulatedLines && state.simulatedLines[row.player_id] !== undefined)
+      ? state.simulatedLines[row.player_id]
+      : null;
+    const simOpen = state.inlineSim && state.inlineSim.pid === row.player_id;
+    const distVizHtml = dist.isTd
+      ? cardDistStripSvg(dist, { simLine: simVal })
+      : (priceState.isMain
+        ? cardDistStripSvg(dist, { bookLine: Number(priceState.quote.line) })
+        : (simVal !== null ? cardDistStripSvg(dist, { simLine: simVal }) : densityCurveSvg(dist, marketDef().unit || '')));
+    const receiptHtml = shownEval.state === 'verified' ? terminalReceiptBadge(shownEval.quote) : '';
+    const trustLineHtml = qualifiedGreen
+      ? `<div class="ps-details-trust">VERIFIED QUOTE · <span class="offer-market-pill">${esc(marketLabel)}</span> · ${esc(priceState.source || '')} · ${esc(offerAgeLabel(shownEval.quote))}</div>`
+      : '<div class="ps-details-trust" data-research-trust="1">MODEL FAIR · RESEARCH ONLY</div>';
 
     return `
-      <article class="mobile-quant-row ${isResearchCard ? 'research-card' : 'quoted-card'} ${qualifiedGreen ? 'row-state-actionable offer-qualified-green' : ''} ${isTopEdge && qualifiedGreen ? 'top-edge-play' : ''} ${flashClass}" data-testid="slate-card" data-player-id="${esc(row.player_id)}" style="--row-index:${Math.min(index, 12)};" tabindex="0" role="button" aria-label="View quote details for ${esc(row.player_display_name)}">
-        <!-- Row 1: Player ID (Star, Crest, Name, Matchup) | Right: Hero Edge & Subtag -->
-        <div class="card-header-row">
-          <div class="card-id-block">
-            <button class="star-btn ${isWatched ? 'starred' : ''}" type="button" data-watch-player="${esc(row.player_id)}" title="${isWatched ? 'Remove from Watchlist' : 'Add to Watchlist'}" aria-label="Watch">${SVG_ICONS.star(isWatched)}</button>
-            ${avatarFor(row.player_id, row.player_display_name, row.team)}
-            <div class="card-name-group">
-              <span class="card-player-name" title="${esc(row.player_display_name)}">${esc(row.player_display_name)}${injury ? ` <span class="injury-tag">${esc(injury.report_status)}</span>` : ''}</span>
-              <span class="card-team-matchup">${cardSubtitleMatchup(row, state.filters.market)}</span>${sportCalibrationBadge()}
+      <article class="prop-card ps-scan-card mobile-quant-row ${isResearchCard ? 'research-card' : 'quoted-card'} ${qualifiedGreen ? 'row-state-actionable offer-qualified-green' : ''} ${isTopEdge && qualifiedGreen ? 'top-edge-play' : ''} ${flashClass}" data-testid="slate-card" data-scan-card="1" data-player-id="${esc(row.player_id)}" style="--row-index:${Math.min(index, 12)};" tabindex="0" role="button" aria-label="View quote details for ${esc(row.player_display_name)}">
+        <header class="ps-scan-header">
+          <div class="ps-scan-who">
+          ${avatarFor(row.player_id, row.player_display_name, row.team)}
+          <div class="ps-scan-identity">
+            <div class="ps-scan-name-row">
+              <strong class="ps-scan-player" title="${esc(row.player_display_name)}">${esc(row.player_display_name)}</strong>
             </div>
+            <span class="card-team-matchup">${cardSubtitleMatchup(row, state.filters.market)}</span>${sportCalibrationBadge()}
           </div>
-          <div class="card-hero-edge-block">
-            ${heroEdgeHtml}
-            ${heroSubHtml}
+          </div>
+          <span class="ps-signal-badge ${signalClass}">${esc(signalLabel)}</span>
+        </header>
+
+        <div class="ps-scan-primary">
+          <div class="ps-scan-metric ps-scan-metric-fair">
+            <span class="ps-scan-label">MODEL FAIR</span>
+            <strong class="ps-scan-value">${esc(fairDisplay)}</strong>
+            <span class="ps-scan-sub">Proj ${dist.proj.toFixed(1)}</span>
+          </div>
+          <div class="ps-scan-divider" aria-hidden="true"></div>
+          <div class="ps-scan-metric ps-scan-metric-book">
+            <span class="ps-scan-label">BOOK</span>
+            ${bookValueHtml}
+            ${bookSubHtml}
           </div>
         </div>
 
-        <!-- Hairline Divider -->
-        <div class="card-hairline-sep"></div>
+        <div class="ps-scan-secondary">
+          <span class="ps-scan-prob">${esc(secondaryLeft)}</span>
+          <span class="ps-scan-tier">${esc(tierText)}</span>
+        </div>
 
-        <!-- Row 2: decision layout (research) or 4-column tabular grid (quoted) -->
-        <div class="card-grid-row${isResearchCard ? ' v176-research' : ''}">
-          ${gridColsHtml}
-        </div>${receivingInputs(row)}${recentHitRateMarkup(row, evaluation, state.filters.market)}${priceRailMarkup(row, evaluation)}
+        <div class="ps-card-footer-row">
+          <details class="ps-card-details" data-card-details="1">
+            <summary class="ps-card-details-summary"><span>Details</span><span class="ps-card-details-chevron" aria-hidden="true">▾</span></summary>
+            <div class="ps-card-details-body">
+              ${distVizHtml}
+              ${cardSignalRowHtml(row, beneficiary)}
+              ${receivingInputs(row)}
+              ${recentHitRateMarkup(row, shownEval, state.filters.market)}
+              ${receiptHtml}
+              ${priceRailMarkup(row, shownEval)}
+              <div class="ps-details-actions">
+                <button type="button" class="card-sim-primary${simVal !== null ? ' has-sim' : ''}${simOpen ? ' open' : ''}" data-simulate-player="${esc(row.player_id)}">⚡ ${simOpen ? 'Close sim' : simVal !== null ? `Sim ${simVal.toFixed(1)}` : 'Sim line'}</button>
+                <button type="button" class="card-ghost-act" data-copy-fair="${esc(row.player_id)}">Copy fair</button>
+                <button type="button" class="view-quote-details-btn card-ghost-act" data-inspect="${esc(row.player_id)}">View quote details</button>
+                ${qualifiedGreen ? `<button type="button" class="card-btn-log ${isLogged ? 'logged' : ''}" data-log-bet="${esc(row.player_id)}">${isLogged ? 'Logged' : 'Stage ticket'}</button>` : ''}
+              </div>
+              ${inlineSimPanelHtml(row, dist)}
+              ${trustLineHtml}
+            </div>
+          </details>
+          ${renderShareReceiptButton({
+            player: row.player_display_name,
+            market: marketLabel,
+            fair: fairDisplay,
+            book: priceState.isMain ? `${Number(priceState.quote.line).toFixed(1)} ${formatOfferPrice(priceState.quote, String((shownEval.state !== 'none' ? shownEval.side : priceState.quote.evaluation?.best_side) || 'OVER').toUpperCase(), shownEval.state !== 'none' ? shownEval.odds : null)}` : '—',
+            matchup: `${row.team || ''} vs ${row.opponent_team || ''}`.trim(),
+            receipt: dist.isTd ? null : committedReceiptFor(row, state.filters.market, fairVal),
+          })}
+        </div>
       </article>`;
   }
 
@@ -7455,7 +7652,7 @@
     const offers = (state.odds?.quotes || [])
       .filter((q) => q.market === state.filters.market && Number(q.line) === line
         && (q.player_id === row.player_id || String(q.player_name).toLowerCase() === String(row.player_display_name).toLowerCase())
-        && q.book && !quoteIsSynthetic(q))
+        && q.book && !quoteIsSynthetic(q) && displayableQuote(q))
       .map((q) => ({ quote: q, price: Number(side === 'OVER' ? q.over_odds : q.under_odds) }))
       .filter((item) => Number.isFinite(item.price) && item.price !== 0)
       .sort((a, b) => b.price - a.price || String(a.quote.book).localeCompare(String(b.quote.book)));
@@ -7495,8 +7692,53 @@
     return marketDef().fairProbText(row);
   }
 
+  function rowQuotes(row, market) {
+    if (!row) return [];
+    return (state.odds.quotes || []).filter((quote) => quote && quote.market === market && (quote.player_id === row.player_id || String(quote.player_name).toLowerCase() === String(row.player_display_name).toLowerCase()));
+  }
+
+  // A venue can list a ladder of lines for one player (e.g. 29.5 and 49.5 yds).
+  // Evaluate the main line when one exists (rule: viewer/js/price-state.js), so an
+  // alt line is never presented as the player's book line. Single-line feeds are unchanged.
   function findQuote(row, market) {
-    return state.odds.quotes.find((quote) => quote.market === market && (quote.player_id === row.player_id || String(quote.player_name).toLowerCase() === String(row.player_display_name).toLowerCase())) || null;
+    const quotes = rowQuotes(row, market);
+    if (!quotes.length) return null;
+    const PriceState = window.PropSteinPriceState;
+    return (PriceState && PriceState.selectMainQuote(quotes).main) || quotes[0];
+  }
+
+  function displayableQuote(quote) {
+    const venue = boardSourceClassLabel();
+    return Boolean(quote && venue && window.PropSteinPriceState && window.PropSteinPriceState.venueName(quote.book) === venue);
+  }
+
+  // One price state per row for every surface (hero, list, Line Pricer). The page-level
+  // presentation comes from marketStatus(), cached per render tick because it walks the slate.
+  let priceStateCache = null;
+  function rowPriceState(row, market = state.filters.market) {
+    const PriceState = window.PropSteinPriceState;
+    const now = Date.now();
+    const cacheOk = priceStateCache && priceStateCache.odds === state.odds && priceStateCache.market === market
+      && priceStateCache.slateKey === state.slateKey && priceStateCache.failClosed === state.feedFailClosed
+      && now - priceStateCache.at < 1000;
+    if (!cacheOk) {
+      const derived = marketStatus(market);
+      const offers = new Map((derived.offers || []).map((offer) => [offer.quote, offer]));
+      priceStateCache = { odds: state.odds, market, slateKey: state.slateKey, failClosed: state.feedFailClosed, at: now, derived, offers };
+    }
+    const { derived, offers } = priceStateCache;
+    const historical = Boolean(SLATES[state.slateKey]?.historical);
+    const presentation = state.feedFailClosed && derived.presentation !== 'started' ? 'snapshot' : derived.presentation;
+    // Display only: show prices from the board's own venue (Polymarket on NFL, Kalshi on NBA)
+    // and hide every other venue. Gates and evaluateRow() still see every quote.
+    const venue = boardSourceClassLabel();
+    const shown = rowQuotes(row, market).filter((quote) => venue && PriceState.venueName(quote.book) === venue);
+    return PriceState.derivePriceState(shown, {
+      presentation: historical ? 'started' : presentation,
+      offerFor: (quote) => offers.get(quote),
+      now,
+      source: boardSourceClassLabel(),
+    });
   }
 
   function quoteSideCents(quote, side = 'OVER') {
@@ -8263,6 +8505,22 @@
       event.stopPropagation();
       return;
     }
+    const shareBtn = event.target.closest('[data-share-receipt="1"]');
+    if (shareBtn) {
+      event.stopPropagation();
+      downloadCardReceiptPng({
+        player: shareBtn.dataset.sharePlayer,
+        market: shareBtn.dataset.shareMarket,
+        fair: shareBtn.dataset.shareFair,
+        book: shareBtn.dataset.shareBook,
+        matchup: shareBtn.dataset.shareMatchup,
+        hash: shareBtn.dataset.shareHash,
+      });
+      return;
+    }
+    if (event.target.closest('details.ps-card-details') && !event.target.closest('[data-inspect]')) {
+      return;
+    }
     const quoteBtn = event.target.closest('[data-inspect-quote]');
     if (quoteBtn) {
       openQuoteDetail(quoteBtn.dataset.inspectQuote);
@@ -8935,7 +9193,8 @@
     $('#clvReportContent').innerHTML = `
       <p>The 8-row hand ledger is a different file and is not this denominator.</p>
       <p>${summary.beat_close_count} of ${summary.total_graded} beat the last stored pre-kickoff price (captured 2.3–5.4 days before kickoff, not T-0 closes). This is not a model-skill claim. See the time-to-close table on the performance page.</p>
-      <div class="clv-table-scroll">
+      <p class="clv-table-hint">Swipe the table to see the snapshot and status →</p>
+      <div class="clv-table-scroll" role="region" aria-label="CLV audit results; scroll horizontally for all columns" tabindex="0">
         <table class="clv-audit-table">
           <thead><tr><th>Player</th><th>Market</th><th>Entry</th><th>Snapshot labeled close</th><th>Status</th></tr></thead>
           <tbody>${body}</tbody>

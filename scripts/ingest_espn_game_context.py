@@ -46,6 +46,7 @@ import argparse
 import csv
 import hashlib
 import json
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -62,7 +63,45 @@ REPORT_PATH = DATA_DIR / "game_context_provenance_report.json"
 
 ESPN_SCOREBOARD_URL = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard"
 ESPN_SUMMARY_URL = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary"
+NWS_POINTS_URL = "https://api.weather.gov/points"
 NFLVERSE_GAMES_URL = "https://github.com/nflverse/nfldata/raw/master/data/games.csv"
+
+# Coordinates (lat, lon, venue_name, roof_type) keyed strictly by ESPN venue.id
+# for US outdoor and retractable-roof NFL stadiums. Keying by venue.id (never by
+# home_team) guarantees neutral-site and international games (Mexico, Germany,
+# Spain, London) fail closed instead of inheriting the home team's US weather.
+OUTDOOR_VENUE_COORDS: dict[str, tuple[float, float, str, str]] = {
+    # Outdoor US stadiums
+    "3752": (40.4468, -80.0158, "Acrisure Stadium", "outdoors"),
+    "3622": (39.0489, -94.4839, "Arrowhead Stadium", "outdoors"),
+    "3628": (35.2258, -80.8528, "Bank of America Stadium", "outdoors"),
+    "3937": (39.7439, -105.0201, "Empower Field at Mile High", "outdoors"),
+    "3712": (30.3239, -81.6373, "EverBank Stadium", "outdoors"),
+    "3738": (42.0909, -71.2643, "Gillette Stadium", "outdoors"),
+    "3948": (25.9580, -80.2389, "Hard Rock Stadium", "outdoors"),
+    "11938": (42.7738, -78.7870, "Highmark Stadium", "outdoors"),
+    "3679": (41.5061, -81.6995, "Huntington Bank Field", "outdoors"),
+    "3798": (44.5013, -88.0622, "Lambeau Field", "outdoors"),
+    "4738": (37.4033, -121.9694, "Levi's Stadium", "outdoors"),
+    "3806": (39.9008, -75.1675, "Lincoln Financial Field", "outdoors"),
+    "3673": (47.5952, -122.3316, "Lumen Field", "outdoors"),
+    "3814": (39.2780, -76.6227, "M&T Bank Stadium", "outdoors"),
+    "3839": (40.8135, -74.0745, "MetLife Stadium", "outdoors"),
+    "3810": (36.1665, -86.7713, "Nissan Stadium", "outdoors"),
+    "3719": (38.9076, -76.8645, "Northwest Stadium", "outdoors"),
+    "3874": (39.0954, -84.5160, "Paycor Stadium", "outdoors"),
+    "3886": (27.9759, -82.5033, "Raymond James Stadium", "outdoors"),
+    "3933": (41.8623, -87.6167, "Soldier Field", "outdoors"),
+    # Retractable-roof US stadiums (only reached when ESPN marks indoor=False / roof='open';
+    # tagged explicitly as retractable so downstream models know roof status may shift).
+    "3687": (32.7473, -97.0945, "AT&T Stadium", "retractable"),
+    "3812": (39.7601, -86.1639, "Lucas Oil Stadium", "retractable"),
+    "5348": (33.7554, -84.4008, "Mercedes-Benz Stadium", "retractable"),
+    "3891": (29.6847, -95.4107, "Reliant Stadium", "retractable"),
+    "3970": (33.5276, -112.2626, "State Farm Stadium", "retractable"),
+}
+
+NWS_USER_AGENT = "PropSteinGameContext/1.0 (https://propstein.com; contact@propstein.com)"
 
 ET = ZoneInfo("America/New_York")
 LIVE_GRACE = timedelta(hours=4)
@@ -339,7 +378,145 @@ def fetch_event_weather(event_id: str, timeout: int = 8) -> dict | None:
         {"event_id": event_id, "observed_at": observed_at, "gameInfo": game_info},
         sort_keys=True,
     ).encode("utf-8")
-    return {"temp": temp, "wind": wind, "observed_at": observed_at, "payload": payload}
+    return {
+        "temp": temp,
+        "wind": wind,
+        "observed_at": observed_at,
+        "weather_source": "espn_summary_gameinfo",
+        "payload": payload,
+    }
+
+
+def _parse_nws_wind_mph(raw: object) -> float | None:
+    """Parse NWS windSpeed strings like '10 mph' or '10 to 15 mph' into mph."""
+    if not isinstance(raw, str) or not raw.strip():
+        return None
+    nums = [float(x) for x in re.findall(r"\d+(?:\.\d+)?", raw)]
+    if not nums:
+        return None
+    return sum(nums) / len(nums)
+
+
+def lookup_nws_venue(venue_id: str | None, country: str | None = None) -> tuple[float, float, str, str] | None:
+    """Resolve US outdoor/retractable coordinates strictly by ESPN venue.id.
+
+    Fails closed (None) for unknown venue IDs or any non-US country so neutral-site
+    and international games never inherit the home team's US weather.
+    """
+    if country is not None and str(country).strip() and str(country).strip().upper() not in ("USA", "US"):
+        return None
+    if not venue_id:
+        return None
+    return OUTDOOR_VENUE_COORDS.get(str(venue_id).strip())
+
+
+def fetch_nws_weather(
+    venue_id: str | None,
+    kickoff_utc: datetime,
+    timeout: int = 10,
+    espn_temp_f: float | None = None,
+    country: str | None = None,
+    roof_state: str | None = None,
+) -> dict | None:
+    """Fetch public-domain NWS hourly forecast (°F, mph) when ESPN omits wind/temp.
+
+    Uses NOAA/NWS api.weather.gov (US federal public domain, commercial-safe,
+    no API key). Keyed strictly by ESPN venue.id; fails closed (returns None) on
+    unknown/non-US venue, HTTP/JSON error, or missing kickoff-hour temperature/wind.
+    """
+    venue_info = lookup_nws_venue(venue_id, country=country)
+    if venue_info is None:
+        return None
+    lat, lon, venue_name, roof_type = venue_info
+    kickoff_utc = kickoff_utc.astimezone(timezone.utc)
+    headers = {
+        "User-Agent": NWS_USER_AGENT,
+        "Accept": "application/geo+json",
+    }
+    try:
+        pt_req = urllib.request.Request(f"{NWS_POINTS_URL}/{lat},{lon}", headers=headers)
+        with urllib.request.urlopen(pt_req, timeout=timeout) as resp:
+            pt_data = json.loads(resp.read().decode("utf-8"))
+        hourly_url = (pt_data.get("properties") or {}).get("forecastHourly")
+        if not hourly_url:
+            return None
+        fc_req = urllib.request.Request(hourly_url, headers=headers)
+        with urllib.request.urlopen(fc_req, timeout=timeout) as resp:
+            fc_data = json.loads(resp.read().decode("utf-8"))
+        observed_at = datetime.now(timezone.utc).isoformat()
+    except Exception:
+        return None
+
+    periods = (fc_data.get("properties") or {}).get("periods") or []
+    matched = None
+    for period in periods:
+        start = parse_ts(period.get("startTime"))
+        end = parse_ts(period.get("endTime"))
+        if start is not None and end is not None and start <= kickoff_utc < end:
+            matched = period
+            break
+    if matched is None:
+        return None
+    raw_temp = matched.get("temperature")
+    if raw_temp is None:
+        return None
+    try:
+        temp = float(raw_temp)
+    except (TypeError, ValueError):
+        return None
+    if str(matched.get("temperatureUnit") or "F").upper() == "C":
+        temp = round(temp * 9.0 / 5.0 + 32.0, 1)
+    wind = _parse_nws_wind_mph(matched.get("windSpeed"))
+    if wind is None:
+        return None
+
+    temp_diff = round(temp - espn_temp_f, 1) if espn_temp_f is not None else None
+    if temp_diff is not None and abs(temp_diff) >= 3.0:
+        print(
+            f"[espn-context] weather divergence for venue {venue_id} ({venue_name}): "
+            f"ESPN={espn_temp_f}°F vs NWS={temp}°F (delta={temp_diff:+.1f}°F)",
+            file=sys.stderr,
+        )
+
+    is_retractable = roof_type == "retractable"
+    if is_retractable:
+        weather_source = (
+            "nws_hourly_forecast_retractable_unknown"
+            if roof_state == "retractable_unknown"
+            else "nws_hourly_forecast_retractable_open"
+        )
+    else:
+        weather_source = "nws_hourly_forecast"
+
+    payload = json.dumps(
+        {
+            "venue_id": str(venue_id),
+            "venue_name": venue_name,
+            "retractable_roof": is_retractable,
+            "retractable_roof_status": (
+                "unknown" if roof_state == "retractable_unknown" else ("open" if is_retractable else None)
+            ),
+            "roof_state": roof_state or roof_type,
+            "kickoff_utc": kickoff_utc.isoformat(),
+            "observed_at": observed_at,
+            "latitude": lat,
+            "longitude": lon,
+            "temperature_f": temp,
+            "wind_mph": wind,
+            "espn_temp_f": espn_temp_f,
+            "temp_divergence_f": temp_diff,
+            "nws_period": matched,
+            "source": weather_source,
+        },
+        sort_keys=True,
+    ).encode("utf-8")
+    return {
+        "temp": temp,
+        "wind": wind,
+        "observed_at": observed_at,
+        "weather_source": weather_source,
+        "payload": payload,
+    }
 
 
 def _event_teams(event: dict) -> tuple[str, str] | None:
@@ -369,6 +546,7 @@ def parse_espn_games(
     fetch_time_utc: str,
     fetch_weather: bool = True,
     weather_fetcher=None,
+    fallback_weather_fetcher=None,
     expected_game_ids: set[str] | None = None,
 ) -> list[dict]:
     """Parse one scoreboard into pregame records.
@@ -396,6 +574,13 @@ def parse_espn_games(
     if now_utc.tzinfo is None:
         raise ValueError("fetch_time_utc must include a timezone")
     fetcher = weather_fetcher or fetch_event_weather
+    # Engage NWS fallback automatically only when using the live default fetcher
+    # (never reach out to network when unit tests inject a custom weather_fetcher).
+    fallback_fetcher = (
+        fallback_weather_fetcher
+        if fallback_weather_fetcher is not None
+        else (fetch_nws_weather if weather_fetcher is None else None)
+    )
     records: list[dict] = []
     excluded: set[str] = set()
     problems: list[str] = []
@@ -485,11 +670,31 @@ def parse_espn_games(
             weather_source = "espn_venue_enclosure"
         elif fetch_weather and event.get("id"):
             fetched = fetcher(str(event["id"]))
+            if not (fetched and fetched.get("temp") is not None and fetched.get("wind") is not None):
+                if fallback_fetcher is not None:
+                    venue_id = str(venue.get("id") or "").strip() or None
+                    venue_country = (venue.get("address") or {}).get("country")
+                    espn_temp = parse_optional_float((event.get("weather") or {}).get("temperature"))
+                    effective_roof_state = (
+                        "retractable_unknown"
+                        if venue_name in RETRACTABLE_ROOFS and venue.get("indoor") is None
+                        else roof
+                    )
+                    try:
+                        fetched = fallback_fetcher(
+                            venue_id,
+                            kickoff,
+                            espn_temp_f=espn_temp,
+                            country=venue_country,
+                            roof_state=effective_roof_state,
+                        )
+                    except TypeError:
+                        fetched = fallback_fetcher(venue_id, kickoff)
             if fetched and fetched.get("temp") is not None and fetched.get("wind") is not None:
                 temp = float(fetched["temp"])
                 wind = float(fetched["wind"])
                 weather_observed_at = fetched.get("observed_at")
-                weather_source = "espn_summary_gameinfo"
+                weather_source = fetched.get("weather_source") or "espn_summary_gameinfo"
                 weather_payload = fetched.get("payload")
 
         record = {
@@ -827,6 +1032,32 @@ def active_pricing_rows(rows: list[dict], now: datetime) -> list[dict]:
     ]
 
 
+KNOWN_EXCLUSION_REASONS: frozenset[str] = frozenset({
+    "spread_observed_at",
+    "total_observed_at",
+    "weather_observed_at",
+    "spread_line",
+    "total_line",
+    "weather_values",
+    "retractable_roof_unknown",
+})
+
+
+def _unknown_exclusion_reasons(excluded: list[dict]) -> list[dict]:
+    """Return any excluded entry whose missing_fields is empty/missing or has an unknown reason."""
+    invalid: list[dict] = []
+    for entry in excluded:
+        gid = str(entry.get("game_id") or "")
+        fields = entry.get("missing_fields")
+        if not isinstance(fields, (list, tuple)) or len(fields) == 0:
+            invalid.append({"game_id": gid, "reason": "empty_or_missing_reason"})
+            continue
+        bad = [str(f) for f in fields if not str(f).strip() or str(f).strip() not in KNOWN_EXCLUSION_REASONS]
+        if bad:
+            invalid.append({"game_id": gid, "unknown_reasons": bad})
+    return invalid
+
+
 def pricing_blockers(row: dict) -> list[str]:
     kickoff = kickoff_from_parts(row.get("gameday"), row.get("gametime"))
     missing: list[str] = []
@@ -843,6 +1074,8 @@ def pricing_blockers(row: dict) -> list[str]:
         missing.append("total_line")
     if not weather_values_ok(row):
         missing.append("weather_values")
+    if str(row.get("weather_source") or "").strip() == "nws_hourly_forecast_retractable_unknown":
+        missing.append("retractable_roof_unknown")
     return missing
 
 
@@ -885,12 +1118,31 @@ def overlay_journal(schedule_rows: list[dict], journal_records: list[dict]) -> l
     return overlaid
 
 
+DEFAULT_MAX_EXCLUDED_GAMES = 3  # Placeholder for Nick
+ALLOWED_EXCLUSIONS_PATH = ROOT / "data" / "allowed_context_exclusions.json"
+
+
+def load_allowed_context_exclusions(path: Path | None = None) -> tuple[set[str], int]:
+    """Load committed allowed CONTEXT_MISSING game_ids and max_excluded_games cap."""
+    target = path or ALLOWED_EXCLUSIONS_PATH
+    if not target.exists():
+        return set(), DEFAULT_MAX_EXCLUDED_GAMES
+    raw = json.loads(target.read_text(encoding="utf-8"))
+    allowed = {str(g) for g in (raw.get("allowed_game_ids") or []) if g}
+    cap = int(raw.get("max_excluded_games", DEFAULT_MAX_EXCLUDED_GAMES))
+    return allowed, cap
+
+
 def evaluate_pricing_context(
     schedule_rows: list[dict],
     journal_records: list[dict],
     now: datetime,
     failed_fetches: list[str] | None = None,
     games_ingested: int | None = None,
+    *,
+    allowed_exclusions: set[str] | None = None,
+    max_excluded_games: int = DEFAULT_MAX_EXCLUDED_GAMES,
+    block_on_stale: bool = False,
 ) -> dict:
     """Build the daily provenance report for the active week's unstarted games."""
     if now.tzinfo is None:
@@ -898,6 +1150,8 @@ def evaluate_pricing_context(
     overlaid = overlay_journal(schedule_rows, journal_records)
     pricing = active_pricing_rows(overlaid, now)
     missing = []
+    excluded = []
+    per_game_readiness: dict[str, dict] = {}
     stale = []
     ready_rows = 0
     season = week = None
@@ -905,17 +1159,39 @@ def evaluate_pricing_context(
         season = int(pricing[0]["season"])
         week = int(pricing[0]["week"])
     for row in pricing:
+        gid = str(row.get("game_id") or "")
         blockers = pricing_blockers(row)
         if blockers:
-            missing.append({"game_id": row.get("game_id"), "missing": blockers})
+            missing.append({"game_id": gid, "missing": blockers})
+            excluded.append({
+                "game_id": gid,
+                "status": "CONTEXT_MISSING",
+                "missing_fields": blockers,
+                "reason": f"CONTEXT_MISSING: {', '.join(blockers)}",
+                "ready_for_pricing": False,
+            })
+            per_game_readiness[gid] = {
+                "ready_for_pricing": False,
+                "status": "CONTEXT_MISSING",
+                "missing_fields": blockers,
+                "reason": f"CONTEXT_MISSING: {', '.join(blockers)}",
+            }
         else:
             ready_rows += 1
-        observed = parse_ts(row.get("spread_observed_at"))
-        if observed is not None and now - observed > STALE_AFTER:
+            per_game_readiness[gid] = {
+                "ready_for_pricing": True,
+                "status": "READY",
+                "missing_fields": [],
+            }
+        spread_obs = parse_ts(row.get("spread_observed_at"))
+        weather_obs = parse_ts(row.get("weather_observed_at"))
+        oldest_obs = min((t for t in (spread_obs, weather_obs) if t is not None), default=None)
+        if oldest_obs is not None and now - oldest_obs > STALE_AFTER:
             stale.append({
-                "game_id": row.get("game_id"),
+                "game_id": gid,
                 "spread_observed_at": row.get("spread_observed_at"),
-                "age_hours": round((now - observed).total_seconds() / 3600, 1),
+                "weather_observed_at": row.get("weather_observed_at"),
+                "age_hours": round((now - oldest_obs).total_seconds() / 3600, 1),
             })
     if games_ingested is None and season is not None:
         batches = [
@@ -925,44 +1201,222 @@ def evaluate_pricing_context(
         ]
         latest = max(batches) if batches else None
         games_ingested = sum(1 for value in batches if value == latest) if latest else 0
-    # An empty schedule cannot prove the week is ready. A schedule whose
-    # active week has already kicked off has nothing left to price.
+
+    allow_set = allowed_exclusions if allowed_exclusions is not None else set()
+    unallowed_excluded = [e["game_id"] for e in excluded if e["game_id"] not in allow_set]
+    cap_exceeded = len(excluded) > max_excluded_games
+    unknown_reasons = _unknown_exclusion_reasons(excluded)
+
     if not schedule_rows:
         ready = False
     elif not pricing:
         ready = not failed_fetches
+    elif failed_fetches or (block_on_stale and stale) or ready_rows == 0 or unknown_reasons:
+        ready = False
+    elif cap_exceeded or unallowed_excluded:
+        ready = False
     else:
-        ready = not missing and not failed_fetches
+        ready = True
+
+    if not ready:
+        slate_status = "BLOCKED"
+    elif excluded:
+        slate_status = "PARTIAL"
+    else:
+        slate_status = "FULL"
+
     return {
         "generated_at": now.astimezone(timezone.utc).isoformat(),
         "ruleset": RULESET,
         "season": season,
         "week": week,
+        "slate_status": slate_status,
         "games_in_pricing_window": len(pricing),
         "games_ready": ready_rows,
+        "games_priced": ready_rows if ready else 0,
+        "games_excluded": len(excluded),
         "games_ingested": games_ingested if games_ingested is not None else 0,
         "missing_timestamps": missing,
+        "excluded": excluded,
+        "unallowed_excluded": unallowed_excluded,
+        "unknown_exclusion_reasons": unknown_reasons,
+        "max_excluded_games": max_excluded_games,
+        "cap_exceeded": cap_exceeded,
+        "per_game_readiness": per_game_readiness,
         "stale_captures": stale,
         "failed_fetches": list(failed_fetches or []),
         "ready_for_pricing": ready,
     }
 
 
-def csv_pricing_context_ready(csv_path: Path, now: datetime | None = None) -> bool:
-    """True when every still-unstarted game in the active week can pass the cutoff gate."""
+def _row_referenced_game_ids(row: dict) -> list[str]:
+    """Return every game_id referenced by a single-game prop or multi-game combo/parlay."""
+    gids: list[str] = []
+    primary = str(row.get("game_id") or "").strip()
+    if primary:
+        gids.append(primary)
+    for raw_gid in (row.get("game_ids") or []):
+        g = str(raw_gid or "").strip()
+        if g and g not in gids:
+            gids.append(g)
+    for leg in (row.get("legs") or []):
+        if isinstance(leg, dict):
+            g = str(leg.get("game_id") or "").strip()
+            if g and g not in gids:
+                gids.append(g)
+    return gids
+
+
+def apply_context_exclusion_to_slate_rows(
+    rows: list[dict],
+    report: dict,
+) -> list[dict]:
+    """Ensure CONTEXT_MISSING games (and any prop/combo referencing them) are unpriced.
+
+    An empty, missing, or unknown exclusion reason fails the entire slate closed.
+    """
+    excluded_list = list(report.get("excluded") or [])
+    excluded_map = {
+        str(e["game_id"]): e for e in excluded_list if e.get("game_id")
+    }
+    unknown_reasons = _unknown_exclusion_reasons(excluded_list)
+    whole_slate_blocked = (not report.get("ready_for_pricing", False)) or bool(unknown_reasons)
+    out: list[dict] = []
+    for raw in rows:
+        row = dict(raw)
+        ref_gids = _row_referenced_game_ids(row)
+        matched_excluded = [g for g in ref_gids if g in excluded_map]
+        if whole_slate_blocked or matched_excluded:
+            if unknown_reasons:
+                fields: list[str] = []
+                reason = "CONTEXT_MISSING: unknown_exclusion_reason"
+            elif matched_excluded:
+                fields = []
+                for mg in matched_excluded:
+                    for f in (excluded_map[mg].get("missing_fields") or []):
+                        if f not in fields:
+                            fields.append(f)
+                reason = (
+                    f"CONTEXT_MISSING: {', '.join(fields)}"
+                    if fields
+                    else "CONTEXT_MISSING: slate_blocked"
+                )
+            else:
+                fields = []
+                reason = "CONTEXT_MISSING: slate_blocked"
+            row["context_status"] = "CONTEXT_MISSING"
+            row["context_missing_fields"] = list(fields)
+            row["reason"] = reason
+            row["model_prob"] = None
+            row["fair_line"] = None
+            row["fair_line_yards"] = None
+            row["fair_line_rec"] = None
+            row["proj_yards"] = None
+            row["proj_rec"] = None
+            row["mu_rec"] = None
+            row["proj_pts"] = None
+            row["edge"] = None
+            row["edge_pp"] = None
+            row["actionable"] = False
+            row["actionable_stake"] = 0.0
+            row["stake"] = 0.0
+            row["qualified"] = False
+            row["can_execute"] = False
+        else:
+            row.setdefault("context_status", "READY")
+        out.append(row)
+    return out
+
+
+def csv_pricing_context_status(
+    csv_path: Path,
+    now: datetime | None = None,
+    *,
+    allowed_exclusions: set[str] | None = None,
+    max_excluded_games: int | None = None,
+) -> dict:
+    """Evaluate games.csv readiness with per-game allowed CONTEXT_MISSING exclusions."""
     if not csv_path.exists():
-        return False
+        return {"ready_for_pricing": False, "games_ready": 0, "excluded": [], "stale_captures": [], "reason": "missing_games_csv"}
     with csv_path.open(newline="", encoding="utf-8") as handle:
         reader = csv.DictReader(handle)
         fields = set(reader.fieldnames or [])
         if not set(CONTEXT_FIELDS) <= fields:
-            return False
+            return {"ready_for_pricing": False, "games_ready": 0, "excluded": [], "stale_captures": [], "reason": "missing_context_fields"}
         rows = list(reader)
     moment = now or datetime.now(ET)
+    if moment.tzinfo is None:
+        moment = moment.replace(tzinfo=ET)
     pricing = active_pricing_rows(rows, moment)
     if not pricing:
-        return False
-    return all(not pricing_blockers(row) for row in pricing)
+        return {"ready_for_pricing": False, "games_ready": 0, "excluded": [], "stale_captures": [], "reason": "no_active_pricing_rows"}
+
+    default_allowed, default_cap = load_allowed_context_exclusions()
+    allow_set = allowed_exclusions if allowed_exclusions is not None else default_allowed
+    cap = max_excluded_games if max_excluded_games is not None else default_cap
+
+    excluded = []
+    stale = []
+    ready_rows = 0
+    per_game_readiness: dict[str, dict] = {}
+    for row in pricing:
+        gid = str(row.get("game_id") or "")
+        blockers = pricing_blockers(row)
+        if blockers:
+            excluded.append({
+                "game_id": gid,
+                "status": "CONTEXT_MISSING",
+                "missing_fields": blockers,
+                "ready_for_pricing": False,
+            })
+            per_game_readiness[gid] = {
+                "ready_for_pricing": False,
+                "status": "CONTEXT_MISSING",
+                "missing_fields": blockers,
+            }
+        else:
+            ready_rows += 1
+            per_game_readiness[gid] = {
+                "ready_for_pricing": True,
+                "status": "READY",
+                "missing_fields": [],
+            }
+        observed = parse_ts(row.get("spread_observed_at"))
+        if observed is not None and moment - observed > STALE_AFTER:
+            stale.append({"game_id": gid, "spread_observed_at": row.get("spread_observed_at")})
+
+    unallowed_excluded = [e["game_id"] for e in excluded if e["game_id"] not in allow_set]
+    cap_exceeded = len(excluded) > cap
+    ready = bool(ready_rows > 0 and not stale and not cap_exceeded and not unallowed_excluded)
+    return {
+        "ready_for_pricing": ready,
+        "games_in_pricing_window": len(pricing),
+        "games_ready": ready_rows,
+        "excluded": excluded,
+        "unallowed_excluded": unallowed_excluded,
+        "max_excluded_games": cap,
+        "cap_exceeded": cap_exceeded,
+        "stale_captures": stale,
+        "per_game_readiness": per_game_readiness,
+    }
+
+
+def csv_pricing_context_ready(
+    csv_path: Path,
+    now: datetime | None = None,
+    *,
+    allowed_exclusions: set[str] | None = None,
+    max_excluded_games: int | None = None,
+) -> bool:
+    """True when unstarted games pass cutoff gate (allowing configured CONTEXT_MISSING exclusions)."""
+    return bool(
+        csv_pricing_context_status(
+            csv_path,
+            now,
+            allowed_exclusions=allowed_exclusions,
+            max_excluded_games=max_excluded_games,
+        ).get("ready_for_pricing")
+    )
 
 
 def write_provenance_report(report: dict, report_path: Path | None = None) -> Path:
@@ -988,6 +1442,8 @@ def format_provenance_report(report: dict) -> str:
     ]
     for item in report.get("missing_timestamps") or []:
         lines.append(f"  - {item.get('game_id')}: {', '.join(item.get('missing') or [])}")
+    for item in report.get("excluded") or []:
+        lines.append(f"  - excluded ({item.get('status')}): {item.get('game_id')} [{', '.join(item.get('missing_fields') or [])}]")
     for item in report.get("failed_fetches") or []:
         lines.append(f"  - fetch failed: {item}")
     for item in report.get("stale_captures") or []:
@@ -1083,12 +1539,16 @@ def ingest_week(
 
     schedule = load_schedule_rows(csv_path) if csv_path.exists() else []
     now = datetime.now(ET)
+    allowed_exclusions, max_excluded = load_allowed_context_exclusions()
     report = evaluate_pricing_context(
         schedule,
         load_journal(journal),
         now,
         failed_fetches=[],
         games_ingested=len(records),
+        allowed_exclusions=allowed_exclusions,
+        max_excluded_games=max_excluded,
+        block_on_stale=True,
     )
     report["raw_source_payload"] = raw_rel
     write_provenance_report(report, report_dest)

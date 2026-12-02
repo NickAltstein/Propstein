@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#090A0F">
-  <meta name="build-hash" content="2026-w11-v34">
+  <meta name="build-hash" content="2026-w13-v34">
   <meta name="description" content="PropStein quantitative player props research terminal for NFL &amp; NBA.">
   <link rel="canonical" href="https://propstein.com/">
   <title>PropStein · Quantitative Player Props Terminal</title>
@@ -50,22 +50,24 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/ufc.css?v=2026_v200">
-  <link rel="stylesheet" href="/style.css?v=2026_v264">
+  <link rel="stylesheet" href="/tokens.css?v=2026_v1">
+  <link rel="stylesheet" href="/ufc.css?v=2026_v201">
+  <link rel="stylesheet" href="/style.css?v=2026_v267">
   <link rel="stylesheet" href="/feed-status.css?v=2026_v260">
-  <link rel="stylesheet" href="/refresh-2026.css?v=2026_r16">
-  <link rel="stylesheet" href="/design-system.css?v=2026_v230">
-  <link rel="stylesheet" href="/terminal-ui.css?v=2026_v273">
+  <link rel="stylesheet" href="/refresh-2026.css?v=2026_r17">
+  <link rel="stylesheet" href="/design-system.css?v=2026_v231">
+  <link rel="stylesheet" href="/terminal-ui.css?v=2026_v280">
   <script src="/js/sports/registry.js?v=2026_v179" defer></script>
   <script src="/js/sports/nfl.js?v=2026_v181" defer></script>
   <script src="/js/sports/nba.js?v=2026_v221" defer></script>
   <script src="/js/quant-math.js?v=2026_v215" defer></script>
   <script src="/js/feed-status.js?v=2026_v260" defer></script>
   <script src="/js/market-status.js?v=2026_v5" defer></script>
-  <script src="/app.js?v=2026_v273" defer></script>
+  <script src="/js/price-state.js?v=2026_v2" defer></script>
+  <script src="/app.js?v=2026_v290" defer></script>
   <script src="/js/instrument-panel.js?v=2026_v1" defer></script>
   <script src="/js/sports/ufc.js?v=2026_v200" defer></script>
-  <script src="/js/today-schedule.js?v=2026_v273" defer></script>
+  <script src="/js/today-schedule.js?v=2026_v274" defer></script>
   <script src="/js/front-page.js?v=2026_v254" defer></script>
   <script src="/js/refresh-2026.js?v=2026_r2" defer></script>
 </head>
@@ -236,7 +238,7 @@
               <span>Top</span>
               <span class="chip-count-pill" id="topCount">0</span>
             </button>
-            <button type="button" class="chip-pill" data-mode="all" id="modeAllBtn" role="radio" aria-checked="false" title="Show all modeled player projections">
+            <button type="button" class="chip-pill" data-mode="all" id="modeAllBtn" role="radio" aria-checked="false" title="Show all player props and reference lines">
               <span>All</span>
               <span class="chip-count-pill" id="allCount">0</span>
             </button>
@@ -249,6 +251,14 @@
             <button type="button" class="chip-pill active" data-market="receiving_yards" role="radio" aria-checked="true">Yards</button>
             <button type="button" class="chip-pill" data-market="receptions" role="radio" aria-checked="false">Rec</button>
             <button type="button" class="chip-pill" data-market="anytime_td" role="radio" aria-checked="false">TD</button>
+          </div>
+
+          <div class="chip-divider"></div>
+
+          <!-- High-signal quick filters -->
+          <div class="chip-segment-group" id="signalQuickChips" data-eyebrow="SIGNAL" role="group" aria-label="Signal Filters">
+            <button type="button" class="chip-pill" data-signal-chip="surge" aria-pressed="false">Role Surge</button>
+            <button type="button" class="chip-pill" data-signal-chip="high_var" aria-pressed="false">High Variance</button>
           </div>
 
           <div class="chip-divider"></div>
