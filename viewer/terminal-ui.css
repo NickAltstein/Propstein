@@ -1726,3 +1726,23 @@ html[data-theme="light"] body.terminal-ui .ps-scan-primary {
 html[data-theme="light"] body.terminal-ui .ps-scan-value-book {
   color: #1d4ed8;
 }
+/* Quiet, dismissible first-load status; the public gate remains linked. */
+html body.terminal-ui .terminal-status-strip {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
+  max-width: var(--terminal-content-width); margin: 0 auto; padding: 7px var(--terminal-gutter);
+  box-sizing: border-box; border-bottom: 1px solid var(--terminal-border);
+  color: var(--ink-dim); background: var(--surface-0);
+  font: 500 var(--fs-1)/1.35 var(--terminal-mono);
+}
+html body.terminal-ui .terminal-status-strip[hidden] { display: none !important; }
+html body.terminal-ui .terminal-status-strip a { color: var(--ink); text-decoration: none; }
+html body.terminal-ui .terminal-status-strip button {
+  border: 0; background: none; color: var(--ink-dim); font: inherit; cursor: pointer;
+}
+html body.terminal-ui #stripDismissBtn { margin-left: auto; font-size: 18px; line-height: 1; }
+html body.terminal-ui .strip-gate-track { display: inline-block; width: 42px; height: 3px; margin-left: 7px; background: var(--terminal-border); vertical-align: middle; }
+html body.terminal-ui #stripGateFill { display: block; width: 0; height: 100%; background: var(--quote); }
+@media (max-width: 768px) {
+  html body.terminal-ui .terminal-status-strip { gap: 5px 10px; padding-block: 6px; }
+  html body.terminal-ui #stripDismissBtn { order: -1; margin-left: 0; }
+}

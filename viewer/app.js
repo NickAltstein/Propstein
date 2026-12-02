@@ -1256,6 +1256,7 @@
     await initPlayerPhotos();
     renderSportChrome();
     bindControls();
+    loadPublicGateStatus();
     initInstall();
     initPollingTimer();
     initPullToRefresh();
@@ -1264,6 +1265,24 @@
     checkDeepLinks();
     if ('serviceWorker' in navigator && location.protocol !== 'file:') {
       navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+  }
+
+  async function loadPublicGateStatus() {
+    const status = $('#stripGateStatus');
+    if (!status) return;
+    try {
+      const response = await fetch('/performance/', { cache: 'no-store' });
+      if (!response.ok) throw new Error('Public audit unavailable');
+      const audit = new DOMParser().parseFromString(await response.text(), 'text/html');
+      const gate = audit.querySelector('.pub-gate-title strong')?.textContent?.match(/(\d+)\s*\/\s*(\d+)\s+Prospective Signals/i);
+      if (!gate || Number(gate[2]) !== 600 || Number(gate[1]) > 600) throw new Error('Public gate count unavailable');
+      const count = Number(gate[1]);
+      status.firstChild.textContent = `Gate: ${count}/600 · mean CLV: ${count === 0 ? '— (no prospective sample)' : 'see audit'}`;
+      const fill = $('#stripGateFill');
+      if (fill) fill.style.width = `${Math.min(100, count / 600 * 100)}%`;
+    } catch (_) {
+      status.firstChild.textContent = 'Gate: unavailable · see public audit';
     }
   }
 
@@ -1651,6 +1670,20 @@
     if (modeAllBtn) modeAllBtn.addEventListener('click', () => setPlayMode('all'));
 
     const firstRunBanner = $('#firstRunBriefing');
+    const statusStrip = $('#terminalStatusStrip');
+    if (statusStrip) {
+      try { statusStrip.hidden = sessionStorage.getItem('propstein_status_strip_dismissed') === '1'; } catch (_) {}
+      $('#stripDismissBtn')?.addEventListener('click', () => {
+        statusStrip.hidden = true;
+        try { sessionStorage.setItem('propstein_status_strip_dismissed', '1'); } catch (_) {}
+      });
+      $('#stripBriefingBtn')?.addEventListener('click', () => {
+        if (firstRunBanner) {
+          firstRunBanner.hidden = false;
+          firstRunBanner.style.display = 'flex';
+        }
+      });
+    }
     const dismissBriefingBtn = $('#dismissBriefingBtn');
     const enterTerminalBtn = $('#enterTerminalBtn');
     const settingsBriefingBtn = $('#settingsBriefingBtn');
@@ -2896,6 +2929,8 @@
     if (!banner) return;
     const health = feedHealthStates();
     const derived = marketStatus();
+    if ($('#stripFeedStatus')) $('#stripFeedStatus').textContent = derived.headline || derived.label;
+    if ($('#stripVerifiedCount')) $('#stripVerifiedCount').textContent = `Verified opportunities: ${derived.verifiedCount}`;
     const quoteStatus = elById('terminalQuoteStatus');
     if (quoteStatus) {
       const compact = {
