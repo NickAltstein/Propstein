@@ -74,7 +74,7 @@ def test_legacy_line_changed_preserved_pre_amendment():
         scheduled_start="2026-11-18T01:00:00+00:00",
     )
     assert match_close(expected, observed).reason_code == LINE_CHANGED
-    # Observations captured on 2026-11-18 (before 2026-12-04T00:00:00Z) stay under pre-amendment rules
+    # Observations captured on 2026-11-18 (before 2026-12-04T05:00:00Z) stay under pre-amendment rules
     res = evaluate_post_amendment_close(
         event_id="evt-1",
         market="receiving_yards",
@@ -480,7 +480,7 @@ def test_amendment_003_effective_timestamp_matches_doc_and_code():
     hist_match = re.search(r"captured before `([^`]+)`", doc)
     assert eff_match is not None
     assert hist_match is not None
-    assert eff_match.group(1) == AMENDMENT_003_EFFECTIVE_AT_ISO == "2026-12-04T00:00:00Z"
+    assert eff_match.group(1) == AMENDMENT_003_EFFECTIVE_AT_ISO == "2026-12-04T05:00:00Z"
     assert hist_match.group(1) == AMENDMENT_003_EFFECTIVE_AT_ISO
     assert AMENDMENT_003_EFFECTIVE_AT == datetime.fromisoformat(
         AMENDMENT_003_EFFECTIVE_AT_ISO.replace("Z", "+00:00")
