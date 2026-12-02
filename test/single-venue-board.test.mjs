@@ -300,7 +300,7 @@ test('model-less NBA row shows Model unavailable in headline and quote details d
 
   const emptyHtml = registry.get('#emptyState').innerHTML;
   assert.match(emptyHtml, /View quote details/);
-  assert.match(emptyHtml, /Kalshi · 5m ago/);
+  assert.match(emptyHtml, /Kalshi · <span class="quote-age quote-age-unknown"[^>]*>5m ago<\/span>/);
 
   // Verify the actual DOM click path inside #emptyState opens #detailDialog (regression guard).
   registry.get('#emptyState').dispatchEvent({
