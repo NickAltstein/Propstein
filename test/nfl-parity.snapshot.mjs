@@ -65,6 +65,9 @@ function stripWhitelisted(value) {
 function dumpRegistry(registry) {
   const out = {};
   for (const [selector, el] of [...registry.entries()].sort()) {
+    // Offline cache chrome is covered by its browser test; this frozen live
+    // model parity snapshot should not change for an empty status element.
+    if (selector === '#offlineSlateNotice') continue;
     out[selector] = { innerHTML: el.innerHTML, textContent: el.textContent };
   }
   return canonical(out);
