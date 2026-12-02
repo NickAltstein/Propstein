@@ -26,17 +26,6 @@
       ]
     },
     {
-      "check": "bottomBar",
-      "fixed_by": "PR 3",
-      "why": "the fixed Slate/Audit bar covers the last content; needs bottom padding = bar height + safe-area inset",
-      "scenarios": [
-        "home--375",
-        "home--390",
-        "home--430",
-        "home--768"
-      ]
-    },
-    {
       "check": "numberOnce",
       "fixed_by": "PR 3",
       "why": "projection / CI / fair repeat inside a card",
