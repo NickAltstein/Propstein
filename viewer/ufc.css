@@ -21,13 +21,18 @@
 body.ufc-active #homeEdgePreview, body.ufc-active .toast { display: none !important; }
 /* The UFC tab has no priced prop slate, so the NFL-only board surfaces stay hidden
    while it is open: the Line Pricer, the player-props list and the button that opens
-   it, and the NFL filter chips. showUfc() sets body.ufc-active; switching back
-   (showSchedule) removes it, which restores them unchanged. The chip rule outranks
-   terminal-ui.css's `.terminal-scrolled .terminal-board-controls { display: flex !important }`. */
+   it, the NFL filter chips, and the NFL price-feed status (snapshot strip, the
+   "Price check" line and the header status label), which under a UFC empty state
+   would read as a UFC feed. showUfc() sets body.ufc-active; switching back
+   (showSchedule) removes it, which restores them unchanged. The chip and status
+   rules outrank terminal-ui.css's `!important` display rules for those elements. */
 body.ufc-active #pickFlow,
 body.ufc-active #fullPlayerBoard,
 body.ufc-active #explorePropsBtn,
-html body.terminal-ui.ufc-active .pw-filterbar .terminal-board-controls { display: none !important; }
+html body.terminal-ui.ufc-active .pw-filterbar .terminal-board-controls,
+html body.terminal-ui.ufc-active #slateBoard > .terminal-snapshot-strip,
+html body.terminal-ui.ufc-active #slateBoard > .trust-line,
+html body.terminal-ui.ufc-active .pw-topbar .pw-topbar-right > #terminalQuoteStatus { display: none !important; }
 
 .ufc-honesty { grid-column: 1 / -1; padding: var(--sp-3) var(--sp-4); border: 1px solid rgba(245,158,11,.25); border-left: 3px solid var(--u-warn); border-radius: var(--r-3); background: rgba(245,158,11,.07); color: #cbd5e1; font: 500 var(--fs-3)/1.45 var(--u-sans); }
 .ufc-honesty strong { color: #fbbf24; }

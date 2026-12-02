@@ -6,7 +6,8 @@ import path from 'node:path';
 import { chromium } from 'playwright-core';
 
 // The UFC tab has no priced prop slate. It used to show "No current UFC slate"
-// above the NFL Line Pricer, the NFL filter chips and the NFL player cards,
+// above the NFL Line Pricer, the NFL filter chips, the NFL player cards and the
+// NFL price-feed status (snapshot strip, "Price check" line, header status),
 // because showUfc() only swapped the Today schedule. This pins that the UFC tab
 // shows none of those, and that switching back to NFL restores them unchanged.
 
@@ -59,6 +60,9 @@ const surfaces = (page) => page.evaluate(() => {
     board: shown(document.querySelector('#fullPlayerBoard')),
     exploreBtn: shown(document.querySelector('#explorePropsBtn')),
     chips: shown(document.querySelector('.pw-filterbar .terminal-board-controls')),
+    feedStrip: shown(document.querySelector('#slateBoard > .terminal-snapshot-strip')),
+    priceCheck: shown(document.querySelector('#slateBoard > .trust-line')),
+    quoteStatus: shown(document.querySelector('#terminalQuoteStatus')),
     visibleCards: [...document.querySelectorAll('[data-scan-card]')].filter(shown).length,
     renderedCards: document.querySelectorAll('#cardView [data-scan-card]').length,
   };
@@ -93,6 +97,8 @@ for (const { width, height, switcher } of [
       assert.equal(nfl.pricer, true, 'NFL shows the Line Pricer');
       assert.equal(nfl.board, true, 'NFL shows the player props board');
       assert.equal(nfl.chips, true, 'NFL shows its filter chips');
+      assert.equal(nfl.feedStrip, true, 'NFL shows its price-feed strip');
+      assert.equal(nfl.quoteStatus, true, 'NFL shows the header price status');
 
       await page.click(`${switcher} [data-sport="ufc"]`);
       await page.waitForFunction(() => document.body.classList.contains('ufc-active'));
@@ -103,6 +109,9 @@ for (const { width, height, switcher } of [
       assert.equal(ufc.pricer, false, 'the NFL Line Pricer is hidden on the UFC tab');
       assert.equal(ufc.exploreBtn, false, 'the button that opens the NFL board is hidden on the UFC tab');
       assert.equal(ufc.chips, false, 'the NFL filter chips are hidden on the UFC tab');
+      assert.equal(ufc.feedStrip, false, 'the NFL price-feed strip is hidden on the UFC tab');
+      assert.equal(ufc.priceCheck, false, 'the NFL "Price check" line is hidden on the UFC tab');
+      assert.equal(ufc.quoteStatus, false, 'the header NFL price status is hidden on the UFC tab');
 
       // showUfc() scrolls to the schedule, and at phone width the league strip hides
       // while the page is scrolled (existing behaviour), so scroll back up first, as a user would.
@@ -115,6 +124,9 @@ for (const { width, height, switcher } of [
       assert.equal(back.board, true, 'the player props board is back on NFL');
       assert.equal(back.exploreBtn, nfl.exploreBtn, 'the explore button is as before');
       assert.equal(back.chips, true, 'the filter chips are back on NFL');
+      assert.equal(back.feedStrip, nfl.feedStrip, 'the price-feed strip is as before');
+      assert.equal(back.priceCheck, nfl.priceCheck, 'the "Price check" line is as before');
+      assert.equal(back.quoteStatus, nfl.quoteStatus, 'the header price status is as before');
       assert.equal(back.renderedCards, nfl.renderedCards, 'the same NFL cards are rendered after switching back');
       assert.deepEqual(pageErrors, []);
     } finally {
