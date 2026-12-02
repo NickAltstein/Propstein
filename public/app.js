@@ -1251,6 +1251,14 @@
     // adapter.slates, so autopilot-registered weeks must exist before the
     // selector (and mobile twin) are populated. Fail-closed — see above.
     await initSlateIndex();
+    if (navigator.onLine === false) {
+      const cached = readOfflineSlate();
+      if (cached?.config) {
+        if (!SLATES[cached.slateKey]) SLATES[cached.slateKey] = cached.config;
+        state.slateKey = cached.slateKey;
+        state.noCurrentSlate = false;
+      }
+    }
     // v155: headshot map BEFORE first render so avatars paint with the board.
     // 4s abort guard keeps boot honest on a dead network.
     await initPlayerPhotos();
@@ -2426,6 +2434,32 @@
   // ── §12. Data ingestion — fetch, slate loading, feed health ───────────
 
   const REVALIDATED_DATA_RE = /(?:^|\/)(?:slate_[^/.]+|snapshots_[^/.]+)\.json$/;
+  const OFFLINE_SLATE_KEY = 'propstein_last_viewed_slate_v1';
+
+  function saveOfflineSlate(slateKey, rows, games, config) {
+    try {
+      localStorage.setItem(OFFLINE_SLATE_KEY, JSON.stringify({ slateKey, rows, games, config, savedAt: new Date().toISOString() }));
+    } catch (_) { /* Storage is optional. */ }
+  }
+
+  function readOfflineSlate(slateKey) {
+    try {
+      const cached = JSON.parse(localStorage.getItem(OFFLINE_SLATE_KEY) || 'null');
+      return cached && (!slateKey || cached.slateKey === slateKey) && Array.isArray(cached.rows) && Array.isArray(cached.games)
+        && Number.isFinite(Date.parse(cached.savedAt)) ? cached : null;
+    } catch (_) { return null; }
+  }
+
+  function renderOfflineSlateNotice() {
+    const notice = $('#offlineSlateNotice');
+    if (!notice) return;
+    const savedAt = state.offlineSnapshot?.savedAt;
+    notice.hidden = !savedAt;
+    if (savedAt) {
+      const label = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }).format(new Date(savedAt));
+      notice.textContent = `Offline saved slate · Last updated ${label} · Research only. Live prices unavailable.`;
+    }
+  }
 
   async function fetchData(path) {
     // A stalled dependency must resolve to the fail-closed UI, not leave the
@@ -2552,6 +2586,8 @@
 
   async function renderEmptySlate() {
     state.slateKey = null;
+    state.offlineSnapshot = null;
+    renderOfflineSlateNotice();
     state.slate = [];
     state.games = [];
     state.picks = {};
@@ -2615,9 +2651,14 @@
       fetchJsonStatus('feeds/feed_status.json', { sports: {} }),
       fetchJson('verification_windows.json', null)
     ]);
-    const slate = slateRes.data;
-    const games = gamesRes.data;
-    const odds = oddsRes.data;
+    const cached = !slateRes.ok || !gamesRes.ok ? readOfflineSlate(slateKey) : null;
+    state.offlineSnapshot = cached;
+    const slate = cached ? cached.rows : slateRes.data;
+    const games = cached ? cached.games : gamesRes.data;
+    const odds = cached ? { quotes: [], feed_status: 'absent' } : oddsRes.data;
+    if (!cached && slateRes.ok && gamesRes.ok && !config.historical && !config.marketOnly
+      && Array.isArray(slate) && Array.isArray(games)) saveOfflineSlate(slateKey, slate, games, config);
+    renderOfflineSlateNotice();
     const newsState = newsRes.data;
 
     // Keep excluded players in the immutable slate artifact for audit, but
@@ -2633,7 +2674,7 @@
     // A published model with pre-pricing context is research data, not a fixture.
     state.featureContextLocked = SPORT_ID === 'nfl' && !slateContextReady(state.slate, config);
     state.picks = picks && typeof picks === 'object' ? picks : {};
-    state.livePicks = livePicksRes.ok && Array.isArray(livePicksRes.data?.picks)
+    state.livePicks = !cached && livePicksRes.ok && Array.isArray(livePicksRes.data?.picks)
       ? livePicksRes.data : { picks: [] };
     state.injuries = injuries && typeof injuries === 'object' ? injuries : { injuries: [], impacted_beneficiaries: {} };
     // Slate switches invalidate the drawer body (it is built at toggle time
@@ -2641,6 +2682,7 @@
     const availabilityDrawer = $('#availabilityDetails') || $('#injuryDetails');
     if (availabilityDrawer) availabilityDrawer.hidden = true;
     state.odds = normalizeFeed(odds);
+    if (cached) state.odds = { quotes: [], feed_status: 'absent' };
     applyFeedGate(feedStatusRes && feedStatusRes.data);
     state.newsWatcherState = newsState && typeof newsState === 'object' ? newsState : { teams_locked: {}, players_pending: {} };
     state.breakerConfig = breakerCfg && typeof breakerCfg === 'object' && breakerCfg.sports ? breakerCfg : null;
