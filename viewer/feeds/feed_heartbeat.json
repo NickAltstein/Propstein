@@ -2,62 +2,53 @@
   "schema_version": "feed-heartbeat.v1",
   "sports": {
     "nba": {
-      "last_success_at": "2026-12-02T14:31:09Z",
+      "last_success_at": "2026-12-02T16:32:54Z",
       "last_success_quotes": 129,
       "last_error": "empty/zero-event response: 0 Kalshi quotes",
-      "last_error_at": "2026-12-02T01:00:11Z",
-      "last_attempt_at": "2026-12-02T14:31:09Z",
+      "last_error_at": "2026-12-02T16:32:55Z",
+      "last_attempt_at": "2026-12-02T16:32:55Z",
       "schedule": {
-        "observed_at": "2026-12-02T14:31:09Z",
+        "observed_at": "2026-12-02T16:32:55Z",
         "state": "pending",
         "starts": [
-          "2026-12-03T00:00:00Z",
-          "2026-12-03T00:00:00Z",
-          "2026-12-03T00:30:00Z",
-          "2026-12-03T01:00:00Z",
-          "2026-12-03T01:00:00Z",
-          "2026-12-03T01:00:00Z",
-          "2026-12-03T01:00:00Z",
-          "2026-12-03T01:00:00Z",
-          "2026-12-03T01:00:00Z",
-          "2026-12-03T02:00:00Z",
-          "2026-12-03T03:30:00Z"
+          "2026-12-05T00:00:00Z",
+          "2026-12-05T02:30:00Z"
         ]
       }
     },
     "nfl": {
-      "last_success_at": "2026-12-02T16:16:29Z",
-      "last_success_quotes": 74,
+      "last_success_at": "2026-12-02T16:33:10Z",
+      "last_success_quotes": 80,
       "last_error": "empty/zero-event response: 0 Polymarket quotes",
       "last_error_at": "2026-12-02T01:00:23Z",
-      "last_attempt_at": "2026-12-02T16:16:29Z",
+      "last_attempt_at": "2026-12-02T16:33:10Z",
       "schedule": {
         "observed_at": null,
         "state": null,
         "starts": []
       },
       "slate_state": {
-        "observed_at": "2026-12-02T16:16:29Z",
+        "observed_at": "2026-12-02T16:33:10Z",
         "state_since": "2026-12-02T01:55:20Z",
         "state": "OK",
-        "detail": "slate '2026_w13' has 480 priced row(s)",
+        "detail": "slate '2026_w13' has 482 priced row(s)",
         "slate_key": "2026_w13",
         "since": null,
         "alarm_after": null,
         "overdue": false,
         "exclusions": [],
-        "priced_rows": 480,
+        "priced_rows": 482,
         "markets": null
       },
       "line_collisions_excluded": 0,
       "fetch_counters": {
-        "observed_at": "2026-12-02T16:16:29Z",
+        "observed_at": "2026-12-02T16:33:10Z",
         "events": 13,
-        "matched": 74,
+        "matched": 80,
         "skipped_low_liquidity": 0,
         "skipped_off_slate": 50,
         "skipped_unparsed": 0,
-        "skipped_no_book": 641,
+        "skipped_no_book": 638,
         "unparsed_market_ids": [],
         "line_collisions_excluded": 0
       }
