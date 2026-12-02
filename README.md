@@ -155,4 +155,4 @@ curl -s -X POST https://propstein.com/api/v1/verify-receipt \
 
 ## License
 
-Proprietary / All Rights Reserved © [Nick Altstein](https://github.com/NickAltstein) — Live Terminal: [propstein.com](https://propstein.com)
+Apache-2.0 — see [LICENSE](LICENSE). © [Nick Altstein](https://github.com/NickAltstein) — Live Terminal: [propstein.com](https://propstein.com)

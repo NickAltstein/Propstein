@@ -948,7 +948,7 @@ def responsible_gaming_page():
       market to minors, publish our full track record including losing
       weeks, and keep this page and the site-wide 1-800-GAMBLER footer
       visible on every page. If you think we are falling short of any of
-      these, tell us at <strong>[CONTACT EMAIL]</strong>.</p>
+      these, tell us at <strong>support@propstein.com</strong>.</p>
     </section>"""
     return page(
         "PropStein Responsible Gaming &mdash; Limits, Self-Exclusion and Help",

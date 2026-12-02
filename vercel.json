@@ -31,6 +31,10 @@
     "deploy-gate-sweep": {
       "schedule": "41 * * * *",
       "function": "api/schedules/dispatch"
+    },
+    "feed-age-watch": {
+      "schedule": "17,47 * * * *",
+      "function": "api/schedules/dispatch"
     }
   },
   "git": {

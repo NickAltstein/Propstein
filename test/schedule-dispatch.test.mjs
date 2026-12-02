@@ -247,3 +247,32 @@ test('the deploy gate workflow turns the sweep input into --sweep', () => {
   assert.match(yml, /SWEEP: \$\{\{ github\.event_name == 'workflow_dispatch' && inputs\.sweep \}\}/);
   assert.match(yml, /\[ "\$SWEEP" = "true" \]; then\n\s+python3 scripts\/deploy_gate\.py --sweep/);
 });
+
+test('the feed age watch dispatches on the GitHub cron minutes', async () => {
+  assert.equal(vercel.schedules['feed-age-watch'].schedule, '17,47 * * * *');
+  const yml = fs.readFileSync(path.join(ROOT, '.github/workflows/feed_age_watch.yml'), 'utf8');
+  assert.match(yml, /cron: '17,47 \* \* \* \*'/);
+  const f = fakeFetch();
+  const result = await runSchedule(meta('feed-age-watch', '2026-11-24T19:17:00Z'), {
+    env: ENV, now: new Date('2026-11-24T19:20:00Z'), fetchImpl: f.impl, log: quiet,
+  });
+  assert.equal(result.status, 'dispatched');
+  assert.match(f.of('dispatch')[0].url, /\/workflows\/feed_age_watch\.yml\/dispatches$/);
+});
+
+test('a red feed age run (the degraded-feed alarm) covers its slot; a cancelled one does not', async () => {
+  const at = { env: ENV, now: new Date('2026-11-24T19:20:00Z'), log: quiet };
+  const failed = fakeFetch(204, '', { runs: [{ id: 9, status: 'completed', conclusion: 'failure', event: 'schedule' }] });
+  const covered = await runSchedule(meta('feed-age-watch', '2026-11-24T19:17:00Z'), { ...at, fetchImpl: failed.impl });
+  assert.equal(covered.status, 'skipped_covered');
+  assert.equal(failed.of('dispatch').length, 0);
+  const cancelled = fakeFetch(204, '', { runs: [{ id: 10, status: 'completed', conclusion: 'cancelled', event: 'schedule' }] });
+  const redo = await runSchedule(meta('feed-age-watch', '2026-11-24T19:17:00Z'), { ...at, fetchImpl: cancelled.impl });
+  assert.equal(redo.status, 'dispatched');
+});
+
+test('other schedules still treat a failed run as not covering the slot', async () => {
+  const f = fakeFetch(204, '', { runs: [{ id: 11, status: 'completed', conclusion: 'failure', event: 'schedule' }] });
+  const result = await runSchedule(meta('odds-freshness'), { env: ENV, now: NOW, fetchImpl: f.impl, log: quiet });
+  assert.equal(result.status, 'dispatched');
+});
