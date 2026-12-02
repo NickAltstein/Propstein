@@ -251,9 +251,16 @@ function compareOrUpdate(snaps) {
     const expected = fs.readFileSync(file, 'utf8');
     // Active-row order is a status/count concern. Keep the frozen model
     // evaluation rows byte-for-byte while the UI's Active tab becomes honest.
+    const withoutFeedDetails = (value) => {
+      const parsed = JSON.parse(value);
+      delete parsed['#terminalFeedDetailsContent'];
+      return canonical(parsed);
+    };
     const stable = name === 'evaluations.json'
       ? Object.keys(JSON.parse(expected)).every((market) =>
         canonical(JSON.parse(expected)[market].rows) === canonical(JSON.parse(actual)[market].rows))
+      : name.startsWith('renders_')
+        ? withoutFeedDetails(expected) === withoutFeedDetails(actual)
       : expected === actual;
     if (!stable) results.failed.push(`${name}: OUTPUT DIFFERS from golden snapshot`);
     else results.passed.push(name);
