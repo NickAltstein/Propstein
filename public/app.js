@@ -2963,16 +2963,56 @@
     }
     const details = elById('terminalFeedDetailsContent');
     if (details) {
-      const allQuotes = state.odds.quotes || [];
-      const receipts = allQuotes.filter((quote) => quote.verification_receipt_id).length;
-      const rejected = allQuotes.filter((quote) => quote.verification_status === 'REJECTED').length;
+      // Count and explain the exact market quote set used by the offer list.
+      // OBSERVED quotes can still fail a clause, so status alone is not a
+      // reliable rejection count.
+      const offers = derived.offers;
+      const allQuotes = offers.map((offer) => offer.quote);
+      const failedClauses = (quote) => (quote.verification_clauses || []).filter((clause) => clause.passed === false);
+      const failed = offers.filter((offer) => failedClauses(offer.quote).length || offer.quote.verification_status === 'REJECTED').length;
+      const verified = offers.filter((offer) => offer.verification === 'verified' && !failedClauses(offer.quote).length).length;
       const latestValidation = allQuotes.map((quote) => quote.verification_checked_at).filter(Boolean).sort().at(-1);
-      const reasons = allQuotes.flatMap((quote) => (quote.verification_clauses || [])
-        .filter((clause) => clause.passed === false).map((clause) => clause.clause_id || 'unspecified'));
-      const offerRows = derived.offers.map((offer) => `<li>${esc(offer.quote.player_name || offer.quote.player_id || 'Quote')} · ${esc(offer.freshness)} · ${esc(offer.verification)} · ${esc(offer.qualification)} · ${esc(offer.lifecycle)}</li>`).join('');
-      details.innerHTML = `<span>${allQuotes.length} ingested quotes · ${receipts} receipt matches · ${rejected} rejected · ${derived.verifiedCount} verified opportunities in this market.</span>
+      const reasonLabels = {
+        V1_receipt: 'receipt check failed',
+        V2_staleness: 'quote freshness check failed',
+        V3_conflict: 'cross-source verification failed'
+      };
+      const reasons = new Map();
+      offers.forEach(({ quote }) => {
+        const clauses = failedClauses(quote);
+        const labels = clauses.length
+          ? clauses.map((clause) => clause.clause_id === 'V3_conflict' && clause.actual == null
+            ? 'cross-source verification unavailable'
+            : reasonLabels[clause.clause_id] || 'verification check failed')
+          : quote.verification_status === 'REJECTED' ? ['verification rejected'] : [];
+        new Set(labels).forEach((label) => reasons.set(label, (reasons.get(label) || 0) + 1));
+      });
+      const offerRows = offers.map(({ quote, verification }) => {
+        const market = String(quote.market || 'market').replace(/_/g, ' ');
+        const line = Number.isFinite(Number(quote.line)) ? Number(quote.line).toFixed(1) : 'line unknown';
+        const prices = [
+          quoteHasPrice(quote, 'OVER') ? `Over ${formatOfferPrice(quote, 'OVER')}` : null,
+          quoteHasPrice(quote, 'UNDER') ? `Under ${formatOfferPrice(quote, 'UNDER')}` : null
+        ].filter(Boolean).join(' / ') || 'price unavailable';
+        const status = failedClauses(quote).length || quote.verification_status === 'REJECTED'
+          ? 'unverified · check failed' : verification === 'verified' ? 'verified' : 'unverified';
+        const sourceHost = (() => {
+          try {
+            const url = new URL(quote.source);
+            return /^https?:$/.test(url.protocol) ? url.hostname : null;
+          } catch (_) { return null; }
+        })();
+        const sourceLink = (() => {
+          try {
+            const url = new URL(quote.source_url);
+            return url.protocol === 'https:' ? `<a href="${esc(url.href)}" target="_blank" rel="noopener noreferrer">Market source</a>` : '';
+          } catch (_) { return ''; }
+        })();
+        return `<li>${esc(quote.player_name || quote.player_id || 'Quote')} · ${esc(market)} ${esc(line)} · ${esc(prices)} · ${esc(quote.book || 'venue unknown')} · ${sourceHost ? `feed ${esc(sourceHost)}` : 'feed source unavailable'}${sourceLink ? ` · ${sourceLink}` : ''} · ${esc(offerAgeLabel(quote))} · ${esc(status)}</li>`;
+      }).join('');
+      details.innerHTML = `<span>${offers.length} quotes received · ${verified} verified · ${failed} quotes with failed checks · ${derived.verifiedCount} verified opportunities in this market.</span>
         <span>Provider quote: ${esc(allQuotes.map((quote) => quote.quoted_at).filter(Boolean).sort().at(-1) || 'unknown')} · Ingested: ${esc(state.odds.updated_at || 'unknown')} · Validated: ${esc(latestValidation || 'unknown')} · Refresh attempted: ${esc(derived.lastRefreshAttemptAt || 'not yet')}.</span>
-        ${reasons.length ? `<span>Rejection reasons: ${esc([...new Set(reasons)].join(', '))}.</span>` : ''}
+        ${reasons.size ? `<span>Verification failures: ${esc([...reasons].map(([label, count]) => `${count} ${label}`).join(' · '))}.</span>` : ''}
         <span>Verified means provenance and freshness checks passed; it does not guarantee execution, availability, model quality, or a winning outcome.</span>
         ${offerRows ? `<span>Current market offers:</span><ul>${offerRows}</ul>` : ''}`;
     }
