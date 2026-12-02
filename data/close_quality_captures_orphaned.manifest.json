@@ -1,0 +1,140 @@
+{
+  "schema": "propstein.close_quality_captures_orphaned.v1",
+  "file": "data/close_quality_captures_orphaned.jsonl",
+  "sha256": "2f3b67a834c90a7a6facc074e4a2cb779a3ff9964ee6f0623972e6e3c7d98e29",
+  "records": 279,
+  "why": "Captures recorded by close-quality-capture runs whose data PRs never merged. Each segment is copied byte-for-byte from its PR branch's data/close_quality_captures.jsonl; record_id and prev_record_hash are unchanged. Each segment's first prev_record_hash is the sha256 of the main-log line it was chained from (anchors_to_main_line_sha256), so segments fork from data/close_quality_captures.jsonl rather than continuing it. They are not appended to the main log, which keeps its own chain intact.",
+  "segments": [
+    {
+      "source_pr": 771,
+      "source_branch": "data/close-quality-capture-20261129T011138Z",
+      "source_head_sha": "04cfb66340c260a26ca4d6d859c4e96d56d73154",
+      "records": 13,
+      "line_range": [
+        1,
+        13
+      ],
+      "first_record_id": "a9ef8d41eeadb51f64229f6b",
+      "last_record_id": "d62cfd5cc563d206206f98b8",
+      "captured_at_first": "2026-11-29T01:11:36.729249+00:00",
+      "captured_at_last": "2026-11-29T01:11:38.014072+00:00",
+      "games": [
+        "nba-20261128-PHI-HOU"
+      ],
+      "chain_intact_from_anchor": true,
+      "anchors_to_main_line_sha256": "7a507e3494cf2593ceb884f5b4eb2e9bb742217595a7feba115ab33433a9e881",
+      "anchors_to_main_line_number": 6032
+    },
+    {
+      "source_pr": 878,
+      "source_branch": "data/close-quality-capture-20261129T202404Z",
+      "source_head_sha": "1155ef8e0c10e0d5432de98fa596a276a1f0c60c",
+      "records": 106,
+      "line_range": [
+        14,
+        119
+      ],
+      "first_record_id": "151c3d8849596184c338407a",
+      "last_record_id": "16a691259b2371cc77f0738f",
+      "captured_at_first": "2026-11-29T20:23:32.784119+00:00",
+      "captured_at_last": "2026-11-29T20:24:03.661572+00:00",
+      "games": [
+        "2026_12_NE_LAC",
+        "2026_12_SEA_SF",
+        "2026_12_WAS_ARI",
+        "nba-20261129-BOS-SAS",
+        "nba-20261129-LAL-MEM",
+        "nba-20261129-MIA-CLE"
+      ],
+      "chain_intact_from_anchor": true,
+      "anchors_to_main_line_sha256": "423cce684a3cad5992edf3440e637a3b755974c875f372d4e5a27c0436628950",
+      "anchors_to_main_line_number": 7564
+    },
+    {
+      "source_pr": 880,
+      "source_branch": "data/close-quality-capture-20261129T202749Z",
+      "source_head_sha": "6befd38fe615baf809df3da9c7d554eb2ecb7586",
+      "records": 106,
+      "line_range": [
+        120,
+        225
+      ],
+      "first_record_id": "9b6843754c9a51dbdbadcaa2",
+      "last_record_id": "75afee0da8f4e71395b5b0d0",
+      "captured_at_first": "2026-11-29T20:27:28.064197+00:00",
+      "captured_at_last": "2026-11-29T20:27:48.445057+00:00",
+      "games": [
+        "2026_12_NE_LAC",
+        "2026_12_SEA_SF",
+        "2026_12_WAS_ARI",
+        "nba-20261129-BOS-SAS",
+        "nba-20261129-LAL-MEM",
+        "nba-20261129-MIA-CLE"
+      ],
+      "chain_intact_from_anchor": true,
+      "anchors_to_main_line_sha256": "423cce684a3cad5992edf3440e637a3b755974c875f372d4e5a27c0436628950",
+      "anchors_to_main_line_number": 7564
+    },
+    {
+      "source_pr": 935,
+      "source_branch": "data/close-quality-capture-20261130T020944Z",
+      "source_head_sha": "c30eb1b2c871f3c6df10ad9cc70f206240b02436",
+      "records": 15,
+      "line_range": [
+        226,
+        240
+      ],
+      "first_record_id": "b871c51728477efdd838e3dc",
+      "last_record_id": "17b8b723761835f280b38d4e",
+      "captured_at_first": "2026-11-30T02:09:41.520505+00:00",
+      "captured_at_last": "2026-11-30T02:09:44.315125+00:00",
+      "games": [
+        "nba-20261129-MIN-SAC"
+      ],
+      "chain_intact_from_anchor": true,
+      "anchors_to_main_line_sha256": "384ace64f3b9067f9b86e7a686876ef056277809484880512698f5d58f29d5c8",
+      "anchors_to_main_line_number": 9149
+    },
+    {
+      "source_pr": 1036,
+      "source_branch": "data/close-quality-capture-20261130T230733Z",
+      "source_head_sha": "ec36582657c4c7a539db91a3a434b775addd6e01",
+      "records": 25,
+      "line_range": [
+        241,
+        265
+      ],
+      "first_record_id": "e9d5420116e5b15e6e7abedd",
+      "last_record_id": "58a5769bfbfd0716dfb3025d",
+      "captured_at_first": "2026-11-30T23:07:28.300209+00:00",
+      "captured_at_last": "2026-11-30T23:07:33.275553+00:00",
+      "games": [
+        "nba-20261130-DEN-DET",
+        "nba-20261130-WAS-CHA"
+      ],
+      "chain_intact_from_anchor": true,
+      "anchors_to_main_line_sha256": "0157198d35d8be5c65f0a19692cd196c81efb43797628a3998b539199d9c041d",
+      "anchors_to_main_line_number": 9189
+    },
+    {
+      "source_pr": 1071,
+      "source_branch": "data/close-quality-capture-20261201T030919Z",
+      "source_head_sha": "47db097cfad3c756e584762f313c5805348d0c12",
+      "records": 14,
+      "line_range": [
+        266,
+        279
+      ],
+      "first_record_id": "f3319ed19eaf2c1fc2397310",
+      "last_record_id": "f3a1d6314faccbe8e8f06079",
+      "captured_at_first": "2026-12-01T03:09:16.226548+00:00",
+      "captured_at_last": "2026-12-01T03:09:18.369939+00:00",
+      "games": [
+        "nba-20261130-NOP-SAC"
+      ],
+      "chain_intact_from_anchor": true,
+      "anchors_to_main_line_sha256": "7e395543c6951fa13491efce8706b9c5560511f766551f72314f3029c9be9721",
+      "anchors_to_main_line_number": 10145
+    }
+  ]
+}
