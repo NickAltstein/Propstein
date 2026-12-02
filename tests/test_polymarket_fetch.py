@@ -74,6 +74,25 @@ def test_build_quote_refuses_dead_markets():
     assert pm.build_quote(market, {}, row, "receiving_yards") is None
 
 
+
+def test_no_default_depth_floor_but_empty_books_and_extreme_asks_rejected():
+    """No depth floor by default; build_quote still rejects an empty side
+    and asks outside [0.02, 0.98]."""
+    import inspect
+    assert inspect.signature(pm.collect_quotes).parameters["min_liquidity"].default == 0.0
+    market = {"id": "1", "question": "Puka Nacua: Receiving Yards O/U 74.5", "slug": "x"}
+    row = {"player_id": "00-0039075", "player_display_name": "Puka Nacua",
+           "proj_yards": 92.0, "fair_line_yards": 85.0}
+
+    def books(over_p, over_d, under_p, under_d):
+        return ({"token_id": "o", "ask_price": over_p, "ask_depth_usd": over_d},
+                {"token_id": "u", "ask_price": under_p, "ask_depth_usd": under_d})
+
+    assert pm.build_quote(market, {}, row, "receiving_yards", books(0.55, 3.0, 0.50, 0.0)) is None
+    assert pm.build_quote(market, {}, row, "receiving_yards", books(0.99, 3.0, 0.05, 3.0)) is None
+    # Thin but two-sided: recorded now that the $10 default is gone.
+    assert pm.build_quote(market, {}, row, "receiving_yards", books(0.55, 3.0, 0.50, 4.0)) is not None
+
 def test_clob_outcome_orientation_and_depth(monkeypatch):
     market = {"outcomes": '["Under", "Over"]', "clobTokenIds": '["under-id", "over-id"]'}
     assert pm.outcome_token_ids(market) == ("over-id", "under-id")

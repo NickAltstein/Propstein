@@ -60,7 +60,7 @@ in that window rebases afterwards at its author's cost.
   ```bash
   # from a fresh full clone; requires gitleaks or trufflehog, or use the
   # grep fallback below for the known patterns
-  git clone https://github.com/NickAiNYC/propwire.git d1-scratch && cd d1-scratch
+  git clone https://github.com/NickAltstein/Propstein.git d1-scratch && cd d1-scratch
   git log --all -p | grep -nE 'github_pat_[A-Za-z0-9_]{20,}|ghp_[A-Za-z0-9]{20,}|gho_[A-Za-z0-9]{20,}' | head
   # expected: no output
   ```
@@ -82,7 +82,7 @@ in that window rebases afterwards at its author's cost.
 git bundle create ../propwire-pre-d1-backup.bundle --all
 
 # 1. Fresh clone (git-filter-repo requires one; it refuses dirty/non-fresh trees)
-cd .. && git clone https://github.com/NickAiNYC/propwire.git propwire-d1 && cd propwire-d1
+cd .. && git clone https://github.com/NickAltstein/Propstein.git propwire-d1 && cd propwire-d1
 
 # 2. Rewrite .venv out of all history
 pip install git-filter-repo
@@ -97,7 +97,7 @@ node --test 2>&1 | grep -E '^ℹ (tests|pass|fail)'        # expected: 83 / 83 /
 python3 -m pytest tests/ -q                              # expected: all pass
 
 # 4. Re-add origin and force-push main (REQUIRES the authorization gate above)
-git remote add origin https://github.com/NickAiNYC/propwire.git
+git remote add origin https://github.com/NickAltstein/Propstein.git
 git push --force origin main
 
 # 5. Delete stale remote branches whose histories embed .venv (merged already):
