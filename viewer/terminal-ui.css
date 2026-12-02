@@ -1726,3 +1726,25 @@ html[data-theme="light"] body.terminal-ui .ps-scan-primary {
 html[data-theme="light"] body.terminal-ui .ps-scan-value-book {
   color: #1d4ed8;
 }
+
+/* Persistent four destination mobile navigation. */
+@media (max-width: 768px) {
+  html body.terminal-ui .mobile-bottom-nav,
+  html body.terminal-ui.front-board-open .mobile-bottom-nav {
+    display: flex !important;
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+    max-width: none !important;
+    justify-content: space-around !important;
+  }
+  html body.terminal-ui .mobile-bottom-nav .bottom-nav-item {
+    display: flex !important;
+    flex: 1 1 0;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  html body.terminal-ui .mobile-bottom-nav .bottom-nav-item[hidden] { display: none !important; }
+}

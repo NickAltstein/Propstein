@@ -1862,7 +1862,7 @@
 
     // Native Mobile 4-Tab Bottom Navigation
     const bottomNavSlate = $('#bottomNavSlate');
-    const bottomNavWatchlist = $('#bottomNavWatchlist');
+    const bottomNavSearch = $('#bottomNavSearch');
     const bottomNavLedger = $('#bottomNavLedger');
     const bottomNavAudit = $('#bottomNavAudit');
 
@@ -1884,24 +1884,17 @@
       });
     }
 
-    if (bottomNavWatchlist) {
-      bottomNavWatchlist.addEventListener('click', () => {
+    if (bottomNavSearch) {
+      bottomNavSearch.addEventListener('click', () => {
         triggerHaptic('light');
-        const detailDialog = $('#detailDialog');
-        if (detailDialog && detailDialog.open) detailDialog.close();
-        const portfolioDialog = $('#portfolioDialog');
-        if (portfolioDialog && portfolioDialog.open) portfolioDialog.close();
-        const clvDialog = $('#clvDialog');
-        if (clvDialog && clvDialog.open) clvDialog.close();
-
-        if (state.bottomTab === 'slate') {
-          state.slateScrollY = window.scrollY;
-        }
-        state.bottomTab = 'watchlist';
+        $('#terminalSearchDialog')?.showModal();
+        $('#frontInlineSearch')?.focus();
         $$('.bottom-nav-item').forEach((b) => b.classList.remove('active'));
-        bottomNavWatchlist.classList.add('active');
-        renderBoard();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        bottomNavSearch.classList.add('active');
+      });
+      $('#terminalSearchDialog')?.addEventListener('close', () => {
+        bottomNavSearch.classList.remove('active');
+        bottomNavSlate?.classList.add('active');
       });
     }
 
@@ -1927,9 +1920,7 @@
     if (portfolioDialogEl) {
       portfolioDialogEl.addEventListener('close', () => {
         $$('.bottom-nav-item').forEach((b) => b.classList.remove('active'));
-        if (state.bottomTab === 'watchlist' && bottomNavWatchlist) {
-          bottomNavWatchlist.classList.add('active');
-        } else if (bottomNavSlate) {
+        if (bottomNavSlate) {
           bottomNavSlate.classList.add('active');
         }
       });
@@ -1939,9 +1930,7 @@
     if (clvDialogEl) {
       clvDialogEl.addEventListener('close', () => {
         $$('.bottom-nav-item').forEach((b) => b.classList.remove('active'));
-        if (state.bottomTab === 'watchlist' && bottomNavWatchlist) {
-          bottomNavWatchlist.classList.add('active');
-        } else if (bottomNavSlate) {
+        if (bottomNavSlate) {
           bottomNavSlate.classList.add('active');
         }
       });
@@ -4708,12 +4697,6 @@
   }
 
   function updateWatchlistBadge() {
-    const count = (state.watchlist || []).length;
-    const badge = $('#bottomNavWatchlistBadge');
-    if (badge) {
-      badge.textContent = count;
-      badge.hidden = count === 0;
-    }
     updateTerminalDock();
   }
 
@@ -4723,10 +4706,7 @@
     const saved = (state.watchlist || []).length;
     const recorded = (state.portfolio || []).filter((bet) => bet.sport === SPORT_ID).length;
     nav.classList.toggle('has-items', saved + recorded > 0);
-    const savedBtn = $('#bottomNavWatchlist');
-    const recordBtn = $('#bottomNavLedger');
-    if (savedBtn) savedBtn.hidden = saved === 0;
-    if (recordBtn) recordBtn.hidden = recorded === 0;
+    // Navigation remains available when the local ledger and watchlist are empty.
   }
 
   function toggleWatchlist(playerId) {
