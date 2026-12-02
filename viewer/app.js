@@ -2995,10 +2995,22 @@
           quoteHasPrice(quote, 'UNDER') ? `Under ${formatOfferPrice(quote, 'UNDER')}` : null
         ].filter(Boolean).join(' / ') || 'price unavailable';
         const status = failedClauses(quote).length || quote.verification_status === 'REJECTED'
-          ? 'verification failed' : verification === 'verified' ? 'verified' : 'unverified';
-        return `<li>${esc(quote.player_name || quote.player_id || 'Quote')} · ${esc(market)} ${esc(line)} · ${esc(prices)} · ${esc(quote.book || 'source unknown')} · ${esc(offerAgeLabel(quote))} · ${esc(status)}</li>`;
+          ? 'unverified · check failed' : verification === 'verified' ? 'verified' : 'unverified';
+        const sourceHost = (() => {
+          try {
+            const url = new URL(quote.source);
+            return /^https?:$/.test(url.protocol) ? url.hostname : null;
+          } catch (_) { return null; }
+        })();
+        const sourceLink = (() => {
+          try {
+            const url = new URL(quote.source_url);
+            return url.protocol === 'https:' ? `<a href="${esc(url.href)}" target="_blank" rel="noopener noreferrer">Market source</a>` : '';
+          } catch (_) { return ''; }
+        })();
+        return `<li>${esc(quote.player_name || quote.player_id || 'Quote')} · ${esc(market)} ${esc(line)} · ${esc(prices)} · ${esc(quote.book || 'venue unknown')} · ${sourceHost ? `feed ${esc(sourceHost)}` : 'feed source unavailable'}${sourceLink ? ` · ${sourceLink}` : ''} · ${esc(offerAgeLabel(quote))} · ${esc(status)}</li>`;
       }).join('');
-      details.innerHTML = `<span>${offers.length} quotes received · ${verified} verified · ${failed} failed verification checks · ${derived.verifiedCount} verified opportunities in this market.</span>
+      details.innerHTML = `<span>${offers.length} quotes received · ${verified} verified · ${failed} quotes with failed checks · ${derived.verifiedCount} verified opportunities in this market.</span>
         <span>Provider quote: ${esc(allQuotes.map((quote) => quote.quoted_at).filter(Boolean).sort().at(-1) || 'unknown')} · Ingested: ${esc(state.odds.updated_at || 'unknown')} · Validated: ${esc(latestValidation || 'unknown')} · Refresh attempted: ${esc(derived.lastRefreshAttemptAt || 'not yet')}.</span>
         ${reasons.size ? `<span>Verification failures: ${esc([...reasons].map(([label, count]) => `${count} ${label}`).join(' · '))}.</span>` : ''}
         <span>Verified means provenance and freshness checks passed; it does not guarantee execution, availability, model quality, or a winning outcome.</span>

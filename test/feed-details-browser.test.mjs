@@ -30,7 +30,7 @@ test('feed details count failed clauses and distinguish ladder offers', { timeou
     await page.goto(`http://127.0.0.1:${server.address().port}/`, { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => document.querySelector('#terminalFeedDetailsContent')?.textContent?.includes('quotes received'));
     const text = await page.locator('#terminalFeedDetailsContent').textContent();
-    assert.match(text, new RegExp(`${marketQuotes.length} quotes received · 0 verified · ${failed.length} failed verification checks`));
+    assert.match(text, new RegExp(`${marketQuotes.length} quotes received · 0 verified · ${failed.length} quotes with failed checks`));
     assert.doesNotMatch(text, /V[123]_|does_not_qualify|not_evaluable/);
     const ladder = marketQuotes.find((quote) => marketQuotes.some((other) => other !== quote && other.player_name === quote.player_name && other.line !== quote.line));
     assert.ok(ladder, 'fixture must include a ladder with distinct lines');
@@ -38,6 +38,10 @@ test('feed details count failed clauses and distinguish ladder offers', { timeou
     const samePlayer = rows.filter((row) => row.includes(ladder.player_name));
     assert.ok(samePlayer.length >= 2);
     assert.ok(samePlayer.some((row) => row.includes(Number(ladder.line).toFixed(1)) && row.includes('Polymarket') && /Over|Under/.test(row)));
+    assert.ok(samePlayer.every((row) => row.includes('feed clob.polymarket.com')));
+    const sourceLinks = await page.locator('#terminalFeedDetailsContent li a').count();
+    assert.equal(sourceLinks, marketQuotes.length, 'every current offer has its own market source link');
+    assert.match(await page.locator('#terminalFeedDetailsContent li a').first().getAttribute('href'), /^https:\/\/polymarket\.com\/market\//);
     assert.ok(new Set(samePlayer).size > 1, 'ladder rows must differ visibly');
   } finally {
     await browser.close();
