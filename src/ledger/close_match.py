@@ -216,9 +216,15 @@ def evaluate_post_amendment_close(
 
     cfg = dict(close_quality_config) if close_quality_config is not None else load_close_quality_config()
     cfg_version = str(cfg.get("version") or "unknown")
+    venue_cfg = (cfg.get("venues") or {}).get(_source(observed.quote_source))
+    thresholds_unset = isinstance(venue_cfg, Mapping) and (
+        venue_cfg.get("max_bid_ask_spread_prob") is None
+        or venue_cfg.get("min_top_of_book_depth_usd") is None
+    )
     if is_post_amendment and (
         cfg.get("grades_nothing_until_section_14_approved")
         or cfg.get("status") == "UNAPPROVED_PLACEHOLDER"
+        or thresholds_unset
     ):
         return LadderTranslation(
             close_state=CLOSE_UNEVALUABLE,
@@ -235,7 +241,6 @@ def evaluate_post_amendment_close(
             derived=False,
             close_quality_version=cfg_version,
         )
-    venue_cfg = (cfg.get("venues") or {}).get(_source(observed.quote_source))
     if is_post_amendment and isinstance(venue_cfg, Mapping):
         max_spread = float(venue_cfg["max_bid_ask_spread_prob"])
         min_depth = float(venue_cfg["min_top_of_book_depth_usd"])

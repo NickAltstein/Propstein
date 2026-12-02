@@ -193,13 +193,26 @@ def test_post_amendment_close_exact_and_translated_ladder():
 
 def test_close_quality_thresholds_polymarket_and_kalshi():
     cfg = load_close_quality_config()
-    assert cfg["version"] == "2026.11.18-1"
+    assert cfg["version"] == "2026.12.02-1"
     assert cfg["status"] == "UNAPPROVED_PLACEHOLDER"
     assert cfg["grades_nothing_until_section_14_approved"] is True
-    approved_cfg = {
+    # No invented thresholds on main: every §14 value is null until approved.
+    for venue_cfg in cfg["venues"].values():
+        assert venue_cfg["max_bid_ask_spread_prob"] is None
+        assert venue_cfg["min_top_of_book_depth_usd"] is None
+    # Marking it approved without filling the nulls still grades nothing.
+    approved_but_unset = {
         **cfg,
         "status": "APPROVED",
         "grades_nothing_until_section_14_approved": False,
+    }
+    # Test-only thresholds to exercise the wide-spread / thin-depth paths.
+    approved_cfg = {
+        **approved_but_unset,
+        "venues": {
+            v: {"max_bid_ask_spread_prob": 0.06, "min_top_of_book_depth_usd": 250.0}
+            for v in ("polymarket", "kalshi")
+        },
     }
     for venue in ("polymarket", "kalshi"):
         obs = CloseQuote(
@@ -226,6 +239,21 @@ def test_close_quality_thresholds_polymarket_and_kalshi():
         )
         assert unapproved.close_state == CLOSE_UNEVALUABLE
         assert unapproved.reason_code == "UNAPPROVED_CLOSE_QUALITY_CONFIG"
+
+        unset = evaluate_post_amendment_close(
+            event_id="evt-q",
+            market="receiving_yards",
+            selection="OVER",
+            entry_line=49.5,
+            entry_devig_p=0.50,
+            observed=obs,
+            observed_at="2026-12-04T12:00:00+00:00",
+            closing_spread_prob=0.02,
+            closing_depth_usd=500.0,
+            close_quality_config=approved_but_unset,
+        )
+        assert unset.close_state == CLOSE_UNEVALUABLE
+        assert unset.reason_code == "UNAPPROVED_CLOSE_QUALITY_CONFIG"
 
         wide = evaluate_post_amendment_close(
             event_id="evt-q",
