@@ -2,34 +2,33 @@
   "schema_version": "feed-heartbeat.v1",
   "sports": {
     "nba": {
-      "last_success_at": "2026-12-03T20:42:51Z",
+      "last_success_at": "2026-12-03T20:49:29Z",
       "last_success_quotes": 44,
       "last_error": "empty/zero-event response: 0 Kalshi quotes",
-      "last_error_at": "2026-12-03T13:11:05Z",
-      "last_attempt_at": "2026-12-03T20:42:51Z",
+      "last_error_at": "2026-12-03T20:49:30Z",
+      "last_attempt_at": "2026-12-03T20:49:30Z",
       "schedule": {
-        "observed_at": "2026-12-03T20:42:51Z",
+        "observed_at": "2026-12-03T20:49:30Z",
         "state": "pending",
         "starts": [
-          "2026-12-04T00:30:00Z",
-          "2026-12-04T01:00:00Z",
-          "2026-12-04T03:00:00Z"
+          "2026-12-06T00:30:00Z",
+          "2026-12-06T03:00:00Z"
         ]
       }
     },
     "nfl": {
-      "last_success_at": "2026-12-03T20:31:24Z",
-      "last_success_quotes": 201,
+      "last_success_at": "2026-12-03T20:49:43Z",
+      "last_success_quotes": 190,
       "last_error": "empty/zero-event response: 0 Polymarket quotes",
       "last_error_at": "2026-12-02T01:00:23Z",
-      "last_attempt_at": "2026-12-03T20:31:24Z",
+      "last_attempt_at": "2026-12-03T20:49:43Z",
       "schedule": {
         "observed_at": null,
         "state": null,
         "starts": []
       },
       "slate_state": {
-        "observed_at": "2026-12-03T20:31:24Z",
+        "observed_at": "2026-12-03T20:49:43Z",
         "state_since": "2026-12-02T01:55:20Z",
         "state": "OK",
         "detail": "slate '2026_w13' has 482 priced row(s)",
@@ -43,13 +42,13 @@
       },
       "line_collisions_excluded": 0,
       "fetch_counters": {
-        "observed_at": "2026-12-03T20:31:24Z",
+        "observed_at": "2026-12-03T20:49:43Z",
         "events": 14,
-        "matched": 201,
+        "matched": 190,
         "skipped_low_liquidity": 0,
         "skipped_off_slate": 56,
         "skipped_unparsed": 0,
-        "skipped_no_book": 877,
+        "skipped_no_book": 889,
         "unparsed_market_ids": [],
         "line_collisions_excluded": 0
       }
