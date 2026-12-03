@@ -1,6 +1,6 @@
 {
   "feed_status": "LIVE_POLYMARKET_CLOB_RECEIPTED",
-  "updated_at": "2026-12-03T11:31:25.951125Z",
+  "updated_at": "2026-12-03T11:46:25.087192Z",
   "quotes": [
     {
       "quote_id": "pm_e9cfdfb0f1bdc1f3",
@@ -20,7 +20,7 @@
       "fair_line": 21.5,
       "over_odds": -245,
       "under_odds": -1329,
-      "observed_at": "2026-12-03T11:31:25.951125+00:00",
+      "observed_at": "2026-12-03T11:46:25.087192+00:00",
       "source": "https://clob.polymarket.com",
       "liquidity_usd": 9.3,
       "over_token_id": "59199656503839467969082228670371798078688980618027755873864920140525249246738",
@@ -59,7 +59,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.005,
+          "actual": 0.004,
           "threshold": 90.0,
           "passed": true
         },
@@ -72,8 +72,8 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-03T11:31:25.943413+00:00",
-      "quoted_at": "2026-12-03T11:31:25.951125+00:00"
+      "verification_checked_at": "2026-12-03T11:46:25.080160+00:00",
+      "quoted_at": "2026-12-03T11:46:25.087192+00:00"
     },
     {
       "quote_id": "pm_fadb7f921512ede5",
@@ -93,7 +93,7 @@
       "fair_line": 42.5,
       "over_odds": -233,
       "under_odds": -3233,
-      "observed_at": "2026-12-03T11:31:25.951126+00:00",
+      "observed_at": "2026-12-03T11:46:25.087193+00:00",
       "source": "https://clob.polymarket.com",
       "liquidity_usd": 3.5,
       "over_token_id": "41186602410049631246219031071505305133978707231176760890428888617766690625239",
@@ -132,7 +132,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.005,
+          "actual": 0.004,
           "threshold": 90.0,
           "passed": true
         },
@@ -145,15 +145,15 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-03T11:31:25.943413+00:00",
-      "quoted_at": "2026-12-03T11:31:25.951126+00:00"
+      "verification_checked_at": "2026-12-03T11:46:25.080160+00:00",
+      "quoted_at": "2026-12-03T11:46:25.087193+00:00"
     },
     {
-      "quote_id": "pm_a7b8579e8fadb87c",
+      "quote_id": "pm_8daacbd3abd3b10b",
       "provider_quote_id": "7468531",
-      "receipt_id": "pm_a7b8579e8fadb87c",
+      "receipt_id": "pm_8daacbd3abd3b10b",
       "source_url": "https://polymarket.com/market/nfl-kc-la-2026-12-04-recyd-rashee-rice-39pt5",
-      "content_hash": "a7b8579e8fadb87caa82987a87ca5be7f5bdb7411c86bab73084109ff9118c5b",
+      "content_hash": "8daacbd3abd3b10b17c9efb691130744119a3ff2242975482e21fb3e6300e005",
       "book": "Polymarket",
       "player_id": "00-0039067",
       "player_name": "Rashee Rice",
@@ -164,16 +164,16 @@
       "market": "receiving_yards",
       "line": 39.5,
       "fair_line": 42.5,
-      "over_odds": -138,
+      "over_odds": -133,
       "under_odds": -1900,
-      "observed_at": "2026-12-03T11:31:25.951127+00:00",
+      "observed_at": "2026-12-03T11:46:25.087194+00:00",
       "source": "https://clob.polymarket.com",
-      "liquidity_usd": 9.5,
+      "liquidity_usd": 2.85,
       "over_token_id": "97967120792379853128017554182253336473036890071325481372334877301700897418698",
       "under_token_id": "49852062921578750999561264835340689441718645493155871719994900656163465637687",
-      "over_ask_price": 0.58,
+      "over_ask_price": 0.57,
       "under_ask_price": 0.95,
-      "over_ask_depth_usd": 41.76,
+      "over_ask_depth_usd": 2.85,
       "under_ask_depth_usd": 9.5,
       "event_title": "Chiefs vs. Rams - Player Props",
       "end_date": "2026-12-04T01:15:00Z",
@@ -181,9 +181,9 @@
         "is_qualified": true,
         "status": "OBSERVED",
         "best_side": "OVER",
-        "prob_edge": 0.1119,
-        "break_even_adv": 0.112,
-        "expected_return": 0.1932,
+        "prob_edge": 0.1219,
+        "break_even_adv": 0.1211,
+        "expected_return": 0.2121,
         "actionable_stake": 0.0,
         "catalyst": "none",
         "injury_context": "",
@@ -191,7 +191,7 @@
       },
       "verification_engine": "verification.v1",
       "verification_status": "OBSERVED",
-      "verification_receipt_id": "pmr_0f554ef52706e6ff",
+      "verification_receipt_id": "pmr_5ecf427933271fff",
       "verification_clauses": [
         {
           "clause_id": "V1_receipt",
@@ -205,7 +205,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.005,
+          "actual": 0.004,
           "threshold": 90.0,
           "passed": true
         },
@@ -218,8 +218,8 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-03T11:31:25.943413+00:00",
-      "quoted_at": "2026-12-03T11:31:25.951127+00:00"
+      "verification_checked_at": "2026-12-03T11:46:25.080160+00:00",
+      "quoted_at": "2026-12-03T11:46:25.087194+00:00"
     },
     {
       "quote_id": "pm_a23a88a732cac9a0",
@@ -239,7 +239,7 @@
       "fair_line": 42.5,
       "over_odds": -150,
       "under_odds": -1900,
-      "observed_at": "2026-12-03T11:31:25.951128+00:00",
+      "observed_at": "2026-12-03T11:46:25.087195+00:00",
       "source": "https://clob.polymarket.com",
       "liquidity_usd": 3.0,
       "over_token_id": "43968860223356538600205489527679007000911344697179768896851070727329086510368",
@@ -278,7 +278,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.005,
+          "actual": 0.004,
           "threshold": 90.0,
           "passed": true
         },
@@ -291,15 +291,15 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-03T11:31:25.943413+00:00",
-      "quoted_at": "2026-12-03T11:31:25.951128+00:00"
+      "verification_checked_at": "2026-12-03T11:46:25.080160+00:00",
+      "quoted_at": "2026-12-03T11:46:25.087195+00:00"
     },
     {
-      "quote_id": "pm_ca0d0f9e5d649a7f",
+      "quote_id": "pm_c06f32486e6bc744",
       "provider_quote_id": "7468553",
-      "receipt_id": "pm_ca0d0f9e5d649a7f",
+      "receipt_id": "pm_c06f32486e6bc744",
       "source_url": "https://polymarket.com/market/nfl-kc-la-2026-12-04-recyd-xavier-worthy-14pt5",
-      "content_hash": "ca0d0f9e5d649a7f469b4ea144c9747131bdf53683355fa7d3c889feaa0caa2c",
+      "content_hash": "c06f32486e6bc744966b61ad6832a4d5cd93f0c055711550a45d1d6689628d76",
       "book": "Polymarket",
       "player_id": "00-0039894",
       "player_name": "Xavier Worthy",
@@ -310,16 +310,16 @@
       "market": "receiving_yards",
       "line": 14.5,
       "fair_line": 22.5,
-      "over_odds": -144,
+      "over_odds": -150,
       "under_odds": -1900,
-      "observed_at": "2026-12-03T11:31:25.951129+00:00",
+      "observed_at": "2026-12-03T11:46:25.087196+00:00",
       "source": "https://clob.polymarket.com",
-      "liquidity_usd": 2.95,
+      "liquidity_usd": 9.5,
       "over_token_id": "100670723207550686154070417782805655471909898607530886859897260751934436601000",
       "under_token_id": "49199705314679828323331299659447159742447659094362956823006572965498255196539",
-      "over_ask_price": 0.59,
+      "over_ask_price": 0.6,
       "under_ask_price": 0.95,
-      "over_ask_depth_usd": 2.95,
+      "over_ask_depth_usd": 346.8,
       "under_ask_depth_usd": 9.5,
       "event_title": "Chiefs vs. Rams - Player Props",
       "end_date": "2026-12-04T01:15:00Z",
@@ -327,9 +327,9 @@
         "is_qualified": true,
         "status": "OBSERVED",
         "best_side": "OVER",
-        "prob_edge": 0.3012,
-        "break_even_adv": 0.301,
-        "expected_return": 0.5101,
+        "prob_edge": 0.2912,
+        "break_even_adv": 0.2912,
+        "expected_return": 0.4853,
         "actionable_stake": 0.0,
         "catalyst": "none",
         "injury_context": "",
@@ -337,7 +337,7 @@
       },
       "verification_engine": "verification.v1",
       "verification_status": "OBSERVED",
-      "verification_receipt_id": "pmr_cd518d0732ef1732",
+      "verification_receipt_id": "pmr_c40a82957c5b1aa0",
       "verification_clauses": [
         {
           "clause_id": "V1_receipt",
@@ -351,7 +351,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.005,
+          "actual": 0.004,
           "threshold": 90.0,
           "passed": true
         },
@@ -364,15 +364,15 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-03T11:31:25.943413+00:00",
-      "quoted_at": "2026-12-03T11:31:25.951129+00:00"
+      "verification_checked_at": "2026-12-03T11:46:25.080160+00:00",
+      "quoted_at": "2026-12-03T11:46:25.087196+00:00"
     },
     {
-      "quote_id": "pm_9ac9bb7d77a6607f",
+      "quote_id": "pm_e0f224c949d2e4df",
       "provider_quote_id": "7492433",
-      "receipt_id": "pm_9ac9bb7d77a6607f",
+      "receipt_id": "pm_e0f224c949d2e4df",
       "source_url": "https://polymarket.com/market/nfl-kc-la-2026-12-04-recyd-xavier-smith-9pt5",
-      "content_hash": "9ac9bb7d77a6607fc6f78d3dfe7b2873fbfabc94be63dadf6a36205ce2a95db0",
+      "content_hash": "e0f224c949d2e4df1bd201f6171f8feebeed188cd2f68a02a2fa8e94b30785d2",
       "book": "Polymarket",
       "player_id": "00-0038359",
       "player_name": "Xavier Smith",
@@ -383,16 +383,16 @@
       "market": "receiving_yards",
       "line": 9.5,
       "fair_line": 11.5,
-      "over_odds": -108,
+      "over_odds": -104,
       "under_odds": -1329,
-      "observed_at": "2026-12-03T11:31:25.951130+00:00",
+      "observed_at": "2026-12-03T11:46:25.087197+00:00",
       "source": "https://clob.polymarket.com",
-      "liquidity_usd": 39.0,
+      "liquidity_usd": 2.55,
       "over_token_id": "14824136737458272040500496957719523031485320227517370893811597637357881363012",
       "under_token_id": "55993691556355971054365668984784342932177525581506278501873657495258316281319",
-      "over_ask_price": 0.52,
+      "over_ask_price": 0.51,
       "under_ask_price": 0.93,
-      "over_ask_depth_usd": 39.0,
+      "over_ask_depth_usd": 2.55,
       "under_ask_depth_usd": 130.2,
       "event_title": "Chiefs vs. Rams - Player Props",
       "end_date": "2026-12-04T01:15:00Z",
@@ -400,9 +400,9 @@
         "is_qualified": true,
         "status": "OBSERVED",
         "best_side": "OVER",
-        "prob_edge": 0.3377,
-        "break_even_adv": 0.3384,
-        "expected_return": 0.6518,
+        "prob_edge": 0.3477,
+        "break_even_adv": 0.3479,
+        "expected_return": 0.6823,
         "actionable_stake": 0.0,
         "catalyst": "none",
         "injury_context": "",
@@ -410,7 +410,7 @@
       },
       "verification_engine": "verification.v1",
       "verification_status": "OBSERVED",
-      "verification_receipt_id": "pmr_9c3d2e4edd7a1138",
+      "verification_receipt_id": "pmr_b3f2ce15d0996571",
       "verification_clauses": [
         {
           "clause_id": "V1_receipt",
@@ -424,7 +424,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.005,
+          "actual": 0.004,
           "threshold": 90.0,
           "passed": true
         },
@@ -437,8 +437,8 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-03T11:31:25.943413+00:00",
-      "quoted_at": "2026-12-03T11:31:25.951130+00:00"
+      "verification_checked_at": "2026-12-03T11:46:25.080160+00:00",
+      "quoted_at": "2026-12-03T11:46:25.087197+00:00"
     }
   ],
   "total_quotes": 6,
@@ -462,6 +462,6 @@
     "Polymarket"
   ],
   "qualified_count": 0,
-  "polymarket_observed_at": "2026-12-03T11:31:25.951125+00:00",
+  "polymarket_observed_at": "2026-12-03T11:46:25.087192+00:00",
   "line_collisions_excluded_count": 0
 }
