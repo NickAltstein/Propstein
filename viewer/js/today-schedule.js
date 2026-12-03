@@ -407,7 +407,7 @@
     if (titleEl) titleEl.textContent = 'No current UFC slate';
     if (dateEl) dateEl.textContent = '';
     if (sourceEl) sourceEl.textContent = 'Fight-winner and totals models are not published as a live slate.';
-    gamesEl.innerHTML = '<div class="sport-empty"><h3>No current UFC slate</h3><p>There is no priced UFC prop slate on this board. Upcoming cards are not shown as model picks, and fixture outputs are not used in their place.</p></div>';
+    gamesEl.innerHTML = '<div class="sport-empty"><p>There is no priced UFC prop slate on this board. Upcoming cards are not shown as model picks, and fixture outputs are not used in their place.</p></div>';
     window.scrollTo(0, 0);
   }
 

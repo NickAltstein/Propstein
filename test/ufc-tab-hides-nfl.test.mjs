@@ -61,6 +61,9 @@ const surfaces = (page) => page.evaluate(() => {
     exploreBtn: shown(document.querySelector('#explorePropsBtn')),
     chips: shown(document.querySelector('.pw-filterbar .terminal-board-controls')),
     feedStrip: shown(document.querySelector('#slateBoard > .terminal-snapshot-strip')),
+    feedDetails: shown(document.querySelector('#terminalFeedDetails')),
+    dataQualityBanner: shown(document.querySelector('#dataQualityBanner')),
+    emptyHeadings: [...document.querySelectorAll('#todaySchedule h2, #todaySchedule h3')].filter((el) => shown(el) && el.textContent.trim() === 'No current UFC slate').length,
     priceCheck: shown(document.querySelector('#slateBoard > .trust-line')),
     quoteStatus: shown(document.querySelector('#terminalQuoteStatus')),
     visibleCards: [...document.querySelectorAll('[data-scan-card]')].filter(shown).length,
@@ -112,6 +115,9 @@ for (const { width, height, switcher } of [
       assert.equal(ufc.exploreBtn, false, 'the button that opens the NFL board is hidden on the UFC tab');
       assert.equal(ufc.chips, false, 'the NFL filter chips are hidden on the UFC tab');
       assert.equal(ufc.feedStrip, false, 'the NFL price-feed strip is hidden on the UFC tab');
+      assert.equal(ufc.feedDetails, false, 'NFL feed details are hidden on the UFC tab');
+      assert.equal(ufc.dataQualityBanner, false, 'the NFL data-quality banner is hidden on the UFC tab');
+      assert.equal(ufc.emptyHeadings, 1, 'the UFC empty state has one heading');
       assert.equal(ufc.priceCheck, false, 'the NFL "Price check" line is hidden on the UFC tab');
       assert.equal(ufc.quoteStatus, false, 'the header NFL price status is hidden on the UFC tab');
 
