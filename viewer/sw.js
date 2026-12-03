@@ -1,5 +1,5 @@
 // PropStein Service Worker (offline shell only; market data always fails closed)
-const CACHE_NAME = 'propstein-v298-offline-slate';
+const CACHE_NAME = 'propstein-v299-ufc-nav';
 const STATIC_ASSETS = [
   '/tokens.css?v=2026_v1',
   '/index.html',
@@ -18,7 +18,7 @@ const STATIC_ASSETS = [
   '/refresh-2026.css?v=2026_r17',
   '/js/refresh-2026.js?v=2026_r2',
   '/js/quant-math.js?v=2026_v215',
-  '/js/today-schedule.js?v=2026_v274',
+  '/js/today-schedule.js?v=2026_v275',
   '/js/feed-status.js?v=2026_v260',
   '/js/sports/ufc.js?v=2026_v200',
   '/ufc.css?v=2026_v202',

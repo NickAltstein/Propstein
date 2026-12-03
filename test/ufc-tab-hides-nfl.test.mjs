@@ -70,7 +70,9 @@ const surfaces = (page) => page.evaluate(() => {
 
 for (const { width, height, switcher } of [
   { width: 1280, height: 900, switcher: '#sportSwitcher' },
+  { width: 375, height: 812, switcher: '#mobileSportSwitcher' },
   { width: 390, height: 844, switcher: '#mobileSportSwitcher' },
+  { width: 430, height: 932, switcher: '#mobileSportSwitcher' },
 ]) {
   test(`UFC tab shows no NFL cards, Line Pricer or NFL chips, and NFL comes back unchanged (${width}px)`, async (t) => {
     const executablePath = findChrome();
@@ -113,9 +115,18 @@ for (const { width, height, switcher } of [
       assert.equal(ufc.priceCheck, false, 'the NFL "Price check" line is hidden on the UFC tab');
       assert.equal(ufc.quoteStatus, false, 'the header NFL price status is hidden on the UFC tab');
 
-      // showUfc() scrolls to the schedule, and at phone width the league strip hides
-      // while the page is scrolled (existing behaviour), so scroll back up first, as a user would.
-      await page.evaluate(() => { document.scrollingElement.style.scrollBehavior = 'auto'; window.scrollTo(0, 0); });
+      if (width < 768) {
+        await page.waitForTimeout(550); // let the mobile header's scroll transition settle
+        const geometry = await page.evaluate(() => ({
+          scrollY: window.scrollY,
+          headerBottom: document.querySelector('header').getBoundingClientRect().bottom,
+          headingTop: document.querySelector('#todayScheduleTitle').getBoundingClientRect().top,
+          leagueVisibility: getComputedStyle(document.querySelector('#mobileSportSwitcher')).visibility,
+        }));
+        assert.equal(geometry.scrollY, 0, 'UFC opens at the top of the page');
+        assert.ok(geometry.headingTop >= geometry.headerBottom, 'UFC heading clears the fixed header');
+        assert.equal(geometry.leagueVisibility, 'visible', 'league tabs remain available on UFC');
+      }
       await page.waitForSelector(`${switcher} [data-sport="nfl"]`, { state: 'visible', timeout: 15000 });
       await page.click(`${switcher} [data-sport="nfl"]`);
       await page.waitForFunction(() => !document.body.classList.contains('ufc-active'));
