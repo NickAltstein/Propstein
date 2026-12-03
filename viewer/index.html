@@ -51,12 +51,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/tokens.css?v=2026_v1">
-  <link rel="stylesheet" href="/ufc.css?v=2026_v202">
+  <link rel="stylesheet" href="/ufc.css?v=2026_v203">
   <link rel="stylesheet" href="/style.css?v=2026_v267">
   <link rel="stylesheet" href="/feed-status.css?v=2026_v260">
-  <link rel="stylesheet" href="/refresh-2026.css?v=2026_r17">
+  <link rel="stylesheet" href="/refresh-2026.css?v=2026_r19">
   <link rel="stylesheet" href="/design-system.css?v=2026_v231">
-  <link rel="stylesheet" href="/terminal-ui.css?v=2026_v282">
+  <link rel="stylesheet" href="/terminal-ui.css?v=2026_v284">
   <script src="/js/sports/registry.js?v=2026_v179" defer></script>
   <script src="/js/sports/nfl.js?v=2026_v181" defer></script>
   <script src="/js/sports/nba.js?v=2026_v221" defer></script>
@@ -64,11 +64,11 @@
   <script src="/js/feed-status.js?v=2026_v260" defer></script>
   <script src="/js/market-status.js?v=2026_v5" defer></script>
   <script src="/js/price-state.js?v=2026_v2" defer></script>
-  <script src="/app.js?v=2026_v291" defer></script>
+  <script src="/app.js?v=2026_v294" defer></script>
   <script src="/js/instrument-panel.js?v=2026_v1" defer></script>
   <script src="/js/sports/ufc.js?v=2026_v200" defer></script>
-  <script src="/js/today-schedule.js?v=2026_v274" defer></script>
-  <script src="/js/front-page.js?v=2026_v254" defer></script>
+  <script src="/js/today-schedule.js?v=2026_v276" defer></script>
+  <script src="/js/front-page.js?v=2026_v255" defer></script>
   <script src="/js/refresh-2026.js?v=2026_r2" defer></script>
 </head>
 <body class="terminal-ui">
@@ -336,6 +336,7 @@
       <div class="home-edge-heading">
         <div><p class="today-schedule-eyebrow" id="homeEdgeEyebrow">NFL receiving props</p><h1 id="homeEdgeTitle">Fair lines you can compare with the live quote.</h1><p class="product-line" id="productLine">Pick a game, a player, and a line. The model shows the probability of over and under against a DFS break-even.</p></div>
         <div class="home-edge-actions">
+          <button type="button" id="homePriceLineBtn">Price a line</button>
           <button type="button" id="homeEdgeOpenBoard">View player board</button>
         </div>
       </div>
@@ -351,6 +352,7 @@
       </details>
       <div class="rf-status-strip">
         <p class="home-edge-status" id="homeEdgeStatus">Loading data and checking price status…</p>
+        <p class="offline-slate-notice" id="offlineSlateNotice" role="status" hidden></p>
         <p class="home-fail-closed" id="homeFailClosedShare" hidden>No verified plays · fail closed. A quote needs a current timestamp and a passing receipt before it can qualify. <a data-fail-closed-share href="https://x.com/intent/post?text=No%20verified%20plays%20today.%20PropStein%20fails%20closed%20when%20quotes%20cannot%20be%20verified.%20The%20public%20audit%20stays%20open%3A%20https%3A%2F%2Fpropstein.com%2Fperformance%2F" target="_blank" rel="noopener noreferrer">Share why ↗</a></p>
         <button type="button" id="howMathWorksBtn" class="how-math-works-btn" title="How the quantitative model works">? Math</button>
       </div>

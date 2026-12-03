@@ -1,5 +1,5 @@
 // PropStein Service Worker (offline shell only; market data always fails closed)
-const CACHE_NAME = 'propstein-v297-mobile-header-clearance';
+const CACHE_NAME = 'propstein-v304-offered-edge';
 const STATIC_ASSETS = [
   '/tokens.css?v=2026_v1',
   '/index.html',
@@ -7,23 +7,23 @@ const STATIC_ASSETS = [
   '/app.js',
   '/style.css?v=2026_v267',
   '/feed-status.css?v=2026_v260',
-  '/app.js?v=2026_v291',
+  '/app.js?v=2026_v294',
   '/design-system.css?v=2026_v231',
-  '/terminal-ui.css?v=2026_v282',
+  '/terminal-ui.css?v=2026_v284',
   '/js/market-status.js?v=2026_v5',
   '/js/price-state.js?v=2026_v2',
   '/js/instrument-panel.js?v=2026_v1',
   '/widget/line-pricer/widget.css?v=2026_v1',
   '/widget/line-pricer/widget.js?v=2026_v2',
-  '/refresh-2026.css?v=2026_r17',
+  '/refresh-2026.css?v=2026_r19',
   '/js/refresh-2026.js?v=2026_r2',
   '/js/quant-math.js?v=2026_v215',
-  '/js/today-schedule.js?v=2026_v274',
+  '/js/today-schedule.js?v=2026_v276',
   '/js/feed-status.js?v=2026_v260',
   '/js/sports/ufc.js?v=2026_v200',
-  '/ufc.css?v=2026_v202',
+  '/ufc.css?v=2026_v203',
   '/js/ufc-fighter.js?v=2026_v199',
-  '/js/front-page.js?v=2026_v254',
+  '/js/front-page.js?v=2026_v255',
   '/r/receipt.css?v=2026_v282',
   '/r/receipt.js?v=2026_v282',
   '/r/tailcheck.js?v=2026_v284',
@@ -73,7 +73,7 @@ const STATIC_ASSETS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(STATIC_ASSETS).catch(() => {});
+      return Promise.allSettled(STATIC_ASSETS.map((asset) => cache.add(asset)));
     })
   );
   self.skipWaiting();

@@ -1251,6 +1251,14 @@
     // adapter.slates, so autopilot-registered weeks must exist before the
     // selector (and mobile twin) are populated. Fail-closed — see above.
     await initSlateIndex();
+    if (navigator.onLine === false) {
+      const cached = readOfflineSlate();
+      if (cached?.config) {
+        if (!SLATES[cached.slateKey]) SLATES[cached.slateKey] = cached.config;
+        state.slateKey = cached.slateKey;
+        state.noCurrentSlate = false;
+      }
+    }
     // v155: headshot map BEFORE first render so avatars paint with the board.
     // 4s abort guard keeps boot honest on a dead network.
     await initPlayerPhotos();
@@ -2426,6 +2434,32 @@
   // ── §12. Data ingestion — fetch, slate loading, feed health ───────────
 
   const REVALIDATED_DATA_RE = /(?:^|\/)(?:slate_[^/.]+|snapshots_[^/.]+)\.json$/;
+  const OFFLINE_SLATE_KEY = 'propstein_last_viewed_slate_v1';
+
+  function saveOfflineSlate(slateKey, rows, games, config) {
+    try {
+      localStorage.setItem(OFFLINE_SLATE_KEY, JSON.stringify({ slateKey, rows, games, config, savedAt: new Date().toISOString() }));
+    } catch (_) { /* Storage is optional. */ }
+  }
+
+  function readOfflineSlate(slateKey) {
+    try {
+      const cached = JSON.parse(localStorage.getItem(OFFLINE_SLATE_KEY) || 'null');
+      return cached && (!slateKey || cached.slateKey === slateKey) && Array.isArray(cached.rows) && Array.isArray(cached.games)
+        && Number.isFinite(Date.parse(cached.savedAt)) ? cached : null;
+    } catch (_) { return null; }
+  }
+
+  function renderOfflineSlateNotice() {
+    const notice = $('#offlineSlateNotice');
+    if (!notice) return;
+    const savedAt = state.offlineSnapshot?.savedAt;
+    notice.hidden = !savedAt;
+    if (savedAt) {
+      const label = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }).format(new Date(savedAt));
+      notice.textContent = `Offline saved slate · Last updated ${label} · Research only. Live prices unavailable.`;
+    }
+  }
 
   async function fetchData(path) {
     // A stalled dependency must resolve to the fail-closed UI, not leave the
@@ -2552,6 +2586,8 @@
 
   async function renderEmptySlate() {
     state.slateKey = null;
+    state.offlineSnapshot = null;
+    renderOfflineSlateNotice();
     state.slate = [];
     state.games = [];
     state.picks = {};
@@ -2615,9 +2651,14 @@
       fetchJsonStatus('feeds/feed_status.json', { sports: {} }),
       fetchJson('verification_windows.json', null)
     ]);
-    const slate = slateRes.data;
-    const games = gamesRes.data;
-    const odds = oddsRes.data;
+    const cached = !slateRes.ok || !gamesRes.ok ? readOfflineSlate(slateKey) : null;
+    state.offlineSnapshot = cached;
+    const slate = cached ? cached.rows : slateRes.data;
+    const games = cached ? cached.games : gamesRes.data;
+    const odds = cached ? { quotes: [], feed_status: 'absent' } : oddsRes.data;
+    if (!cached && slateRes.ok && gamesRes.ok && !config.historical && !config.marketOnly
+      && Array.isArray(slate) && Array.isArray(games)) saveOfflineSlate(slateKey, slate, games, config);
+    renderOfflineSlateNotice();
     const newsState = newsRes.data;
 
     // Keep excluded players in the immutable slate artifact for audit, but
@@ -2633,7 +2674,7 @@
     // A published model with pre-pricing context is research data, not a fixture.
     state.featureContextLocked = SPORT_ID === 'nfl' && !slateContextReady(state.slate, config);
     state.picks = picks && typeof picks === 'object' ? picks : {};
-    state.livePicks = livePicksRes.ok && Array.isArray(livePicksRes.data?.picks)
+    state.livePicks = !cached && livePicksRes.ok && Array.isArray(livePicksRes.data?.picks)
       ? livePicksRes.data : { picks: [] };
     state.injuries = injuries && typeof injuries === 'object' ? injuries : { injuries: [], impacted_beneficiaries: {} };
     // Slate switches invalidate the drawer body (it is built at toggle time
@@ -2641,6 +2682,7 @@
     const availabilityDrawer = $('#availabilityDetails') || $('#injuryDetails');
     if (availabilityDrawer) availabilityDrawer.hidden = true;
     state.odds = normalizeFeed(odds);
+    if (cached) state.odds = { quotes: [], feed_status: 'absent' };
     applyFeedGate(feedStatusRes && feedStatusRes.data);
     state.newsWatcherState = newsState && typeof newsState === 'object' ? newsState : { teams_locked: {}, players_pending: {} };
     state.breakerConfig = breakerCfg && typeof breakerCfg === 'object' && breakerCfg.sports ? breakerCfg : null;
@@ -9307,10 +9349,11 @@
   function probabilityBridgeMarkup(row, evaluation) {
     const quote = evaluation.quote;
     if (!quote) return '<div class="quant-card"><div class="quant-card-header"><span class="quant-card-title">Probability comparison</span></div><p class="quant-ruler-copy">No book quote is available for this player. Market probability and edge are unavailable.</p></div>';
-    const probabilities = quote ? devig(quote.over_odds, quote.under_odds) : null;
-    const marketProbability = probabilities ? (evaluation.side === 'UNDER' ? probabilities.under : probabilities.over) : 0.50;
-    const breakEven = evaluation.state !== 'none' ? 1 / americanToDecimal(evaluation.odds) : 0.5238;
-    const modelWinP = Math.max(0.01, Math.min(0.99, marketProbability + num(evaluation.edge)));
+    const comparison = detailModelComparison(row, evaluation);
+    if (!Number.isFinite(comparison.edge) || !Number.isFinite(comparison.marketProbability)) return '<div class="quant-card"><div class="quant-card-header"><span class="quant-card-title">Probability comparison</span></div><p class="quant-ruler-copy">Model probability or two-sided market comparison is unavailable for this quote.</p></div>';
+    const marketProbability = comparison.marketProbability;
+    const breakEven = comparison.offeredProbability;
+    const modelWinP = comparison.modelProbability;
     const receiptHash = evaluation.state === 'verified' ? quote?.receipt_id || quote?.provider_quote_id || '' : '';
     const cleanHash = receiptHash.startsWith('http') ? receiptHash.split('/').pop().slice(0, 16) : receiptHash.slice(0, 16);
     const bookName = quote?.book || 'Consensus';
@@ -9318,9 +9361,7 @@
     const mktPct = (marketProbability * 100).toFixed(1);
     const bePct = (breakEven * 100).toFixed(1);
     const winPct = (modelWinP * 100).toFixed(1);
-    const edgePct = (evaluation.edge * 100).toFixed(1);
     const vigDrag = Math.max(0, (breakEven - marketProbability) * 100).toFixed(1);
-    const netAlpha = Math.max(0, (modelWinP - breakEven) * 100).toFixed(1);
 
     return `
       <div class="quant-card">
@@ -9336,8 +9377,8 @@
         <div class="bridge-body">
           <div class="bridge-legend">
             <span class="legend-mkt">De-Vigged Mkt: <b class="val-mkt">${mktPct}%</b></span>
-            <span class="legend-vig">Break-Even Vig: <b class="val-vig">${bePct}%</b> <small>(${oddsText(evaluation.odds)})</small></span>
-            <span class="legend-model">Model Win P: <b class="val-model">${winPct}%</b></span>
+            <span class="legend-vig">Offered Break-Even: <b class="val-vig">${bePct}%</b> <small>(${oddsText(evaluation.odds)})</small></span>
+            <span class="legend-model">Model P(${esc(comparison.side)}): <b class="val-model">${winPct}%</b></span>
           </div>
 
           <div class="bridge-track">
@@ -9350,8 +9391,8 @@
           </div>
 
           <div class="bridge-footer">
-            <span class="text-muted">Vig drag: -${vigDrag}%</span>
-            <span class="text-accent font-bold">Model difference: ${edgePct}% (${netAlpha}% over vig) · ${evaluation.state === 'verified' ? 'Feed verified' : 'Unverified'}</span>
+            <span class="text-muted">No-vig difference: ${signedPct(comparison.noVigDifference)}</span>
+            <span class="font-bold">Model vs offered price (${esc(comparison.side)}): ${signedPct(comparison.edge)} · ${evaluation.state === 'verified' ? 'Feed verified' : 'Unverified'}</span>
           </div>
 
           <div class="specs-grid">
@@ -9724,13 +9765,9 @@
 
     const baseShare = num(row.f_tgt_share || row.target_share, 0.20);
     const baseProj = projectionValue(row);
-    const baseFair = fairValue(row);
-    const baseEdge = num(evaluation.edge);
-    const baseSide = evaluation.side || 'OVER';
 
     const ratio = baseShare > 0 ? share / baseShare : 1.0;
     const simProj = baseProj * ratio;
-    const simFair = baseFair * ratio;
 
     const attempts = num(row.team_pass_attempts, 34);
     const targets = attempts * share;
@@ -9738,23 +9775,14 @@
     if (targetsValEl) targetsValEl.textContent = targets.toFixed(1);
     if (yardsValEl) yardsValEl.textContent = simProj.toFixed(1);
 
-    const bookLine = evaluation.line || simFair;
-    let recSide = simFair < bookLine ? 'UNDER' : 'OVER';
-
-    // Shift in probability proportional to fair delta
-    const shift = ((simFair - baseFair) / Math.max(1, baseFair * 0.40)) * 0.25;
-    let simEdge = baseSide === 'UNDER' ? baseEdge - shift : baseEdge + shift;
-    if (simEdge < 0) {
-      recSide = baseSide === 'UNDER' ? 'OVER' : 'UNDER';
-      simEdge = Math.abs(simEdge);
-    }
+    const simulated = detailModelComparison(row, evaluation, share);
 
     if (edgeValEl) {
-      if (evaluation.line) {
-        edgeValEl.textContent = `${recSide} ${signedPct(simEdge)}`;
-        edgeValEl.style.color = simEdge >= (policy()?.gate || 0.10) ? 'var(--accent)' : 'inherit';
+      if (Number.isFinite(simulated.edge)) {
+        edgeValEl.textContent = `${simulated.side} ${signedPct(simulated.edge)}`;
+        edgeValEl.style.color = simulated.edge >= (policy()?.gate || 0.10) ? 'var(--accent)' : 'inherit';
       } else {
-        edgeValEl.textContent = 'No quote';
+        edgeValEl.textContent = 'No model comparison';
         edgeValEl.style.color = 'inherit';
       }
     }
@@ -9959,6 +9987,32 @@
     return NaN;
   }
 
+  // Detail figures compare the same quoted side and line against the offered
+  // break-even price. Feed evaluation remains the authority for qualification.
+  function detailModelComparison(row, evaluation, targetShare = null) {
+    const side = evaluation.side === 'UNDER' ? 'UNDER' : 'OVER';
+    const quote = evaluation.quote;
+    const hasTwoSidedOdds = quote && [quote.over_odds, quote.under_odds]
+      .every((odds) => odds !== null && odds !== undefined && finite(odds) && Number(odds) !== 0);
+    const probabilities = hasTwoSidedOdds
+      ? devig(Number(quote.over_odds), Number(quote.under_odds)) : null;
+    const marketProbability = probabilities ? probabilities[side.toLowerCase()] : NaN;
+    const baseShare = num(row.f_tgt_share || row.target_share, 0.20);
+    const ratio = targetShare !== null && baseShare > 0 ? targetShare / baseShare : 1;
+    const modeledRow = ratio === 1 ? row : { ...row, mu_rec: num(row.mu_rec, NaN) * ratio };
+    const pOver = modelPOver(modeledRow, state.filters.market, evaluation.line);
+    const modelProbability = Number.isFinite(pOver) ? (side === 'UNDER' ? 1 - pOver : pOver) : NaN;
+    const offeredProbability = finite(evaluation.odds) && Number(evaluation.odds) !== 0
+      ? impliedProbability(evaluation.odds) : NaN;
+    return {
+      side, marketProbability, modelProbability, offeredProbability,
+      noVigDifference: Number.isFinite(modelProbability) && Number.isFinite(marketProbability)
+        ? modelProbability - marketProbability : NaN,
+      edge: Number.isFinite(modelProbability) && Number.isFinite(offeredProbability)
+        ? modelProbability - offeredProbability : NaN
+    };
+  }
+
   function pdNiceStep(span, target) {
     const raw = span / Math.max(1, target);
     const mag = 10 ** Math.floor(Math.log10(raw));
@@ -10109,20 +10163,8 @@
     const unitLabel = (adapter.detail && adapter.detail.marketLabel ? adapter.detail.marketLabel(market) : mdef.label || market);
     const hasQuote = evaluation.state !== 'none' && Number.isFinite(Number(evaluation.line));
     const marketLine = hasQuote ? Number(evaluation.line) : NaN;
-    // Edge on this screen uses the same model as Key Probabilities (NegBin-Gamma
-    // for NFL, mu/sd elsewhere) against the no-vig market, so the two agree.
-    // Without a model distribution it falls back to the quote's evaluation.
-    let edge = { side: evaluation.side, value: num(evaluation.edge), pModel: NaN, source: 'quote evaluation' };
+    const edge = detailModelComparison(row, evaluation);
     const q = evaluation.quote;
-    const pOverAtLine = hasQuote ? modelPOver(row, market, marketLine) : NaN;
-    if (hasQuote && q && Number.isFinite(pOverAtLine) && finite(q.over_odds) && finite(q.under_odds)) {
-      const fairMarket = devig(Number(q.over_odds), Number(q.under_odds));
-      const overEdge = pOverAtLine - fairMarket.over;
-      const underEdge = (1 - pOverAtLine) - fairMarket.under;
-      edge = overEdge >= underEdge
-        ? { side: 'OVER', value: overEdge, pModel: pOverAtLine, odds: q.over_odds, source: 'model vs no-vig market' }
-        : { side: 'UNDER', value: underEdge, pModel: 1 - pOverAtLine, odds: q.under_odds, source: 'model vs no-vig market' };
-    }
     const tabs = (adapter.marketOrder || []).map((id) => {
       const m = adapter.markets[id] || {};
       const label = adapter.detail && adapter.detail.marketLabel ? adapter.detail.marketLabel(id) : (m.chipLabel || id);
@@ -10135,9 +10177,9 @@
         : evaluation.state === 'verified'
           ? `<span class="pd-badge pd-badge-verified">${PD_ICONS.check} Verified</span>`
           : '<span class="pd-badge pd-badge-unverified">Unverified</span>';
-    const heroPriceText = formatOfferPrice(q, 'OVER', q && finite(q.over_odds) ? q.over_odds : evaluation.odds);
+    const heroPriceText = formatOfferPrice(q, edge.side, evaluation.odds);
     const marketTile = hasQuote
-      ? `<div class="pd-market-line"><b>${marketLine.toFixed(1)}</b><span>${esc(heroPriceText)}</span></div>${badge}<small class="pd-tile-foot">Over price · ${esc(bookShort(evaluation.book))}</small>`
+      ? `<div class="pd-market-line"><b>${marketLine.toFixed(1)}</b><span>${esc(heroPriceText)}</span></div>${badge}<small class="pd-tile-foot">${edge.side === 'UNDER' ? 'Under' : 'Over'} price · ${esc(bookShort(evaluation.book))}</small>`
       : '<div class="pd-market-none">No live quote</div><small class="pd-tile-foot">Model only</small>';
 
     const dist = pdDistribution(row, market);
@@ -10168,10 +10210,10 @@
       return `<div class="pd-prob-row${p.hi ? ' is-hi' : ''}"><span>${esc(p.label)}</span><strong>${Number.isFinite(v) ? `${(v * 100).toFixed(1)}%` : '—'}</strong></div>`;
     }).join('');
 
-    const edgeTile = hasQuote
-      ? `<strong class="pd-edge-value ${edge.value >= 0 ? 'is-pos' : 'is-neg'}">${signedPct(edge.value)}</strong>
-         <small>${Number.isFinite(edge.pModel) ? `P(${esc(edge.side === 'UNDER' ? 'Under' : 'Over')} ${marketLine.toFixed(1)}): ${(edge.pModel * 100).toFixed(1)}%` : `${esc(edge.side || '')} ${marketLine.toFixed(1)}`} · ${evaluation.state === 'verified' ? 'verified quote' : 'unverified quote'}</small>`
-      : '<strong class="pd-edge-value is-none">—</strong><small>No live market line to compare</small>';
+    const edgeTile = hasQuote && Number.isFinite(edge.edge)
+      ? `<strong class="pd-edge-value ${edge.edge >= 0 ? 'is-pos' : 'is-neg'}">${signedPct(edge.edge)}</strong>
+         <small>P(${esc(edge.side === 'UNDER' ? 'Under' : 'Over')} ${marketLine.toFixed(1)}): ${(edge.modelProbability * 100).toFixed(1)}% · break-even ${(edge.offeredProbability * 100).toFixed(1)}% · ${evaluation.state === 'verified' ? 'verified quote' : 'unverified quote'}</small>`
+      : '<strong class="pd-edge-value is-none">—</strong><small>Model comparison unavailable</small>';
 
     const breakCopy = SPORT_ID === 'nba' ? 'Minutes, injury/usage, pace, blowout risk'
       : SPORT_ID === 'nfl' ? 'Game script, injury/usage, coverage, volatility' : 'Injury, usage and volatility';
@@ -10185,7 +10227,7 @@
       </div>
       <div class="pd-chart-card">${chart}</div>
       <div class="pd-duo${dist ? '' : ' pd-duo-single'}">
-        <div class="pd-card pd-edge"><div class="pd-card-head">Model Edge <span class="pd-info" title="Model probability minus the no-vig market probability for the better side at the quoted line. Same model as Key Probabilities.">i</span></div>${edgeTile}</div>
+        <div class="pd-card pd-edge"><div class="pd-card-head">Model Edge vs Price <span class="pd-info" title="Model probability minus break-even probability at the offered price for the quoted side and line. Same model as Key Probabilities.">i</span></div>${edgeTile}</div>
         ${dist ? `<div class="pd-card pd-probs"><div class="pd-card-head">Key Probabilities</div>${probRows}</div>` : ''}
       </div>
       <button type="button" class="pd-break" data-pd-break>
@@ -10206,16 +10248,7 @@
 
     const ratio = baseShare > 0 ? currentShare / baseShare : 1.0;
     const simProj = projection * ratio;
-    const simFair = fair * ratio;
-    const bookLine = evaluation.line || simFair;
-    let recSide = simFair < bookLine ? 'UNDER' : 'OVER';
-    const baseSide = evaluation.side || 'OVER';
-    const shift = ((simFair - fair) / Math.max(1, fair * 0.40)) * 0.25;
-    let simEdge = baseSide === 'UNDER' ? num(evaluation.edge) - shift : num(evaluation.edge) + shift;
-    if (simEdge < 0) {
-      recSide = baseSide === 'UNDER' ? 'OVER' : 'UNDER';
-      simEdge = Math.abs(simEdge);
-    }
+    const simulated = detailModelComparison(row, evaluation, currentShare);
 
     const isGated = evaluation.state === 'verified' && evaluation.edge > 0 && evaluation.edge < (policy()?.gate || 0.10);
     const isOverridden = Boolean(state.gateOverride?.[row.player_id]);
@@ -10254,7 +10287,7 @@
         <div class="scenario-results">
           <div class="scenario-result-item"><span>Sim Targets</span><strong id="simTargetsVal">${targets.toFixed(1)}</strong></div>
           <div class="scenario-result-item"><span>Sim Yards</span><strong id="simYardsVal">${simProj.toFixed(1)}</strong></div>
-          <div class="scenario-result-item"><span>Sim Edge</span><strong id="simEdgeVal" style="color:${simEdge && simEdge >= 0.1 ? 'var(--accent)' : 'inherit'};">${evaluation.line ? `${recSide} ${signedPct(simEdge)}` : 'No quote'}</strong></div>
+          <div class="scenario-result-item"><span>Sim Edge vs price</span><strong id="simEdgeVal" style="color:${simulated.edge >= 0.1 ? 'var(--accent)' : 'inherit'};">${Number.isFinite(simulated.edge) ? `${simulated.side} ${signedPct(simulated.edge)}` : 'No model comparison'}</strong></div>
         </div>
         <div id="teammateRippleWrap">
           ${teammateRipplePreviewHtml(row, currentShare, baseShare)}
@@ -10275,6 +10308,9 @@
     const quote = evaluation.quote || null;
     const statusSummary = offerStatusSummary(evaluation, quote);
     const qualifiedGreen = isOfferQualifiedGreen(evaluation);
+    const modelPriceEdge = detailModelComparison(row, evaluation).edge;
+    const modelDisagrees = Number.isFinite(modelPriceEdge) && modelPriceEdge < 0 && evaluation.edge > 0;
+    const displayQualifiedGreen = qualifiedGreen && !modelDisagrees;
     const hasValidModel = Boolean(row) && !SLATES[state.slateKey]?.marketOnly && Number.isFinite(fair) && fair > 0;
     const sideLabel = evaluation.side === 'UNDER' ? 'Under' : 'Over';
     const priceText = evaluation.state !== 'none' ? formatOfferPrice(quote, evaluation.side, evaluation.odds) : 'No live quote';
@@ -10283,7 +10319,8 @@
       : 'No live quote';
     const providerStamp = quote ? offerTimestampLabel(quote) : 'No live quote';
     const qualVerdict = qualifiedGreen
-      ? `Qualified · Clears ${policy() ? pct(policy().gate, 0) : '10%'} gate`
+      ? modelDisagrees ? 'Feed-qualified · Viewer model below offered break-even'
+        : `Qualified · Clears ${policy() ? pct(policy().gate, 0) : '10%'} gate`
       : `${statusSummary.label}${statusSummary.blocker && statusSummary.blocker !== statusSummary.label ? ` — ${statusSummary.blocker}` : ''}`;
     const pOverAtLine = (hasValidModel && evaluation.state !== 'none' && Number.isFinite(Number(evaluation.line)))
       ? modelPOver(row, state.filters.market, Number(evaluation.line))
@@ -10297,11 +10334,12 @@
     const receiptHash = quoteReceiptSha(quote);
     const receiptId = quote?.verification_receipt_id || quote?.receipt_id || quote?.provider_quote_id || '';
     const leadHtml = `
-      <section class="quote-details-lead ${qualifiedGreen ? 'offer-qualified-green' : ''}" aria-label="Quote summary">
+      <section class="quote-details-lead ${displayQualifiedGreen ? 'offer-qualified-green' : ''}" aria-label="Quote summary">
         <div class="quote-lead-row"><span class="quote-lead-k">Quote source</span><strong class="quote-lead-v">${quote ? `${esc(quote.book || 'Book')} · ${esc(quote.source || 'Market feed')}` : 'No live quote'}</strong></div>
         <div class="quote-lead-row"><span class="quote-lead-k">Offered terms</span><strong class="quote-lead-v font-mono">${esc(offeredTerms)}</strong></div>
         <div class="quote-lead-row"><span class="quote-lead-k">Provider timestamp</span><strong class="quote-lead-v">${esc(providerStamp)}</strong></div>
-        <div class="quote-lead-row"><span class="quote-lead-k">Qualification result</span><strong class="quote-lead-v ${qualifiedGreen ? 'offer-qualified-green' : ''}">${esc(qualVerdict)}</strong></div>
+        <div class="quote-lead-row"><span class="quote-lead-k">Qualification result</span><strong class="quote-lead-v ${displayQualifiedGreen ? 'offer-qualified-green' : ''}">${esc(qualVerdict)}</strong></div>
+        ${modelDisagrees ? '<div class="quote-lead-row"><span class="quote-lead-k">Model check</span><strong class="quote-lead-v">Viewer model is below offered break-even; feed qualification uses a separate approximate model.</strong></div>' : ''}
         ${modelProbText ? `<div class="quote-lead-row"><span class="quote-lead-k">Model probability</span><strong class="quote-lead-v font-mono">${esc(modelProbText)}</strong></div>` : ''}
         ${targetText ? `<div class="quote-lead-row"><span class="quote-lead-k">Qualifying line</span><strong class="quote-lead-v font-mono">${esc(targetText)}</strong></div>` : ''}
       </section>`;
@@ -10386,7 +10424,7 @@
       <div class="detail-sticky-bar">
         <div class="sticky-bar-info">
           <span class="sticky-verdict">${esc(stickyTerms)}</span>
-          <span class="sticky-edge ${qualifiedGreen && evaluation.edge > 0 ? 'text-accent offer-qualified-green' : 'text-dim'}">${signedPct(evaluation.edge)} edge</span>
+          <span class="sticky-edge ${displayQualifiedGreen && evaluation.edge > 0 ? 'text-accent offer-qualified-green' : 'text-dim'}">Feed model (approx.) ${signedPct(evaluation.edge)} vs price</span>
         </div>
         <button type="button" class="detail-sticky-log-btn ${isLogged ? 'logged' : ''}" id="modalStickyLogBtn"${evaluation.closed ? ' disabled aria-disabled="true"' : ''}>
           ${evaluation.closed ? 'Event started' : 'Review ticket'}

@@ -675,6 +675,35 @@ html body #cardView .mobile-quant-row .card-research-tag {
   html body #homeEdgePreview .rf-status-strip { margin-bottom: var(--sp-1); }
 }
 
+/* On phones, make the research action reachable before the preview cards and
+   keep the initial set short. The full player board remains one tap away. */
+html body #homePriceLineBtn { display: none !important; }
+@media (max-width: 768px) {
+  html body #homeEdgePreview .home-edge-actions {
+    display: flex !important;
+    gap: var(--sp-2);
+    margin-block: var(--sp-3);
+  }
+  html body #homeEdgePreview .home-edge-actions button { min-height: 44px !important; }
+  html body #homeEdgePreview #homePriceLineBtn {
+    display: inline-flex !important;
+    justify-content: center;
+    align-items: center;
+    flex: 1 1 auto;
+    background: var(--rf-accent) !important;
+    border-color: var(--rf-accent) !important;
+    color: var(--rf-accent-ink) !important;
+  }
+  html body #homeEdgePreview #homeEdgeOpenBoard {
+    flex: 1 1 auto;
+    background: transparent !important;
+    color: var(--rf-accent) !important;
+    border-color: var(--rf-line-strong) !important;
+    box-shadow: none !important;
+  }
+  html body #homeEdgeList > [data-rf-card]:nth-child(n+4) { display: none !important; }
+}
+
 /* ================= Nov 2026 card polish: direction, avatar, type, footer ================= */
 /* Verified-price cards (only rendered when a fresh, receipt-verified quote clears the gate):
    the existing ↑ OVER / ↓ UNDER marker becomes a bold badge. Research cards get no directional
@@ -761,6 +790,22 @@ html body #detailDialog .detail-title-crest .team-crest { width: 36px; height: 3
 html body #detailDialog .detail-title-name {
   font: 700 clamp(22px, 6vw, 28px)/1.1 var(--rf-display) !important; letter-spacing: -0.02em; color: #fff;
   min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+@media (max-width: 768px) {
+  html body #detailDialog .detail-title-row {
+    display: grid !important;
+    grid-template-columns: 64px 36px minmax(0, 1fr);
+    row-gap: var(--sp-2);
+  }
+  html body #detailDialog .detail-title-name {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
+  }
+  html body #detailDialog .detail-side-badge { grid-column: 3; grid-row: 1; justify-self: start; }
+  html body #detailDialog .surge-tag { grid-column: 1 / -1; }
 }
 
 /* market tabs */
