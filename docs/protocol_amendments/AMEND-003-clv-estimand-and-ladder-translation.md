@@ -17,7 +17,7 @@ Stored in `src/contracts/close_quality_config.json` (original version `2026.12.0
 
 - **Cutoff offset:** 5 minutes before scheduled start (`close_cutoff_offset_sec: 300`). The close is a capture taken at or before that fixed cutoff. A capture after the cutoff, or a close without both a capture time and a scheduled start, is `CLOSE_UNEVALUABLE`.
 - **Capture age (approved 2026-12-03):** the capture may be at most 15 minutes old at the cutoff (`max_capture_age_sec: 900`). Close captures run every 15 minutes, so a 10-minute limit would leave some kickoff times (for example 21:25 UTC) with no qualifying capture.
-- **Provider quote age (proposed):** the Polymarket provider update may be at most 15 minutes old when captured (`max_provider_quote_age_sec: 900`).
+- **Provider quote age (approved 2026-12-03):** the Polymarket provider update may be at most 15 minutes old when captured (`max_provider_quote_age_sec: 900`).
 - The evaluator uses separate `captured_at` and `quoted_at` timestamps; neither can substitute for the other. A missing provider time, a provider time after capture, or an older quote is unevaluable. These limits apply prospectively once this follow-up is merged.
 - **Spread ceiling:** implied P(over) + implied P(under) at the quoted prices must be at most 1.15 (`max_sum_implied_prob`), the measure from #311. It is not a bid-ask width.
 - **Depth floor:** the smaller side's best-ask dollars must be at least $50 (`min_smaller_side_best_ask_depth_usd`). On the 2026-12-03 feeds no quote met this floor. That outcome is recorded; the floor is not lowered to keep samples.
