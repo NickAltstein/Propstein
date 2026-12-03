@@ -2,7 +2,7 @@
 
 - **Amendment ID:** AMEND-003
 - **Effective UTC Timestamp:** `2026-12-04T05:00:00Z`
-- **Status:** Defines the estimand for new observations captured at or after the effective timestamp only. No retroactive reinterpretation; `docs/EDGE_GATE.md` thresholds, §1, §13, and unfilled §14 slots are unchanged.
+- **Status:** Defines the estimand for new observations captured at or after the effective timestamp only. No retroactive reinterpretation; `docs/EDGE_GATE.md` thresholds, §1 and §13 are unchanged. The §14 close-quality values were approved on 2026-12-03 (§2a).
 
 ## 1. Historical Immutability & Superseding Corrections
 Historical rows recorded with `reason_code = 'LINE_CHANGED'` and any observations captured before `2026-12-04T05:00:00Z` remain untouched under pre-amendment rules. The `closing_references_protect_legacy_update` trigger keeps `close_state` and `reason_code` immutable in place; any correction to a recorded close observation must be written as a new superseding row rather than mutating an existing row.
@@ -10,7 +10,19 @@ Historical rows recorded with `reason_code = 'LINE_CHANGED'` and any observation
 ## 2. Close States & Close Quality (Post-Amendment)
 - `CLOSE_EXACT`: Closing reference matches entry line (`round(line, 4)`) with valid two-sided closing odds and passes close quality checks.
 - `CLOSE_TRANSLATED`: Closing line differs from entry line, and the closing market provides two bracketing quoted ladder rungs (`low_rung.line <= entry_line <= high_rung.line`, `low_rung.line < high_rung.line`). Translation interpolates linearly between the closing de-vigged probabilities of the two neighboring rungs—never a model distribution and never a half-yard heuristic without a neighboring rung. Every `CLOSE_TRANSLATED` output and receipt is labeled `derived: true` with `translation_method_hash`, and any aggregate over translated closes reports a confidence interval.
-- `CLOSE_UNEVALUABLE`: Line changed with only a single closing number and no neighboring bracketing rung, missing/incomplete closing odds, wide closing spread (`CLOSE_WIDE_SPREAD`), thin top-of-book depth (`CLOSE_THIN_DEPTH`), or unapproved placeholder close-quality config (`UNAPPROVED_CLOSE_QUALITY_CONFIG`). The thresholds in `src/contracts/close_quality_config.json` (`2026.12.02-1`) are null and unapproved (`grades_nothing_until_section_14_approved: true`); nothing is graded until the §14 values are approved, and a null threshold fails closed. The spread ceiling will be the 115% sum-of-implied-probabilities measure from #311, not a bid-ask width.
+- `CLOSE_UNEVALUABLE`: any post-amendment close that fails a check below. No later, earlier-substitute or other-venue price is used in its place. Reason codes: `NO_BRACKETING_RUNGS` (line changed with only a single closing number), `INCOMPLETE_PRICE`, `CLOSE_AFTER_CUTOFF`, `CLOSE_MISSING_CUTOFF_TIMES`, `CLOSE_WIDE_SPREAD`, `CLOSE_MISSING_SPREAD`, `CLOSE_THIN_DEPTH`, `CLOSE_MISSING_DEPTH`, `UNKNOWN_CLOSE_VENUE`, `UNAPPROVED_CLOSE_QUALITY_CONFIG`, and `RUNG_`-prefixed versions of the spread and depth codes when a ladder rung used for translation fails them.
+
+## 2a. §14 close-quality values (approved 2026-12-03)
+Stored in `src/contracts/close_quality_config.json` (version `2026.12.03-1`, status `APPROVED`). Set after the 2026-12-03 survival counts.
+
+- **Cutoff offset:** 5 minutes before scheduled start (`close_cutoff_offset_sec: 300`). The close is a capture taken at or before that fixed cutoff. A capture after the cutoff, or a close without both a capture time and a scheduled start, is `CLOSE_UNEVALUABLE`.
+- **Spread ceiling:** implied P(over) + implied P(under) at the quoted prices must be at most 1.15 (`max_sum_implied_prob`), the measure from #311. It is not a bid-ask width.
+- **Depth floor:** the smaller side's best-ask dollars must be at least $50 (`min_smaller_side_best_ask_depth_usd`). On the 2026-12-03 feeds no quote met this floor. That outcome is recorded; the floor is not lowered to keep samples.
+- **Ladder rungs** used for a translated close must pass the same spread and depth checks.
+- **NFL outside reference:** none approved (`nfl_outside_reference: null`). Polymarket is the registered source for the confirmatory NFL entry-to-close comparison. Any independent book price belongs in a separate shadow diagnostic until its source and method are approved.
+- **Kalshi:** not part of this decision. Its thresholds stay null, so Kalshi closes are `UNAPPROVED_CLOSE_QUALITY_CONFIG` until values are approved.
+- **Fail closed:** a missing or non-finite spread or depth measurement, a venue not listed in the config, a null threshold, or a config not marked approved grades nothing.
+- **Excluded evidence:** the 279 captures in `data/close_quality_captures_orphaned.jsonl` are excluded from §14 evidence until their chain is reconciled.
 
 ## 3. Canonical Closing Snapshot v2
 Translated closes are hashed under schema `propwire.closing_snapshot.v2` using canonical JSON SHA-256 (`src/crypto_utils.py`). Legacy `propwire.closing_snapshot.v1` receipts remain valid and unchanged.

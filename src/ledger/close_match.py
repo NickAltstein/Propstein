@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import json
+import math
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
@@ -16,6 +17,11 @@ CLOSE_TRANSLATED = "CLOSE_TRANSLATED"
 CLOSE_UNEVALUABLE = "CLOSE_UNEVALUABLE"
 CLOSE_WIDE_SPREAD = "CLOSE_WIDE_SPREAD"
 CLOSE_THIN_DEPTH = "CLOSE_THIN_DEPTH"
+CLOSE_MISSING_DEPTH = "CLOSE_MISSING_DEPTH"
+CLOSE_MISSING_SPREAD = "CLOSE_MISSING_SPREAD"
+CLOSE_AFTER_CUTOFF = "CLOSE_AFTER_CUTOFF"
+CLOSE_MISSING_CUTOFF_TIMES = "CLOSE_MISSING_CUTOFF_TIMES"
+UNKNOWN_CLOSE_VENUE = "UNKNOWN_CLOSE_VENUE"
 UNAPPROVED_CLOSE_QUALITY_CONFIG = "UNAPPROVED_CLOSE_QUALITY_CONFIG"
 AMENDMENT_003_EFFECTIVE_AT_ISO = "2026-12-04T05:00:00Z"
 AMENDMENT_003_EFFECTIVE_AT = datetime.fromisoformat(
@@ -36,6 +42,54 @@ _CLOSE_QUALITY_CONFIG_PATH = Path(__file__).resolve().parents[1] / "contracts" /
 
 def load_close_quality_config() -> dict[str, Any]:
     return json.loads(_CLOSE_QUALITY_CONFIG_PATH.read_text(encoding="utf-8"))
+
+
+def sum_of_implied_probs(over_american: int | None, under_american: int | None) -> float | None:
+    """Implied P(over) + implied P(under) at the quoted prices (#311's measure), or None."""
+    if over_american is None or under_american is None:
+        return None
+    try:
+        return american_to_implied_prob(over_american) + american_to_implied_prob(under_american)
+    except (TypeError, ValueError):
+        return None
+
+
+def _finite(value: Any) -> float | None:
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    return number if math.isfinite(number) else None
+
+
+def _quality_reason(
+    over_american: int | None,
+    under_american: int | None,
+    over_ask_depth_usd: float | None,
+    under_ask_depth_usd: float | None,
+    venue_cfg: Mapping[str, Any],
+) -> str | None:
+    """None when a priced rung passes the §14 gates; otherwise the fail-closed reason.
+
+    Spread is the sum of implied probabilities; depth is the smaller side's
+    best-ask dollars. A missing or non-finite measurement fails closed.
+    """
+    max_sum = _finite(venue_cfg.get("max_sum_implied_prob"))
+    min_depth = _finite(venue_cfg.get("min_smaller_side_best_ask_depth_usd"))
+    if max_sum is None or min_depth is None:
+        return UNAPPROVED_CLOSE_QUALITY_CONFIG
+    implied_sum = sum_of_implied_probs(over_american, under_american)
+    if implied_sum is None:
+        return CLOSE_MISSING_SPREAD
+    if implied_sum > max_sum + 1e-9:
+        return CLOSE_WIDE_SPREAD
+    over_depth = _finite(over_ask_depth_usd)
+    under_depth = _finite(under_ask_depth_usd)
+    if over_depth is None or under_depth is None:
+        return CLOSE_MISSING_DEPTH
+    if min(over_depth, under_depth) < min_depth:
+        return CLOSE_THIN_DEPTH
+    return None
 MARKET_MISMATCH = "MARKET_MISMATCH"
 SELECTION_MISMATCH = "SELECTION_MISMATCH"
 SETTLEMENT_RULES_MISMATCH = "SETTLEMENT_RULES_MISMATCH"
@@ -59,6 +113,8 @@ class CloseQuote:
     quoted_at: str | None = None
     scheduled_start: str | None = None
     pre_start: bool | str | None = None
+    over_ask_depth_usd: float | None = None
+    under_ask_depth_usd: float | None = None
 
 
 @dataclass(frozen=True)
@@ -117,6 +173,8 @@ class LadderRung:
     line: float
     over_american_odds: int
     under_american_odds: int
+    over_ask_depth_usd: float | None = None
+    under_ask_depth_usd: float | None = None
 
 
 @dataclass(frozen=True)
@@ -180,8 +238,6 @@ def evaluate_post_amendment_close(
     closing_ladder: Sequence[LadderRung] = (),
     observed_at: str | datetime | None = None,
     raw_provider_payload_sha256: str = "",
-    closing_spread_prob: float | None = None,
-    closing_depth_usd: float | None = None,
     close_quality_config: Mapping[str, Any] | None = None,
 ) -> LadderTranslation:
     """Classify post-amendment close into CLOSE_EXACT, CLOSE_TRANSLATED, or CLOSE_UNEVALUABLE.
@@ -189,6 +245,13 @@ def evaluate_post_amendment_close(
     Pre-amendment observations (< AMENDMENT_003_EFFECTIVE_AT) preserve legacy LINE_CHANGED
     without reinterpretation. Translation uses only the closing quoted ladder rungs—never a
     model distribution or a half-yard heuristic without a neighboring bracketing rung.
+
+    Post-amendment, every close fails closed (CLOSE_UNEVALUABLE) unless:
+    the config is approved and the venue has both §14 thresholds; the quote
+    was captured at or before scheduled start minus the cutoff offset; and the
+    observed quote and every ladder rung used pass the sum-of-implied-
+    probabilities ceiling and the smaller-side best-ask depth floor. No later
+    or substitute price is used when none qualifies.
     """
     obs_dt = _parse_utc(observed_at) or _parse_utc(observed.quoted_at)
     is_post_amendment = obs_dt is None or obs_dt >= AMENDMENT_003_EFFECTIVE_AT
@@ -211,21 +274,11 @@ def evaluate_post_amendment_close(
             reason_code="INCOMPLETE_PRICE",
         )
 
-    close_pair = devig_two_way_american(observed.over_american_odds, observed.under_american_odds)
-    close_side_p = close_pair[0] if sel == "OVER" else close_pair[1]
-
     cfg = dict(close_quality_config) if close_quality_config is not None else load_close_quality_config()
     cfg_version = str(cfg.get("version") or "unknown")
     venue_cfg = (cfg.get("venues") or {}).get(_source(observed.quote_source))
-    thresholds_unset = isinstance(venue_cfg, Mapping) and (
-        venue_cfg.get("max_bid_ask_spread_prob") is None
-        or venue_cfg.get("min_top_of_book_depth_usd") is None
-    )
-    if is_post_amendment and (
-        cfg.get("grades_nothing_until_section_14_approved")
-        or cfg.get("status") == "UNAPPROVED_PLACEHOLDER"
-        or thresholds_unset
-    ):
+
+    def _unevaluable(reason: str, pair: tuple[float, float] | None = None) -> LadderTranslation:
         return LadderTranslation(
             close_state=CLOSE_UNEVALUABLE,
             entry_line=float(entry_line),
@@ -235,47 +288,43 @@ def evaluate_post_amendment_close(
             low_rung=None,
             high_rung=None,
             interpolation_weight=None,
-            closing_devig_pair=(round(close_pair[0], 6), round(close_pair[1], 6)),
+            closing_devig_pair=pair,
             closing_snapshot_hash=None,
-            reason_code=UNAPPROVED_CLOSE_QUALITY_CONFIG,
+            reason_code=reason,
             derived=False,
             close_quality_version=cfg_version,
         )
-    if is_post_amendment and isinstance(venue_cfg, Mapping):
-        max_spread = float(venue_cfg["max_bid_ask_spread_prob"])
-        min_depth = float(venue_cfg["min_top_of_book_depth_usd"])
-        if closing_spread_prob is not None and float(closing_spread_prob) > max_spread:
-            return LadderTranslation(
-                close_state=CLOSE_UNEVALUABLE,
-                entry_line=float(entry_line),
-                close_line=float(observed.line),
-                entry_devig_p=float(entry_devig_p),
-                translated_close_devig_p=None,
-                low_rung=None,
-                high_rung=None,
-                interpolation_weight=None,
-                closing_devig_pair=(round(close_pair[0], 6), round(close_pair[1], 6)),
-                closing_snapshot_hash=None,
-                reason_code=CLOSE_WIDE_SPREAD,
-                derived=False,
-                close_quality_version=cfg_version,
-            )
-        if closing_depth_usd is not None and float(closing_depth_usd) < min_depth:
-            return LadderTranslation(
-                close_state=CLOSE_UNEVALUABLE,
-                entry_line=float(entry_line),
-                close_line=float(observed.line),
-                entry_devig_p=float(entry_devig_p),
-                translated_close_devig_p=None,
-                low_rung=None,
-                high_rung=None,
-                interpolation_weight=None,
-                closing_devig_pair=(round(close_pair[0], 6), round(close_pair[1], 6)),
-                closing_snapshot_hash=None,
-                reason_code=CLOSE_THIN_DEPTH,
-                derived=False,
-                close_quality_version=cfg_version,
-            )
+
+    if is_post_amendment:
+        if not isinstance(venue_cfg, Mapping):
+            return _unevaluable(UNKNOWN_CLOSE_VENUE)
+        if (
+            cfg.get("grades_nothing_until_section_14_approved") is not False
+            or cfg.get("status") != "APPROVED"
+            or _finite(cfg.get("close_cutoff_offset_sec")) is None
+        ):
+            return _unevaluable(UNAPPROVED_CLOSE_QUALITY_CONFIG)
+        try:
+            quoted = _parse_utc(observed.quoted_at)
+            start = _parse_utc(observed.scheduled_start)
+        except (TypeError, ValueError):
+            quoted = start = None
+        if quoted is None or start is None:
+            return _unevaluable(CLOSE_MISSING_CUTOFF_TIMES)
+        if quoted > start - timedelta(seconds=float(cfg["close_cutoff_offset_sec"])):
+            return _unevaluable(CLOSE_AFTER_CUTOFF)
+        reason = _quality_reason(
+            observed.over_american_odds,
+            observed.under_american_odds,
+            observed.over_ask_depth_usd,
+            observed.under_ask_depth_usd,
+            venue_cfg,
+        )
+        if reason is not None:
+            return _unevaluable(reason)
+
+    close_pair = devig_two_way_american(observed.over_american_odds, observed.under_american_odds)
+    close_side_p = close_pair[0] if sel == "OVER" else close_pair[1]
 
     if _same_line(entry_line, observed.line):
         v2_payload = {
@@ -332,6 +381,8 @@ def evaluate_post_amendment_close(
             line=float(observed.line),
             over_american_odds=int(observed.over_american_odds),
             under_american_odds=int(observed.under_american_odds),
+            over_ask_depth_usd=observed.over_ask_depth_usd,
+            under_ask_depth_usd=observed.under_ask_depth_usd,
         )
     sorted_rungs = [by_line[k] for k in sorted(by_line.keys())]
     target = round(float(entry_line), 4)
@@ -339,6 +390,12 @@ def evaluate_post_amendment_close(
     # Exact rung present inside the closing ladder
     if target in by_line:
         exact_rung = by_line[target]
+        rung_reason = _quality_reason(
+            exact_rung.over_american_odds, exact_rung.under_american_odds,
+            exact_rung.over_ask_depth_usd, exact_rung.under_ask_depth_usd, venue_cfg,
+        )
+        if rung_reason is not None:
+            return _unevaluable("RUNG_" + rung_reason, (round(close_pair[0], 6), round(close_pair[1], 6)))
         rung_pair = devig_two_way_american(exact_rung.over_american_odds, exact_rung.under_american_odds)
         rung_p = rung_pair[0] if sel == "OVER" else rung_pair[1]
         v2_payload = {
@@ -396,6 +453,13 @@ def evaluate_post_amendment_close(
 
     low_rung = low_candidates[-1]
     high_rung = high_candidates[0]
+    for rung in (low_rung, high_rung):
+        rung_reason = _quality_reason(
+            rung.over_american_odds, rung.under_american_odds,
+            rung.over_ask_depth_usd, rung.under_ask_depth_usd, venue_cfg,
+        )
+        if rung_reason is not None:
+            return _unevaluable("RUNG_" + rung_reason, (round(close_pair[0], 6), round(close_pair[1], 6)))
     low_pair = devig_two_way_american(low_rung.over_american_odds, low_rung.under_american_odds)
     high_pair = devig_two_way_american(high_rung.over_american_odds, high_rung.under_american_odds)
     low_p = low_pair[0] if sel == "OVER" else low_pair[1]

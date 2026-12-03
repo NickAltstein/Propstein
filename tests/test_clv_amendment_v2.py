@@ -26,19 +26,26 @@ from src.contracts.qualification_policy import (
 from src.ledger.close_match import (
     AMENDMENT_003_EFFECTIVE_AT,
     AMENDMENT_003_EFFECTIVE_AT_ISO,
+    CLOSE_AFTER_CUTOFF,
     CLOSE_EXACT,
+    CLOSE_MISSING_CUTOFF_TIMES,
+    CLOSE_MISSING_DEPTH,
+    CLOSE_MISSING_SPREAD,
     CLOSE_THIN_DEPTH,
     CLOSE_TRANSLATED,
     CLOSE_UNEVALUABLE,
     CLOSE_WIDE_SPREAD,
     LINE_CHANGED,
     TRANSLATION_METHOD_HASH,
+    UNKNOWN_CLOSE_VENUE,
     CloseQuote,
+    _quality_reason,
     LadderRung,
     devig_two_way_american,
     evaluate_post_amendment_close,
     load_close_quality_config,
     match_close,
+    sum_of_implied_probs,
 )
 from src.ledger.clv_decomposition import (
     clv_stratum_key,
@@ -93,76 +100,73 @@ def test_legacy_line_changed_preserved_pre_amendment():
     assert res.derived is False
 
 
-def test_post_amendment_close_exact_and_translated_ladder():
-    observed_exact = CloseQuote(
-        event_id="evt-2",
-        market="receiving_yards",
-        selection="OVER",
-        line=49.5,
-        settlement_rules="standard",
-        over_american_odds=-125,
-        under_american_odds=105,
-        quote_source="polymarket",
-        quoted_at="2026-11-19T12:00:00+00:00",
-    )
-    approved_cfg = {
-        "schema": "propwire.close_quality_config.v1",
-        "version": "test-approved-1",
-        "status": "APPROVED",
-        "grades_nothing_until_section_14_approved": False,
-        "venues": {
-            "polymarket": {"max_bid_ask_spread_prob": 0.06, "min_top_of_book_depth_usd": 250.0},
-            "kalshi": {"max_bid_ask_spread_prob": 0.06, "min_top_of_book_depth_usd": 250.0},
-        },
-    }
-    exact_res = evaluate_post_amendment_close(
-        event_id="evt-2",
-        market="receiving_yards",
-        selection="OVER",
-        entry_line=49.5,
-        entry_devig_p=0.50,
-        observed=observed_exact,
-        observed_at=AMENDMENT_003_EFFECTIVE_AT,
-        raw_provider_payload_sha256="a" * 64,
-        closing_spread_prob=0.03,
-        closing_depth_usd=500.0,
-        close_quality_config=approved_cfg,
-    )
-    assert exact_res.close_state == CLOSE_EXACT
-    assert exact_res.derived is False
-    assert exact_res.closing_snapshot_hash is not None
-    assert exact_res.translated_close_devig_p > 0.50
+START = "2026-12-04T18:00:00+00:00"
+AT_CUTOFF = "2026-12-04T17:55:00+00:00"  # exactly start - 5 min
+DEEP = {"over_ask_depth_usd": 80.0, "under_ask_depth_usd": 60.0}
 
-    # Line changed with bracketing ladder rungs -> CLOSE_TRANSLATED (labeled derived with method hash)
-    observed_shifted = CloseQuote(
-        event_id="evt-2",
+
+def _obs(line=49.5, over=-110, under=-110, source="polymarket", quoted_at=AT_CUTOFF,
+         scheduled_start=START, **depth):
+    kwargs = dict(DEEP)
+    kwargs.update(depth)
+    return CloseQuote(
+        event_id="evt-q",
         market="receiving_yards",
         selection="OVER",
-        line=50.5,
+        line=line,
         settlement_rules="standard",
-        over_american_odds=-110,
-        under_american_odds=-110,
-        quote_source="polymarket",
-        quoted_at="2026-11-19T12:00:00+00:00",
+        over_american_odds=over,
+        under_american_odds=under,
+        quote_source=source,
+        quoted_at=quoted_at,
+        scheduled_start=scheduled_start,
+        **kwargs,
     )
-    ladder = [
-        LadderRung(line=48.5, over_american_odds=-130, under_american_odds=110),
-        LadderRung(line=50.5, over_american_odds=-110, under_american_odds=-110),
-    ]
-    tr = evaluate_post_amendment_close(
-        event_id="evt-2",
+
+
+def _eval(observed, ladder=(), cfg=None, entry_line=49.5):
+    return evaluate_post_amendment_close(
+        event_id="evt-q",
         market="receiving_yards",
         selection="OVER",
-        entry_line=49.5,
+        entry_line=entry_line,
         entry_devig_p=0.50,
-        observed=observed_shifted,
+        observed=observed,
         closing_ladder=ladder,
-        observed_at="2026-12-04T12:00:00+00:00",
-        raw_provider_payload_sha256="b" * 64,
-        closing_spread_prob=0.03,
-        closing_depth_usd=500.0,
-        close_quality_config=approved_cfg,
+        raw_provider_payload_sha256="a" * 64,
+        close_quality_config=cfg,
     )
+
+
+def test_section_14_config_values():
+    cfg = load_close_quality_config()
+    assert cfg["version"] == "2026.12.03-1"
+    assert cfg["status"] == "APPROVED"
+    assert cfg["grades_nothing_until_section_14_approved"] is False
+    assert cfg["close_cutoff_offset_sec"] == 300
+    assert cfg["registered_close_source"] == {"nfl": "polymarket"}
+    assert cfg["nfl_outside_reference"] is None
+    assert cfg["excluded_evidence"][0]["path"] == "data/close_quality_captures_orphaned.jsonl"
+    poly = cfg["venues"]["polymarket"]
+    assert poly == {"max_sum_implied_prob": 1.15, "min_smaller_side_best_ask_depth_usd": 50.0}
+    # Kalshi was not part of the decision: null thresholds, so its closes are unevaluable.
+    assert cfg["venues"]["kalshi"] == {"max_sum_implied_prob": None, "min_smaller_side_best_ask_depth_usd": None}
+    for venue_cfg in cfg["venues"].values():
+        assert "max_bid_ask_spread_prob" not in venue_cfg
+
+
+def test_post_amendment_close_exact_and_translated_ladder():
+    exact = _eval(_obs(over=-125, under=105))
+    assert exact.close_state == CLOSE_EXACT
+    assert exact.derived is False
+    assert exact.closing_snapshot_hash is not None
+    assert exact.translated_close_devig_p > 0.50
+
+    ladder = [
+        LadderRung(line=48.5, over_american_odds=-130, under_american_odds=110, **DEEP),
+        LadderRung(line=50.5, over_american_odds=-110, under_american_odds=-110, **DEEP),
+    ]
+    tr = _eval(_obs(line=50.5), ladder=ladder)
     assert tr.close_state == CLOSE_TRANSLATED
     assert tr.derived is True
     assert tr.translation_method_hash == TRANSLATION_METHOD_HASH
@@ -175,115 +179,105 @@ def test_post_amendment_close_exact_and_translated_ladder():
     assert tr.translated_close_devig_p == pytest.approx((p_low + p_high) / 2.0, abs=1e-5)
 
     # Single closing number with no neighboring bracketing rung -> CLOSE_UNEVALUABLE
-    uneval = evaluate_post_amendment_close(
-        event_id="evt-2",
-        market="receiving_yards",
-        selection="OVER",
-        entry_line=49.5,
-        entry_devig_p=0.50,
-        observed=observed_shifted,
-        closing_ladder=[],
-        observed_at="2026-12-04T12:00:00+00:00",
-        close_quality_config=approved_cfg,
-    )
+    uneval = _eval(_obs(line=50.5))
     assert uneval.close_state == CLOSE_UNEVALUABLE
     assert uneval.reason_code == "NO_BRACKETING_RUNGS"
     assert uneval.closing_snapshot_hash is None
 
 
-def test_close_quality_thresholds_polymarket_and_kalshi():
-    cfg = load_close_quality_config()
-    assert cfg["version"] == "2026.12.02-1"
-    assert cfg["status"] == "UNAPPROVED_PLACEHOLDER"
-    assert cfg["grades_nothing_until_section_14_approved"] is True
-    # No invented thresholds on main: every §14 value is null until approved.
-    for venue_cfg in cfg["venues"].values():
-        assert venue_cfg["max_bid_ask_spread_prob"] is None
-        assert venue_cfg["min_top_of_book_depth_usd"] is None
-    # Marking it approved without filling the nulls still grades nothing.
-    approved_but_unset = {
-        **cfg,
-        "status": "APPROVED",
-        "grades_nothing_until_section_14_approved": False,
-    }
-    # Test-only thresholds to exercise the wide-spread / thin-depth paths.
-    approved_cfg = {
-        **approved_but_unset,
-        "venues": {
-            v: {"max_bid_ask_spread_prob": 0.06, "min_top_of_book_depth_usd": 250.0}
-            for v in ("polymarket", "kalshi")
-        },
-    }
-    for venue in ("polymarket", "kalshi"):
-        obs = CloseQuote(
-            event_id="evt-q",
-            market="receiving_yards",
-            selection="OVER",
-            line=49.5,
-            settlement_rules="standard",
-            over_american_odds=-110,
-            under_american_odds=-110,
-            quote_source=venue,
-            quoted_at="2026-12-04T12:00:00+00:00",
-        )
-        unapproved = evaluate_post_amendment_close(
-            event_id="evt-q",
-            market="receiving_yards",
-            selection="OVER",
-            entry_line=49.5,
-            entry_devig_p=0.50,
-            observed=obs,
-            observed_at="2026-12-04T12:00:00+00:00",
-            closing_spread_prob=0.02,
-            closing_depth_usd=500.0,
-        )
-        assert unapproved.close_state == CLOSE_UNEVALUABLE
-        assert unapproved.reason_code == "UNAPPROVED_CLOSE_QUALITY_CONFIG"
+def test_spread_is_sum_of_implied_probabilities_at_115():
+    # -110/-110 sums to 1.0476; -150/+100 to 1.1000; -223/-300 (CeeDee's 69.5) to 1.44.
+    assert sum_of_implied_probs(-110, -110) == pytest.approx(1.047619, abs=1e-6)
+    assert _eval(_obs(over=-150, under=100)).close_state == CLOSE_EXACT
+    # -160/+105: 0.6154 + 0.4878 = 1.1032 -> passes; -200/-120: 0.6667 + 0.5455 = 1.2121 -> wide.
+    assert _eval(_obs(over=-160, under=105)).close_state == CLOSE_EXACT
+    wide = _eval(_obs(over=-200, under=-120))
+    assert (wide.close_state, wide.reason_code) == (CLOSE_UNEVALUABLE, CLOSE_WIDE_SPREAD)
+    ceedee = _eval(_obs(over=-223, under=-300))
+    assert (ceedee.close_state, ceedee.reason_code) == (CLOSE_UNEVALUABLE, CLOSE_WIDE_SPREAD)
 
-        unset = evaluate_post_amendment_close(
-            event_id="evt-q",
-            market="receiving_yards",
-            selection="OVER",
-            entry_line=49.5,
-            entry_devig_p=0.50,
-            observed=obs,
-            observed_at="2026-12-04T12:00:00+00:00",
-            closing_spread_prob=0.02,
-            closing_depth_usd=500.0,
-            close_quality_config=approved_but_unset,
-        )
-        assert unset.close_state == CLOSE_UNEVALUABLE
-        assert unset.reason_code == "UNAPPROVED_CLOSE_QUALITY_CONFIG"
 
-        wide = evaluate_post_amendment_close(
-            event_id="evt-q",
-            market="receiving_yards",
-            selection="OVER",
-            entry_line=49.5,
-            entry_devig_p=0.50,
-            observed=obs,
-            observed_at="2026-12-04T12:00:00+00:00",
-            closing_spread_prob=0.09,
-            closing_depth_usd=500.0,
-            close_quality_config=approved_cfg,
-        )
-        assert wide.close_state == CLOSE_UNEVALUABLE
-        assert wide.reason_code == CLOSE_WIDE_SPREAD
+def test_depth_floor_is_smaller_side_best_ask_50():
+    ok = _eval(_obs(over_ask_depth_usd=50.0, under_ask_depth_usd=900.0))
+    assert ok.close_state == CLOSE_EXACT
+    thin = _eval(_obs(over_ask_depth_usd=900.0, under_ask_depth_usd=49.99))
+    assert (thin.close_state, thin.reason_code) == (CLOSE_UNEVALUABLE, CLOSE_THIN_DEPTH)
 
-        thin = evaluate_post_amendment_close(
-            event_id="evt-q",
-            market="receiving_yards",
-            selection="OVER",
-            entry_line=49.5,
-            entry_devig_p=0.50,
-            observed=obs,
-            observed_at="2026-12-04T12:00:00+00:00",
-            closing_spread_prob=0.02,
-            closing_depth_usd=100.0,
-            close_quality_config=approved_cfg,
-        )
-        assert thin.close_state == CLOSE_UNEVALUABLE
-        assert thin.reason_code == CLOSE_THIN_DEPTH
+
+@pytest.mark.parametrize("depth", [
+    {"over_ask_depth_usd": None},
+    {"under_ask_depth_usd": None},
+    {"over_ask_depth_usd": float("nan")},
+    {"under_ask_depth_usd": "n/a"},
+])
+def test_missing_depth_fails_closed(depth):
+    res = _eval(_obs(**depth))
+    assert (res.close_state, res.reason_code) == (CLOSE_UNEVALUABLE, CLOSE_MISSING_DEPTH)
+    assert res.closing_snapshot_hash is None
+
+
+def test_missing_price_fails_closed():
+    res = _eval(_obs(over=None))
+    assert (res.close_state, res.reason_code) == (CLOSE_UNEVALUABLE, "INCOMPLETE_PRICE")
+    # A price the spread measure cannot read fails closed as a missing spread.
+    assert _quality_reason(-110, 0, 80.0, 80.0, load_close_quality_config()["venues"]["polymarket"]) == CLOSE_MISSING_SPREAD
+
+
+@pytest.mark.parametrize("source", ["draftkings", "unknown", "", "fanduel"])
+def test_unknown_venue_fails_closed(source):
+    res = _eval(_obs(source=source))
+    assert (res.close_state, res.reason_code) == (CLOSE_UNEVALUABLE, UNKNOWN_CLOSE_VENUE)
+
+
+def test_kalshi_without_approved_thresholds_fails_closed():
+    res = _eval(_obs(source="kalshi"))
+    assert (res.close_state, res.reason_code) == (CLOSE_UNEVALUABLE, "UNAPPROVED_CLOSE_QUALITY_CONFIG")
+
+
+def test_cutoff_is_five_minutes_before_scheduled_start():
+    assert _eval(_obs(quoted_at="2026-12-04T17:54:59+00:00")).close_state == CLOSE_EXACT
+    assert _eval(_obs(quoted_at=AT_CUTOFF)).close_state == CLOSE_EXACT
+    for later in ("2026-12-04T17:55:01+00:00", "2026-12-04T17:59:00+00:00", START):
+        res = _eval(_obs(quoted_at=later))
+        assert (res.close_state, res.reason_code) == (CLOSE_UNEVALUABLE, CLOSE_AFTER_CUTOFF)
+        assert res.translated_close_devig_p is None
+
+
+@pytest.mark.parametrize("times", [
+    {"quoted_at": None},
+    {"scheduled_start": None},
+    {"scheduled_start": "2026-12-04T18:00:00"},  # no timezone
+])
+def test_missing_cutoff_times_fail_closed(times):
+    res = _eval(_obs(**times))
+    assert (res.close_state, res.reason_code) == (CLOSE_UNEVALUABLE, CLOSE_MISSING_CUTOFF_TIMES)
+
+
+def test_ladder_rungs_must_pass_the_same_gates():
+    good = LadderRung(line=48.5, over_american_odds=-130, under_american_odds=110, **DEEP)
+    for bad, reason in (
+        (LadderRung(line=50.5, over_american_odds=-110, under_american_odds=-110), "RUNG_" + CLOSE_MISSING_DEPTH),
+        (LadderRung(line=50.5, over_american_odds=-110, under_american_odds=-110,
+                    over_ask_depth_usd=80.0, under_ask_depth_usd=10.0), "RUNG_" + CLOSE_THIN_DEPTH),
+        (LadderRung(line=50.5, over_american_odds=-200, under_american_odds=-120, **DEEP), "RUNG_" + CLOSE_WIDE_SPREAD),
+    ):
+        res = _eval(_obs(line=51.5), ladder=[good, bad], entry_line=49.5)
+        assert (res.close_state, res.reason_code) == (CLOSE_UNEVALUABLE, reason)
+
+
+@pytest.mark.parametrize("change", [
+    {"status": "UNAPPROVED_PLACEHOLDER"},
+    {"grades_nothing_until_section_14_approved": True},
+    {"close_cutoff_offset_sec": None},
+    {"venues": {"polymarket": {"max_sum_implied_prob": None, "min_smaller_side_best_ask_depth_usd": 50.0}}},
+    {"venues": {"polymarket": {"max_sum_implied_prob": 1.15, "min_smaller_side_best_ask_depth_usd": None}}},
+    # The old field name is not read: a config carrying only it grades nothing.
+    {"venues": {"polymarket": {"max_bid_ask_spread_prob": 1.15, "min_smaller_side_best_ask_depth_usd": 50.0}}},
+])
+def test_unapproved_or_incomplete_config_fails_closed(change):
+    cfg = {**load_close_quality_config(), **change}
+    res = _eval(_obs(), cfg=cfg)
+    assert (res.close_state, res.reason_code) == (CLOSE_UNEVALUABLE, "UNAPPROVED_CLOSE_QUALITY_CONFIG")
 
 
 def test_v1_and_v2_closing_snapshot_hashes_verify_independently():

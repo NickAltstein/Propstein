@@ -1,18 +1,29 @@
 {
-  "schema": "propwire.close_quality_config.v1",
-  "version": "2026.12.02-1",
-  "status": "UNAPPROVED_PLACEHOLDER",
-  "grades_nothing_until_section_14_approved": true,
-  "source": "unset_pending_section_14",
-  "notes": "Thresholds are null until Section 14 values are approved. The spread ceiling will be the 115% sum-of-implied-probabilities measure from #311 (implied P(over) + implied P(under) <= 1.15), not a bid-ask width. A null threshold fails closed.",
+  "schema": "propwire.close_quality_config.v2",
+  "version": "2026.12.03-1",
+  "status": "APPROVED",
+  "grades_nothing_until_section_14_approved": false,
+  "source": "section_14_decision_2026-12-03",
+  "notes": "Section 14 values approved 2026-12-03 after that morning's survival counts. Close cutoff: 5 minutes before scheduled start; only a capture at or before the cutoff is used, otherwise the close is unevaluable (no later or substitute price). Spread: implied P(over) + implied P(under) at the quoted prices must be <= 1.15 (#311's measure, not a bid-ask width). Depth: the smaller side's best-ask dollars must be >= $50. On the 2026-12-03 feeds no quote met $50; that outcome is recorded rather than lowering the floor. Missing measurements, unknown venues and null thresholds fail closed. NFL outside reference: none approved; Polymarket is the registered source for the confirmatory NFL entry-to-close comparison, and any independent book price belongs in a separate shadow diagnostic until its source and method are approved. Kalshi thresholds were not part of this decision and stay null, so Kalshi closes are unevaluable.",
+  "close_cutoff_offset_sec": 300,
+  "registered_close_source": {
+    "nfl": "polymarket"
+  },
+  "nfl_outside_reference": null,
+  "excluded_evidence": [
+    {
+      "path": "data/close_quality_captures_orphaned.jsonl",
+      "reason": "279 captures recovered from unmerged PRs; excluded from Section 14 evidence until their chain is reconciled"
+    }
+  ],
   "venues": {
     "polymarket": {
-      "max_bid_ask_spread_prob": null,
-      "min_top_of_book_depth_usd": null
+      "max_sum_implied_prob": 1.15,
+      "min_smaller_side_best_ask_depth_usd": 50.0
     },
     "kalshi": {
-      "max_bid_ask_spread_prob": null,
-      "min_top_of_book_depth_usd": null
+      "max_sum_implied_prob": null,
+      "min_smaller_side_best_ask_depth_usd": null
     }
   }
 }
