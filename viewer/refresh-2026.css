@@ -675,6 +675,35 @@ html body #cardView .mobile-quant-row .card-research-tag {
   html body #homeEdgePreview .rf-status-strip { margin-bottom: var(--sp-1); }
 }
 
+/* On phones, make the research action reachable before the preview cards and
+   keep the initial set short. The full player board remains one tap away. */
+html body #homePriceLineBtn { display: none !important; }
+@media (max-width: 768px) {
+  html body #homeEdgePreview .home-edge-actions {
+    display: flex !important;
+    gap: var(--sp-2);
+    margin-block: var(--sp-3);
+  }
+  html body #homeEdgePreview .home-edge-actions button { min-height: 44px !important; }
+  html body #homeEdgePreview #homePriceLineBtn {
+    display: inline-flex !important;
+    justify-content: center;
+    align-items: center;
+    flex: 1 1 auto;
+    background: var(--rf-accent) !important;
+    border-color: var(--rf-accent) !important;
+    color: var(--rf-accent-ink) !important;
+  }
+  html body #homeEdgePreview #homeEdgeOpenBoard {
+    flex: 1 1 auto;
+    background: transparent !important;
+    color: var(--rf-accent) !important;
+    border-color: var(--rf-line-strong) !important;
+    box-shadow: none !important;
+  }
+  html body #homeEdgeList > [data-rf-card]:nth-child(n+4) { display: none !important; }
+}
+
 /* ================= Nov 2026 card polish: direction, avatar, type, footer ================= */
 /* Verified-price cards (only rendered when a fresh, receipt-verified quote clears the gate):
    the existing ↑ OVER / ↓ UNDER marker becomes a bold badge. Research cards get no directional
