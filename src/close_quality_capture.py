@@ -205,12 +205,10 @@ def normalize_kalshi_capture(
         key=lambda x: x["price"],
     )[:5]
 
-    bid = _float_or_none(mkt.get("yes_bid_dollars"))
-    if bid is None and bids_sorted:
-        bid = bids_sorted[0]["price"]
-    ask = _float_or_none(mkt.get("yes_ask_dollars"))
-    if ask is None and asks_sorted:
-        ask = asks_sorted[0]["price"]
+    # The market summary can lag the separately fetched order book. Keep the
+    # captured book as the sole price source; missing book sides stay missing.
+    bid = bids_sorted[0]["price"] if bids_sorted else None
+    ask = asks_sorted[0]["price"] if asks_sorted else None
     depth_levels = {"bids": bids_sorted, "asks": asks_sorted} if (bids_sorted or asks_sorted) else None
 
     quoted_dt = _parse_utc(mkt.get("updated_time"))
@@ -224,6 +222,7 @@ def normalize_kalshi_capture(
     return {
         "schema_version": SCHEMA_VERSION,
         "source": "kalshi",
+        "price_source": "orderbook_fp",
         "market_id": str(market_id),
         "game_id": str(game_id),
         "quoted_at": quoted_dt.isoformat() if quoted_dt else None,
