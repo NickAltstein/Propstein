@@ -791,6 +791,22 @@ html body #detailDialog .detail-title-name {
   font: 700 clamp(22px, 6vw, 28px)/1.1 var(--rf-display) !important; letter-spacing: -0.02em; color: #fff;
   min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
+@media (max-width: 768px) {
+  html body #detailDialog .detail-title-row {
+    display: grid !important;
+    grid-template-columns: 64px 36px minmax(0, 1fr);
+    row-gap: var(--sp-2);
+  }
+  html body #detailDialog .detail-title-name {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
+  }
+  html body #detailDialog .detail-side-badge { grid-column: 3; grid-row: 1; justify-self: start; }
+  html body #detailDialog .surge-tag { grid-column: 1 / -1; }
+}
 
 /* market tabs */
 html body #detailDialog .pd-hero { display: grid; gap: var(--sp-3); margin-bottom: var(--sp-4); }
