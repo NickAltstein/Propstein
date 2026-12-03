@@ -404,6 +404,10 @@ html body.terminal-ui :is(.today-schedule-eyebrow, .card-money-lbl, .grid-col-lb
   letter-spacing: 0 !important;
   text-transform: none !important;
 }
+@media (max-width: 768px) {
+  html body.terminal-ui .rf-stat small { color: var(--ink-dim) !important; }
+  html[data-theme="light"] body.terminal-ui .rf-stat small { color: #475569 !important; }
+}
 html body.terminal-ui :is(.card-player-name, .player-name-text) { color: var(--ink) !important; font-weight: 600 !important; }
 html body.terminal-ui :is(.card-money-val, .card-money-val.fair, .rf-stat b, .card-proj-fair-row, .card-odds-pill, .td-num, .receipt-hash, .terminal-quote-status, .snapshot-age-pill) {
   font-family: var(--terminal-mono) !important;
