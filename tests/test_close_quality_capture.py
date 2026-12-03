@@ -77,6 +77,7 @@ def test_polymarket_normalization_all_fields():
 def test_kalshi_normalization_all_fields():
     rec = _kalshi_fixture(datetime(2026, 11, 20, 0, 45, 0, tzinfo=timezone.utc), prev_vol=900.0)
     assert rec["source"] == "kalshi"
+    assert rec["price_source"] == "orderbook_fp"
     assert rec["bid"] == 0.48
     assert rec["ask"] == 0.49
     assert rec["depth_levels"]["asks"][0] == {"price": 0.49, "size": 3891.87}
@@ -85,6 +86,41 @@ def test_kalshi_normalization_all_fields():
     assert rec["volume_window_method"] == "successive_volume_total_delta"
     assert rec["schema_version"] == 2
     assert rec["open_interest"] == 962.27
+
+
+def test_kalshi_capture_uses_book_when_market_summary_disagrees():
+    captured = datetime(2026, 11, 20, 0, 45, tzinfo=timezone.utc)
+    rec = normalize_kalshi_capture(
+        market_id="KXNBAPTS-TEST",
+        game_id="nba-test",
+        scheduled_start="2026-11-20T01:00:00Z",
+        market_payload={"market": {
+            "yes_bid_dollars": "0.20", "yes_ask_dollars": "0.90",
+            "updated_time": captured.isoformat(),
+        }},
+        orderbook_payload={"orderbook_fp": {
+            "yes_dollars": [["0.46", "100"]],
+            "no_dollars": [["0.49", "50"]],
+        }},
+        captured_at=captured,
+    )
+    assert (rec["bid"], rec["ask"]) == (0.46, 0.51)
+    assert rec["depth_levels"]["asks"][0] == {"price": 0.51, "size": 50.0}
+
+
+def test_kalshi_capture_does_not_fill_missing_book_from_market_summary():
+    rec = normalize_kalshi_capture(
+        market_id="KXNBAPTS-TEST",
+        game_id="nba-test",
+        scheduled_start="2026-11-20T01:00:00Z",
+        market_payload={"market": {
+            "yes_bid_dollars": "0.48", "yes_ask_dollars": "0.49",
+            "updated_time": "2026-11-20T00:45:00Z",
+        }},
+        orderbook_payload={"orderbook_fp": {"yes_dollars": [], "no_dollars": []}},
+        captured_at=datetime(2026, 11, 20, 0, 45, tzinfo=timezone.utc),
+    )
+    assert rec["bid"] is None and rec["ask"] is None
 
 
 def test_offset_computed_correctly_pre_start():
