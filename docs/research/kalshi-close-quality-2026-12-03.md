@@ -12,6 +12,8 @@ The [Kalshi market API](https://docs.kalshi.com/api-reference/market/get-market)
 
 New KXNBAPTS captures now include `outcome_mapping` only when the greater-than strike, half-point line, title threshold, and primary rule agree and both rule texts are present. The mapping includes a hash of both rules. A whole-number strike is rejected: an exact integer result wins one binary side, while a sportsbook whole-number line would push. Older captures lack this mapping and are not retroactively certified.
 
+New NBA entry quotes use the same mapping check and carry the same rules hash. Markets with a missing or conflicting rule or a whole-number floor are skipped instead of being presented as a two-sided over/under line. The viewer still labels these quotes unverified; this metadata does not qualify a close by itself.
+
 ## Order-book timing check
 
 The public [REST orderbook response](https://docs.kalshi.com/api-reference/market/get-market-orderbook) contains bid levels without a book-update timestamp. A live response on 2026-12-03 had only `orderbook_fp` in its JSON; its HTTP `Date` header dated the response, not the last book change. `market.updated_time` dates the separately fetched market summary and cannot substitute for a book timestamp. Kalshi's authenticated [WebSocket orderbook channel](https://docs.kalshi.com/websockets/orderbook-updates) supplies `sending_ts_ms` on snapshots and `ts_ms` on deltas. No WebSocket capture is implemented here. A threshold based on provider book-update age remains unsupported by the REST capture path.
@@ -26,7 +28,7 @@ On the later 2026-12-03 main-chain file, 1,295 Kalshi game/market pairs have a l
 
 ## Remaining gates before Kalshi can grade
 
-1. Bind a validated outcome mapping and settlement-rule hash to both the entry and closing reference before comparing them. The new capture field is preparatory; no ledger call site consumes it yet.
+1. Make the ledger's future entry-to-close adapter require matching `outcome_mapping` and settlement-rule hashes. New entry and close records carry them, but no ledger call site consumes them yet; older records are not certified.
 2. Decide whether to add authenticated WebSocket book capture or to define freshness from a successful REST snapshot's response time rather than a last-change time. Keep `max_provider_quote_age_sec` null until a compatible policy is approved and implemented.
 3. Approve Kalshi's numeric spread, depth, and freshness values in a separate amendment. Candidate values from this check are 1.05, $50, and a ten-minute maximum age of a successfully fetched REST book at the T-5 cutoff. A survival count alone does not authorize them.
 

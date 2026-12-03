@@ -42,6 +42,7 @@ from src.scheduler.capture_scheduler import (
     generate_capture_plan,
     parse_utc_dt,
 )
+from src.kalshi_outcome import map_nba_points_outcomes
 VIEWER = ROOT / "viewer"
 ET = ZoneInfo("America/New_York")
 KALSHI = "https://api.elections.kalshi.com/trade-api/v2"
@@ -156,7 +157,7 @@ def main_lines(markets: list[dict], max_spread: float = 0.10) -> dict[str, dict]
     """player name -> the two-sided threshold market nearest 50%."""
     best: dict[str, tuple[float, dict]] = {}
     for m in markets:
-        if m.get("strike_type") != "greater" or m.get("floor_strike") is None:
+        if map_nba_points_outcomes(m) is None:
             continue
         bid, ask, no_ask = price(m, "yes_bid"), price(m, "yes_ask"), price(m, "no_ask")
         if not (0 < bid < ask < 1) or ask - bid > max_spread or not (0 < no_ask < 1):
@@ -185,9 +186,12 @@ def build_quotes(day: str, games: list[dict], events: list[dict], markets: list[
         tipoff = game.get("tipoff_utc")
         ps, offset_sec = compute_pre_start_attribute(observed_at, tipoff)
         for player, m in sorted(main_lines(ev_markets, max_spread).items()):
+            mapping = map_nba_points_outcomes(m)
+            if mapping is None:
+                continue
             seg = str(m["ticker"]).split("-")[2] if m["ticker"].count("-") >= 3 else ""
             own = next((t for t in pair if seg.startswith(t) or seg.startswith(_kalshi_code(ev, t))), None)
-            line = float(m["floor_strike"])
+            line = mapping["line"]
             quotes.append({
                 "quote_id": f"{game['game_id']}_kalshi_{slug(player)}_points_{f'{line:g}'.replace('.', 'p')}",
                 "provider_quote_id": m["ticker"],
@@ -200,6 +204,7 @@ def build_quotes(day: str, games: list[dict], events: list[dict], markets: list[
                 "game_id": game["game_id"],
                 "market": "points",
                 "line": line,
+                "outcome_mapping": mapping,
                 "over_odds": cents_to_american(price(m, "yes_ask")),
                 "under_odds": cents_to_american(price(m, "no_ask")),
                 "over_ask_price": price(m, "yes_ask"),
@@ -407,6 +412,8 @@ def selftest() -> None:
     mk = lambda t, k, b, a, n: {"ticker": f"KXNBAPTS-26NOV13GSSA-{t}-{k}", "event_ticker": "KXNBAPTS-26NOV13GSSA",
                                 "title": f"{'Stephen Curry' if t.startswith('GS') else 'Victor Wembanyama'}: {k}+ points",
                                 "strike_type": "greater", "floor_strike": k - 0.5,
+                                "rules_primary": f"If {'Stephen Curry' if t.startswith('GS') else 'Victor Wembanyama'} records {k}+ points in the game, then the market resolves to Yes.",
+                                "rules_secondary": "If the player never takes the court, the market settles to a fair price.",
                                 "yes_bid_dollars": b, "yes_ask_dollars": a, "no_ask_dollars": n}
     markets = [mk("GSSCURRY30", 20, "0.80", "0.84", "0.20"), mk("GSSCURRY30", 25, "0.47", "0.51", "0.53"),
                mk("GSSCURRY30", 30, "0.20", "0.24", "0.80"), mk("SAVWEMBANYAMA1", 25, "0.0000", "0.95", "1.00")]
