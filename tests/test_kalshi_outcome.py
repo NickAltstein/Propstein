@@ -62,3 +62,15 @@ def test_new_capture_records_mapping_without_rewriting_price_source():
     assert rec["price_source"] == "orderbook_fp"
     assert rec["outcome_mapping"]["line"] == 9.5
     assert (rec["bid"], rec["ask"]) == (0.46, 0.51)
+
+
+def test_capture_rejects_market_metadata_from_another_ticker():
+    rec = normalize_kalshi_capture(
+        market_id=MARKET["ticker"],
+        game_id="nba-20261202-MIN-LAC",
+        scheduled_start="2026-12-03T03:30:00Z",
+        market_payload={"market": {**MARKET, "ticker": "KXNBAPTS-OTHER"}},
+        orderbook_payload={"orderbook_fp": {"yes_dollars": [], "no_dollars": []}},
+        captured_at=datetime(2026, 12, 3, 3, 20, tzinfo=timezone.utc),
+    )
+    assert rec["outcome_mapping"] is None

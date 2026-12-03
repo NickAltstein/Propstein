@@ -191,7 +191,11 @@ def normalize_kalshi_capture(
     start_dt = _parse_utc(scheduled_start)
 
     mkt = (market_payload or {}).get("market", market_payload or {})
-    outcome_mapping = map_nba_points_outcomes(mkt) if str(market_id).startswith("KXNBAPTS-") else None
+    outcome_mapping = (
+        map_nba_points_outcomes(mkt)
+        if str(market_id).startswith("KXNBAPTS-") and str(mkt.get("ticker") or "") == str(market_id)
+        else None
+    )
     ob_fp = (orderbook_payload or {}).get("orderbook_fp") or {}
     yes_raw = ob_fp.get("yes_dollars") or []
     no_raw = ob_fp.get("no_dollars") or []
