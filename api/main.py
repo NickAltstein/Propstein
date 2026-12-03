@@ -692,6 +692,7 @@ def get_v1_edges(
     limit: int = Query(50, ge=1, le=500),
 ):
     """Serve only fresh, explicitly verified source quotes that passed policy."""
+    from src.contracts.qualification_policy import build_qualification_policy
     from src.services.actionable_edges import decide_feed
 
     raw_tape = _load_tape_rows()
@@ -715,8 +716,23 @@ def get_v1_edges(
         edges = [edge for edge in edges if edge["market"] == market]
     edges = sanitize_legacy_edge_rows(edges[:limit], fresh_tape)
     return {"status": "success", "source": "verified_feed", "count": len(edges),
-            "slate": feed.get("slate"), "tape": fresh_tape, "best_price": best_prices,
+            "slate": feed.get("slate"), "qualification_policy": build_qualification_policy(),
+            "tape": fresh_tape, "best_price": best_prices,
             "best_price_by_class": best_prices_by_class, "data": edges}
+
+
+@app.get("/api/v1/slate")
+def get_v1_slate(slate: str = Query("2026_w7", description="Slate key (e.g. 2026_w7 or 2026_w1)")):
+    """Returns slate rows wrapped with canonical qualification_policy + policy_spec_hash."""
+    from src.contracts.qualification_policy import build_qualification_policy, fail_closed_action_fields
+    q_policy = build_qualification_policy()
+    raw = get_slate(slate=slate)
+    rows = raw if isinstance(raw, list) else []
+    return {
+        "slate": slate,
+        "qualification_policy": q_policy,
+        "rows": [fail_closed_action_fields(r, q_policy) if isinstance(r, dict) else r for r in rows],
+    }
 
 
 @app.get("/v1/diagnostics")
