@@ -1,5 +1,5 @@
 // PropStein Service Worker (offline shell only; market data always fails closed)
-const CACHE_NAME = 'propstein-v301-ufc-empty';
+const CACHE_NAME = 'propstein-v302-mobile-legibility';
 const STATIC_ASSETS = [
   '/tokens.css?v=2026_v1',
   '/index.html',
@@ -9,13 +9,13 @@ const STATIC_ASSETS = [
   '/feed-status.css?v=2026_v260',
   '/app.js?v=2026_v292',
   '/design-system.css?v=2026_v231',
-  '/terminal-ui.css?v=2026_v283',
+  '/terminal-ui.css?v=2026_v284',
   '/js/market-status.js?v=2026_v5',
   '/js/price-state.js?v=2026_v2',
   '/js/instrument-panel.js?v=2026_v1',
   '/widget/line-pricer/widget.css?v=2026_v1',
   '/widget/line-pricer/widget.js?v=2026_v2',
-  '/refresh-2026.css?v=2026_r18',
+  '/refresh-2026.css?v=2026_r19',
   '/js/refresh-2026.js?v=2026_r2',
   '/js/quant-math.js?v=2026_v215',
   '/js/today-schedule.js?v=2026_v276',
