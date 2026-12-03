@@ -20,6 +20,9 @@ CLOSE_THIN_DEPTH = "CLOSE_THIN_DEPTH"
 CLOSE_MISSING_DEPTH = "CLOSE_MISSING_DEPTH"
 CLOSE_MISSING_SPREAD = "CLOSE_MISSING_SPREAD"
 CLOSE_AFTER_CUTOFF = "CLOSE_AFTER_CUTOFF"
+CLOSE_CAPTURE_TOO_OLD = "CLOSE_CAPTURE_TOO_OLD"
+CLOSE_STALE_QUOTE = "CLOSE_STALE_QUOTE"
+CLOSE_QUOTE_AFTER_CAPTURE = "CLOSE_QUOTE_AFTER_CAPTURE"
 CLOSE_MISSING_CUTOFF_TIMES = "CLOSE_MISSING_CUTOFF_TIMES"
 UNKNOWN_CLOSE_VENUE = "UNKNOWN_CLOSE_VENUE"
 UNAPPROVED_CLOSE_QUALITY_CONFIG = "UNAPPROVED_CLOSE_QUALITY_CONFIG"
@@ -115,6 +118,7 @@ class CloseQuote:
     pre_start: bool | str | None = None
     over_ask_depth_usd: float | None = None
     under_ask_depth_usd: float | None = None
+    captured_at: str | None = None
 
 
 @dataclass(frozen=True)
@@ -253,7 +257,11 @@ def evaluate_post_amendment_close(
     probabilities ceiling and the smaller-side best-ask depth floor. No later
     or substitute price is used when none qualifies.
     """
-    obs_dt = _parse_utc(observed_at) or _parse_utc(observed.quoted_at)
+    # Provider time is not evidence of when the book was captured.
+    try:
+        obs_dt = _parse_utc(observed_at) or _parse_utc(observed.captured_at)
+    except (TypeError, ValueError):
+        obs_dt = None
     is_post_amendment = obs_dt is None or obs_dt >= AMENDMENT_003_EFFECTIVE_AT
     sel = str(selection).upper()
     if sel not in {"OVER", "UNDER"}:
@@ -298,21 +306,40 @@ def evaluate_post_amendment_close(
     if is_post_amendment:
         if not isinstance(venue_cfg, Mapping):
             return _unevaluable(UNKNOWN_CLOSE_VENUE)
+        cutoff_offset = _finite(cfg.get("close_cutoff_offset_sec"))
+        max_capture_age = _finite(cfg.get("max_capture_age_sec"))
         if (
             cfg.get("grades_nothing_until_section_14_approved") is not False
             or cfg.get("status") != "APPROVED"
-            or _finite(cfg.get("close_cutoff_offset_sec")) is None
+            or cutoff_offset is None or cutoff_offset < 0
+            or max_capture_age is None or max_capture_age < 0
         ):
             return _unevaluable(UNAPPROVED_CLOSE_QUALITY_CONFIG)
         try:
-            quoted = _parse_utc(observed.quoted_at)
+            captured = _parse_utc(observed.captured_at)
             start = _parse_utc(observed.scheduled_start)
         except (TypeError, ValueError):
-            quoted = start = None
-        if quoted is None or start is None:
+            captured = start = None
+        if captured is None or start is None:
             return _unevaluable(CLOSE_MISSING_CUTOFF_TIMES)
-        if quoted > start - timedelta(seconds=float(cfg["close_cutoff_offset_sec"])):
+        cutoff = start - timedelta(seconds=cutoff_offset)
+        if captured > cutoff:
             return _unevaluable(CLOSE_AFTER_CUTOFF)
+        if (cutoff - captured).total_seconds() > max_capture_age:
+            return _unevaluable(CLOSE_CAPTURE_TOO_OLD)
+        max_quote_age = _finite(venue_cfg.get("max_provider_quote_age_sec"))
+        if max_quote_age is None or max_quote_age < 0:
+            return _unevaluable(UNAPPROVED_CLOSE_QUALITY_CONFIG)
+        try:
+            quoted = _parse_utc(observed.quoted_at)
+        except (TypeError, ValueError):
+            quoted = None
+        if quoted is None:
+            return _unevaluable(CLOSE_STALE_QUOTE)
+        if quoted > captured:
+            return _unevaluable(CLOSE_QUOTE_AFTER_CAPTURE)
+        if (captured - quoted).total_seconds() > max_quote_age:
+            return _unevaluable(CLOSE_STALE_QUOTE)
         reason = _quality_reason(
             observed.over_american_odds,
             observed.under_american_odds,
@@ -343,6 +370,8 @@ def evaluate_post_amendment_close(
             "quoted_at": observed.quoted_at,
             "raw_provider_payload_sha256": raw_provider_payload_sha256,
         }
+        if is_post_amendment:
+            v2_payload["captured_at"] = observed.captured_at
         return LadderTranslation(
             close_state=CLOSE_EXACT,
             entry_line=float(entry_line),
@@ -415,6 +444,7 @@ def evaluate_post_amendment_close(
             "translated_close_devig_p": round(rung_p, 6),
             "quote_source": _source(observed.quote_source),
             "quoted_at": observed.quoted_at,
+            "captured_at": observed.captured_at,
             "raw_provider_payload_sha256": raw_provider_payload_sha256,
         }
         return LadderTranslation(
@@ -494,6 +524,7 @@ def evaluate_post_amendment_close(
         "translated_close_devig_p": translated_p,
         "quote_source": _source(observed.quote_source),
         "quoted_at": observed.quoted_at,
+        "captured_at": observed.captured_at,
         "raw_provider_payload_sha256": raw_provider_payload_sha256,
     }
     return LadderTranslation(
