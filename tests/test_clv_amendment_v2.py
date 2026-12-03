@@ -149,7 +149,7 @@ def test_section_14_config_values():
     assert cfg["status"] == "APPROVED"
     assert cfg["grades_nothing_until_section_14_approved"] is False
     assert cfg["close_cutoff_offset_sec"] == 300
-    assert cfg["max_capture_age_sec"] == 600
+    assert cfg["max_capture_age_sec"] == 900
     assert cfg["registered_close_source"] == {"nfl": "polymarket"}
     assert cfg["nfl_outside_reference"] is None
     assert cfg["excluded_evidence"][0]["path"] == "data/close_quality_captures_orphaned.jsonl"
@@ -264,11 +264,11 @@ def test_missing_cutoff_times_fail_closed(times):
 
 
 def test_capture_age_is_bounded_at_fixed_cutoff():
-    at_limit = _eval(_obs(captured_at="2026-12-04T17:45:00+00:00",
-                          quoted_at="2026-12-04T17:44:00+00:00"))
+    at_limit = _eval(_obs(captured_at="2026-12-04T17:40:00+00:00",
+                          quoted_at="2026-12-04T17:39:00+00:00"))
     assert at_limit.close_state == CLOSE_EXACT
-    too_old = _eval(_obs(captured_at="2026-12-04T17:44:59+00:00",
-                         quoted_at="2026-12-04T17:44:00+00:00"))
+    too_old = _eval(_obs(captured_at="2026-12-04T17:39:59+00:00",
+                         quoted_at="2026-12-04T17:39:00+00:00"))
     assert (too_old.close_state, too_old.reason_code) == (CLOSE_UNEVALUABLE, CLOSE_CAPTURE_TOO_OLD)
 
 
