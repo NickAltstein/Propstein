@@ -22,10 +22,12 @@ The main `data/close_quality_captures.jsonl` chain is valid. The 279 orphaned ca
 
 As a **candidate calculation only**, a maximum sum of implied YES/NO ask probabilities of 1.15 and a $50 minimum on the smaller side's best-ask dollars would retain 147 of those 327 captures across 24 games. The smaller-side dollar depth uses `min(best YES ask × YES ask size, best NO ask × NO ask size)`.
 
+On the later 2026-12-03 main-chain file, 1,295 Kalshi game/market pairs have a latest pre-cutoff v2 capture; 1,050 across 76 games are within ten minutes of T-5 and have both book sides. Without treating the separate market-summary update time as a book timestamp, **484** of those meet a 1.05 implied-probability sum ceiling and $50 smaller-side depth, versus **491** at 1.15 and $50. This suggests 1.05 as the more selective *candidate* Kalshi ceiling if a REST snapshot-as-of-time policy is approved. The 10-minute capture window and $50 floor are candidate values too. These historical rows do not carry a validated outcome mapping or book-update time, so none of these counts is confirmatory close evidence.
+
 ## Remaining gates before Kalshi can grade
 
 1. Bind a validated outcome mapping and settlement-rule hash to both the entry and closing reference before comparing them. The new capture field is preparatory; no ledger call site consumes it yet.
 2. Decide whether to add authenticated WebSocket book capture or to define freshness from a successful REST snapshot's response time rather than a last-change time. Keep `max_provider_quote_age_sec` null until a compatible policy is approved and implemented.
-3. Approve Kalshi's numeric spread, depth, and freshness values in a separate amendment. A survival count alone does not authorize a threshold.
+3. Approve Kalshi's numeric spread, depth, and freshness values in a separate amendment. Candidate values from this check are 1.05, $50, and a ten-minute maximum age of a successfully fetched REST book at the T-5 cutoff. A survival count alone does not authorize them.
 
 Until then `src/contracts/close_quality_config.json` leaves Kalshi's thresholds null, so `CLOSE_UNEVALUABLE` remains the result.
