@@ -13,7 +13,7 @@ Historical rows recorded with `reason_code = 'LINE_CHANGED'` and any observation
 - `CLOSE_UNEVALUABLE`: any post-amendment close that fails a check below. No later, earlier-substitute or other-venue price is used in its place. Reason codes: `NO_BRACKETING_RUNGS` (line changed with only a single closing number), `INCOMPLETE_PRICE`, `CLOSE_AFTER_CUTOFF`, `CLOSE_CAPTURE_TOO_OLD`, `CLOSE_STALE_QUOTE`, `CLOSE_QUOTE_AFTER_CAPTURE`, `CLOSE_MISSING_CUTOFF_TIMES`, `CLOSE_WIDE_SPREAD`, `CLOSE_MISSING_SPREAD`, `CLOSE_THIN_DEPTH`, `CLOSE_MISSING_DEPTH`, `UNKNOWN_CLOSE_VENUE`, `UNAPPROVED_CLOSE_QUALITY_CONFIG`, and `RUNG_`-prefixed versions of the spread and depth codes when a ladder rung used for translation fails them.
 
 ## 2a. §14 close-quality values (approved 2026-12-03)
-Stored in `src/contracts/close_quality_config.json` (original version `2026.12.03-1`, status `APPROVED`; proposed freshness follow-up version `2026.12.03-2`). Set after the 2026-12-03 survival counts.
+Stored in `src/contracts/close_quality_config.json` (version `2026.12.03-2`, status `APPROVED`; the freshness limits were added to `2026.12.03-1` on the same day). Set after the 2026-12-03 survival counts.
 
 - **Cutoff offset:** 5 minutes before scheduled start (`close_cutoff_offset_sec: 300`). The close is a capture taken at or before that fixed cutoff. A capture after the cutoff, or a close without both a capture time and a scheduled start, is `CLOSE_UNEVALUABLE`.
 - **Capture age (approved 2026-12-03):** the capture may be at most 15 minutes old at the cutoff (`max_capture_age_sec: 900`). Close captures run every 15 minutes, so a 10-minute limit would leave some kickoff times (for example 21:25 UTC) with no qualifying capture.
