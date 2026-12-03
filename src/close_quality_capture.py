@@ -17,6 +17,7 @@ import urllib.request
 from zoneinfo import ZoneInfo
 
 from src.crypto_utils import canonical_json_sha256
+from src.kalshi_outcome import map_nba_points_outcomes
 
 POLYMARKET_BOOK_URL = "https://clob.polymarket.com/book?token_id={token_id}"
 POLYMARKET_GAMMA_URL = "https://gamma-api.polymarket.com/markets?clob_token_ids={token_id}"
@@ -190,6 +191,7 @@ def normalize_kalshi_capture(
     start_dt = _parse_utc(scheduled_start)
 
     mkt = (market_payload or {}).get("market", market_payload or {})
+    outcome_mapping = map_nba_points_outcomes(mkt) if str(market_id).startswith("KXNBAPTS-") else None
     ob_fp = (orderbook_payload or {}).get("orderbook_fp") or {}
     yes_raw = ob_fp.get("yes_dollars") or []
     no_raw = ob_fp.get("no_dollars") or []
@@ -223,6 +225,7 @@ def normalize_kalshi_capture(
         "schema_version": SCHEMA_VERSION,
         "source": "kalshi",
         "price_source": "orderbook_fp",
+        "outcome_mapping": outcome_mapping,
         "market_id": str(market_id),
         "game_id": str(game_id),
         "quoted_at": quoted_dt.isoformat() if quoted_dt else None,
