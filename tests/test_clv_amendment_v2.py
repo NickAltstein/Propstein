@@ -27,10 +27,13 @@ from src.ledger.close_match import (
     AMENDMENT_003_EFFECTIVE_AT,
     AMENDMENT_003_EFFECTIVE_AT_ISO,
     CLOSE_AFTER_CUTOFF,
+    CLOSE_CAPTURE_TOO_OLD,
     CLOSE_EXACT,
     CLOSE_MISSING_CUTOFF_TIMES,
     CLOSE_MISSING_DEPTH,
     CLOSE_MISSING_SPREAD,
+    CLOSE_QUOTE_AFTER_CAPTURE,
+    CLOSE_STALE_QUOTE,
     CLOSE_THIN_DEPTH,
     CLOSE_TRANSLATED,
     CLOSE_UNEVALUABLE,
@@ -106,6 +109,7 @@ DEEP = {"over_ask_depth_usd": 80.0, "under_ask_depth_usd": 60.0}
 
 
 def _obs(line=49.5, over=-110, under=-110, source="polymarket", quoted_at=AT_CUTOFF,
+         captured_at=AT_CUTOFF,
          scheduled_start=START, **depth):
     kwargs = dict(DEEP)
     kwargs.update(depth)
@@ -119,6 +123,7 @@ def _obs(line=49.5, over=-110, under=-110, source="polymarket", quoted_at=AT_CUT
         under_american_odds=under,
         quote_source=source,
         quoted_at=quoted_at,
+        captured_at=captured_at,
         scheduled_start=scheduled_start,
         **kwargs,
     )
@@ -140,17 +145,20 @@ def _eval(observed, ladder=(), cfg=None, entry_line=49.5):
 
 def test_section_14_config_values():
     cfg = load_close_quality_config()
-    assert cfg["version"] == "2026.12.03-1"
+    assert cfg["version"] == "2026.12.03-2"
     assert cfg["status"] == "APPROVED"
     assert cfg["grades_nothing_until_section_14_approved"] is False
     assert cfg["close_cutoff_offset_sec"] == 300
+    assert cfg["max_capture_age_sec"] == 900
     assert cfg["registered_close_source"] == {"nfl": "polymarket"}
     assert cfg["nfl_outside_reference"] is None
     assert cfg["excluded_evidence"][0]["path"] == "data/close_quality_captures_orphaned.jsonl"
     poly = cfg["venues"]["polymarket"]
-    assert poly == {"max_sum_implied_prob": 1.15, "min_smaller_side_best_ask_depth_usd": 50.0}
+    assert poly == {"max_sum_implied_prob": 1.15, "min_smaller_side_best_ask_depth_usd": 50.0,
+                    "max_provider_quote_age_sec": 900}
     # Kalshi was not part of the decision: null thresholds, so its closes are unevaluable.
-    assert cfg["venues"]["kalshi"] == {"max_sum_implied_prob": None, "min_smaller_side_best_ask_depth_usd": None}
+    assert cfg["venues"]["kalshi"] == {"max_sum_implied_prob": None, "min_smaller_side_best_ask_depth_usd": None,
+                                        "max_provider_quote_age_sec": None}
     for venue_cfg in cfg["venues"].values():
         assert "max_bid_ask_spread_prob" not in venue_cfg
 
@@ -235,22 +243,65 @@ def test_kalshi_without_approved_thresholds_fails_closed():
 
 
 def test_cutoff_is_five_minutes_before_scheduled_start():
-    assert _eval(_obs(quoted_at="2026-12-04T17:54:59+00:00")).close_state == CLOSE_EXACT
-    assert _eval(_obs(quoted_at=AT_CUTOFF)).close_state == CLOSE_EXACT
+    assert _eval(_obs(captured_at="2026-12-04T17:54:59+00:00",
+                      quoted_at="2026-12-04T17:54:59+00:00")).close_state == CLOSE_EXACT
+    assert _eval(_obs(captured_at=AT_CUTOFF)).close_state == CLOSE_EXACT
     for later in ("2026-12-04T17:55:01+00:00", "2026-12-04T17:59:00+00:00", START):
-        res = _eval(_obs(quoted_at=later))
+        res = _eval(_obs(captured_at=later))
         assert (res.close_state, res.reason_code) == (CLOSE_UNEVALUABLE, CLOSE_AFTER_CUTOFF)
         assert res.translated_close_devig_p is None
 
 
 @pytest.mark.parametrize("times", [
-    {"quoted_at": None},
+    {"captured_at": None},
+    {"captured_at": "2026-12-04T17:55:00"},  # no timezone
     {"scheduled_start": None},
     {"scheduled_start": "2026-12-04T18:00:00"},  # no timezone
 ])
 def test_missing_cutoff_times_fail_closed(times):
     res = _eval(_obs(**times))
     assert (res.close_state, res.reason_code) == (CLOSE_UNEVALUABLE, CLOSE_MISSING_CUTOFF_TIMES)
+
+
+def test_capture_age_is_bounded_at_fixed_cutoff():
+    at_limit = _eval(_obs(captured_at="2026-12-04T17:40:00+00:00",
+                          quoted_at="2026-12-04T17:39:00+00:00"))
+    assert at_limit.close_state == CLOSE_EXACT
+    too_old = _eval(_obs(captured_at="2026-12-04T17:39:59+00:00",
+                         quoted_at="2026-12-04T17:39:00+00:00"))
+    assert (too_old.close_state, too_old.reason_code) == (CLOSE_UNEVALUABLE, CLOSE_CAPTURE_TOO_OLD)
+
+
+def test_provider_time_cannot_stand_in_for_capture_time():
+    # An old provider update cannot make a post-cutoff capture timely.
+    late = _eval(_obs(captured_at="2026-12-04T17:55:01+00:00",
+                      quoted_at="2026-12-04T17:40:00+00:00"))
+    assert (late.close_state, late.reason_code) == (CLOSE_UNEVALUABLE, CLOSE_AFTER_CUTOFF)
+    missing_capture = _eval(_obs(captured_at=None, quoted_at=AT_CUTOFF))
+    assert (missing_capture.close_state, missing_capture.reason_code) == (CLOSE_UNEVALUABLE, CLOSE_MISSING_CUTOFF_TIMES)
+    # A pre-amendment provider update cannot bypass the new checks when captured later.
+    stale = _eval(_obs(quoted_at="2026-12-03T17:55:00+00:00"))
+    assert (stale.close_state, stale.reason_code) == (CLOSE_UNEVALUABLE, CLOSE_STALE_QUOTE)
+
+
+def test_provider_quote_age_and_order_are_checked():
+    assert _eval(_obs(quoted_at="2026-12-04T17:40:00+00:00")).close_state == CLOSE_EXACT
+    for quoted_at, reason in (
+        ("2026-12-04T17:39:59+00:00", CLOSE_STALE_QUOTE),
+        (None, CLOSE_STALE_QUOTE),
+        ("bad timestamp", CLOSE_STALE_QUOTE),
+        ("2026-12-04T17:55:01+00:00", CLOSE_QUOTE_AFTER_CAPTURE),
+    ):
+        result = _eval(_obs(quoted_at=quoted_at))
+        assert (result.close_state, result.reason_code) == (CLOSE_UNEVALUABLE, reason)
+
+
+def test_capture_time_is_bound_into_close_receipt_hash():
+    at_cutoff = _eval(_obs())
+    one_minute_earlier = _eval(_obs(captured_at="2026-12-04T17:54:00+00:00",
+                                    quoted_at="2026-12-04T17:54:00+00:00"))
+    assert at_cutoff.close_state == one_minute_earlier.close_state == CLOSE_EXACT
+    assert at_cutoff.closing_snapshot_hash != one_minute_earlier.closing_snapshot_hash
 
 
 def test_ladder_rungs_must_pass_the_same_gates():
@@ -269,6 +320,12 @@ def test_ladder_rungs_must_pass_the_same_gates():
     {"status": "UNAPPROVED_PLACEHOLDER"},
     {"grades_nothing_until_section_14_approved": True},
     {"close_cutoff_offset_sec": None},
+    {"max_capture_age_sec": None},
+    {"max_capture_age_sec": -1},
+    {"venues": {"polymarket": {"max_sum_implied_prob": 1.15, "min_smaller_side_best_ask_depth_usd": 50.0}}},
+    {"venues": {"polymarket": {"max_sum_implied_prob": 1.15,
+                                "min_smaller_side_best_ask_depth_usd": 50.0,
+                                "max_provider_quote_age_sec": -1}}},
     {"venues": {"polymarket": {"max_sum_implied_prob": None, "min_smaller_side_best_ask_depth_usd": 50.0}}},
     {"venues": {"polymarket": {"max_sum_implied_prob": 1.15, "min_smaller_side_best_ask_depth_usd": None}}},
     # The old field name is not read: a config carrying only it grades nothing.
