@@ -62,3 +62,14 @@ Recommendation: choose **B + D** as separate implementation work, with owner-app
 3. Decide whether to preserve the current hash at an archival URL or store the original file only in repository history; existing root/receipt links and graphics refer to it.
 4. Confirm the production API deployment target/rewrite. GET/OPTIONS on `propstein.com` return 404 after a trailing-slash redirect, but that does not prove a POST route is absent elsewhere.
 5. Coordinate the viewer-owned copy, generated page, assets and mirrors with the redesign session before any implementation PR.
+
+## Owner decisions (2026-12-03)
+
+Option **B + D** is approved, with these choices:
+
+1. **Label.** The eight rows are shown as: "Hand-entered record from October 2026. Not graded under AMEND-003; closing prices are unverified." The same label goes on the Performance page, the audit graphics and the JSON file. "Graded ledger" is no longer used for these rows.
+2. **Numbers shown.** Outcomes only: each pick and whether it won or lost. CLV, beat-close rate, P&L and ROI are removed from every public view and from the public JSON's headline fields, including the summary graphic.
+3. **Original file.** It is kept byte-identical at an unlinked archive path, `/archive/clv_audit_report_2026-10-22.json`, so the root `178e29974bf8748c` and existing receipts still verify. Nothing on the site links to it as results.
+4. **Settlement endpoint.** Whether `/api/v1/settle` accepts POSTs anywhere is unknown, so it is made to refuse every request in its own PR. The `settle_ledger.py` fallbacks are fixed later, under the close adapter.
+5. **Viewer files.** The page, graphic and mirror changes go to the viewer redesign session.
+
