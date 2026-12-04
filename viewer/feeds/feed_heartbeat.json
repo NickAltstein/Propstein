@@ -2,33 +2,38 @@
   "schema_version": "feed-heartbeat.v1",
   "sports": {
     "nba": {
-      "last_success_at": "2026-12-04T11:20:00Z",
+      "last_success_at": "2026-12-04T11:37:31Z",
       "last_success_quotes": 29,
       "last_error": "empty/zero-event response: 0 Kalshi quotes",
-      "last_error_at": "2026-12-04T10:29:41Z",
-      "last_attempt_at": "2026-12-04T11:20:00Z",
+      "last_error_at": "2026-12-04T11:37:32Z",
+      "last_attempt_at": "2026-12-04T11:37:32Z",
       "schedule": {
-        "observed_at": "2026-12-04T11:20:00Z",
+        "observed_at": "2026-12-04T11:37:32Z",
         "state": "pending",
         "starts": [
-          "2026-12-05T00:00:00Z",
-          "2026-12-05T02:30:00Z"
+          "2026-12-06T20:30:00Z",
+          "2026-12-06T22:00:00Z",
+          "2026-12-06T23:00:00Z",
+          "2026-12-06T23:00:00Z",
+          "2026-12-07T00:00:00Z",
+          "2026-12-07T00:00:00Z",
+          "2026-12-07T02:00:00Z"
         ]
       }
     },
     "nfl": {
-      "last_success_at": "2026-12-04T11:16:27Z",
-      "last_success_quotes": 220,
+      "last_success_at": "2026-12-04T11:37:40Z",
+      "last_success_quotes": 244,
       "last_error": "empty/zero-event response: 0 Polymarket quotes",
       "last_error_at": "2026-12-02T01:00:23Z",
-      "last_attempt_at": "2026-12-04T11:16:27Z",
+      "last_attempt_at": "2026-12-04T11:37:40Z",
       "schedule": {
         "observed_at": null,
         "state": null,
         "starts": []
       },
       "slate_state": {
-        "observed_at": "2026-12-04T11:16:27Z",
+        "observed_at": "2026-12-04T11:37:40Z",
         "state_since": "2026-12-02T01:55:20Z",
         "state": "OK",
         "detail": "slate '2026_w13' has 450 priced row(s)",
@@ -42,13 +47,13 @@
       },
       "line_collisions_excluded": 0,
       "fetch_counters": {
-        "observed_at": "2026-12-04T11:16:27Z",
+        "observed_at": "2026-12-04T11:37:40Z",
         "events": 13,
-        "matched": 220,
+        "matched": 244,
         "skipped_low_liquidity": 0,
         "skipped_off_slate": 41,
         "skipped_unparsed": 0,
-        "skipped_no_book": 741,
+        "skipped_no_book": 715,
         "unparsed_market_ids": [],
         "line_collisions_excluded": 0
       }
