@@ -262,7 +262,7 @@ def _paid_tier_pass_recorded(root: Path, conn: Any = None, sport: str = "nfl") -
             return False
 
     # 9. Published audit report reconciliation
-    audit_report = root / "viewer" / "clv_audit_report.json"
+    audit_report = root / "viewer" / "archive" / "clv_audit_report_2026-10-22.json"
     if audit_report.is_file():
         try:
             report_data = json.loads(audit_report.read_text(encoding="utf-8"))

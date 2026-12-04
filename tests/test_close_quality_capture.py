@@ -336,7 +336,7 @@ def test_fetch_failure_keeps_previous_data_and_emits_stale_signal(tmp_path):
 
 
 def test_existing_ledger_and_viewer_files_stay_byte_identical(tmp_path):
-    audit_path = Path("viewer/clv_audit_report.json")
+    audit_path = Path("viewer/archive/clv_audit_report_2026-10-22.json")
     before_sha = hashlib.sha256(audit_path.read_bytes()).hexdigest()
     rec = _pm_fixture(datetime(2026, 11, 20, 0, 30, 0, tzinfo=timezone.utc))
     append_captures(

@@ -56,7 +56,13 @@ function modelRange(row) {
 }
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;' })[c]);
 const hash = (value) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
-const cohortLabel = report.records ? 'PROPSTEIN  /  LEGACY 8-ROW LEDGER'
+// The hand-entered October 2026 record shows each pick and its outcome only:
+// no close delta, beat-close rate, P&L or ROI, and its label on every graphic.
+const handEntered = report.hand_entered === true;
+const handLabel = handEntered ? String(report.label || '') : '';
+if (handEntered && !handLabel) throw new Error('hand-entered record is missing its label');
+const cohortLabel = handEntered ? 'PROPSTEIN  /  HAND-ENTERED RECORD'
+  : report.records ? 'PROPSTEIN  /  LEGACY 8-ROW LEDGER'
   : report.rows ? 'PROPSTEIN  /  SETTLED SLATE' : 'PROPSTEIN  /  PUBLIC CLOSE AUDIT';
 const text = (x,y,value,size=32,color='#eef1f8',weight=500) =>
   `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" font-family="Arial,sans-serif" font-weight="${weight}">${esc(value)}</text>`;
@@ -80,7 +86,9 @@ for (const [index,row] of rows.entries()) {
   const body = [
     text(80,168,`${row.player || row.player_name || 'Unknown'} · ${row.market || 'market'}`,38,'#eef1f8',700),
     text(80,230,`${row.side || '—'} ${row.line ?? row.trigger_line ?? row.quote?.line ?? '—'} · ${outcome}`,30,outcome === 'LOSS' || outcome === 'CLOSED_WORSE' ? '#e9bb78' : '#a5e4fc',700),
-    text(80,305,`Close delta: ${delta == null ? 'unavailable' : Number(delta).toFixed(2)}`,30),
+    handEntered
+      ? text(80,295,handLabel,21,'#e9bb78',600)
+      : text(80,305,`Close delta: ${delta == null ? 'unavailable' : Number(delta).toFixed(2)}`,30),
     text(80,353,`Receipt ID: ${row.settlement_receipt || row.receipt_id || 'unavailable'}`,22,'#a8b2c5'),
     text(80,423,`SHA-256 record digest: ${digest.slice(0,32)}`,20,'#a8b2c5'),
     text(80,452,digest.slice(32),20,'#a8b2c5'),
@@ -97,7 +105,13 @@ const beatClosePct = Number.isFinite(Number(report.beat_close_rate_pct)) ? Numbe
   : Number.isFinite(Number(summary.positive_clv_pct)) ? Number(summary.positive_clv_pct) * 100
   : Number(summary.total_graded) > 0 ? Number(summary.beat_close_count) / Number(summary.total_graded) * 100
   : null;
-await png('weekly-summary.png', frame([
+await png('weekly-summary.png', frame(handEntered ? [
+  text(80,180,'Hand-entered record · October 2026',40,'#eef1f8',700),
+  text(80,245,handLabel,22,'#e9bb78',600),
+  text(80,305,`${rows.length} picks · each card shows the pick and whether it won or lost`,26),
+  text(80,423,`SHA-256 cohort digest: ${summaryHash.slice(0,32)}`,20,'#a8b2c5'),
+  text(80,452,summaryHash.slice(32),20,'#a8b2c5'),
+].join('') : [
   text(80,180,`Audit summary · ${report.slate || (report.season && report.week ? `${report.season}-W${String(report.week).padStart(2,'0')}` : 'published cohort')}`,40,'#eef1f8',700),
   text(80,245,`Graded: ${summary.total_graded ?? summary.graded_count ?? rows.length} · Beat close: ${beatClosePct === null ? 'unavailable' : `${beatClosePct.toFixed(1)}%`}`,30),
   text(80,305,`Average line delta: ${summary.avg_line_delta ?? summary.avg_clv_yards ?? 'unavailable'}`,30),
@@ -106,7 +120,8 @@ await png('weekly-summary.png', frame([
   text(80,452,summaryHash.slice(32),20,'#a8b2c5'),
 ].join('')));
 await writeFile(path.join(destination,'manifest.json'), JSON.stringify({ source, generated_at: new Date().toISOString(), record_count: rows.length, cards: manifest, summary_sha256: summaryHash },null,2));
-const caveat = report.records ? 'This legacy hand ledger cannot be combined with the full-board cohort without matching event IDs.' : 'These cards cover every row in this published cohort.';
+const caveat = handEntered ? `${handLabel} These eight picks cannot be combined with the full-board cohort without matching event IDs.`
+  : report.records ? 'This legacy hand ledger cannot be combined with the full-board cohort without matching event IDs.' : 'These cards cover every row in this published cohort.';
 const gallery = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PropStein ${esc(cohortLabel)} graphics</title><link rel="stylesheet" href="/public.css"></head><body><main style="max-width:960px;margin:auto;padding:24px"><p><a href="/performance/">← Public performance record</a></p><h1>${esc(cohortLabel)}</h1><p>Historical descriptive graphics, including losing results. The SHA-256 on each card is a digest of its published data row, not a sportsbook quote verification receipt. ${esc(caveat)}</p><h2>Summary</h2><a href="weekly-summary.png"><img src="weekly-summary.png" alt="Audit summary card" style="max-width:100%;height:auto"></a><h2>All ${rows.length} results</h2>${manifest.map((card,index)=>`<section style="margin:24px 0"><a href="${card.file}"><img src="${card.file}" loading="lazy" alt="${esc(rows[index].player || rows[index].player_name || 'Player')} ${esc(card.outcome)} audit graphic" style="max-width:100%;height:auto"></a><p>${esc(rows[index].player || rows[index].player_name || 'Player')} · ${esc(card.outcome)} · <a href="${card.file}">Open PNG</a></p></section>`).join('')}</main></body></html>`;
 await writeFile(path.join(destination,'index.html'), gallery);
 console.log(`Rendered ${rows.length} results and one summary to ${destination}`);

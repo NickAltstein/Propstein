@@ -2511,9 +2511,12 @@
     }
   }
 
+  // Root and receipt links (/ledger, /audit, ?root=, ?receipt=) check against the
+  // original hand-entered file, archived byte-identical so its root still verifies.
+  // It is not linked as results; the public clv_audit_report.json carries outcomes only.
   async function fetchClvAuditReport() {
     try {
-      const report = await fetchJson('clv_audit_report.json', null);
+      const report = await fetchJson('archive/clv_audit_report_2026-10-22.json', null);
       if (report && (report.records || report.ledger)) {
         state.clvAuditReport = report;
         return report;

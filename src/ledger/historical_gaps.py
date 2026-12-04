@@ -20,8 +20,8 @@ INVENTORY = (
     ("snapshots/snapshots_2026_w7.jsonl", "jsonl"),
     ("snapshots/snapshots_2026_w8.jsonl", "jsonl"),
     ("viewer/clv_report_2026_w7.json", "clv_ledger"),
-    ("viewer/clv_audit_report.json", "audit_records"),
-    ("public/clv_audit_report.json", "audit_records"),
+    ("viewer/archive/clv_audit_report_2026-10-22.json", "audit_records"),
+    ("public/archive/clv_audit_report_2026-10-22.json", "audit_records"),
     ("viewer/ufc_ledger.json", "ufc_cards"),
 )
 

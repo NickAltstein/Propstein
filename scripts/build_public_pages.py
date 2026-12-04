@@ -511,25 +511,28 @@ def week_seven_relation(record, board):
 
 
 def performance_page():
+    # Public file: the eight hand-entered picks and their outcomes, with the label.
     clv = load("clv_audit_report.json")
+    # The original file, archived byte-identical, still holds the entry/close values
+    # used only to describe how the rows relate to the Week 7 board, and the root.
+    # It is not linked from the page.
+    original = load("archive/clv_audit_report_2026-10-22.json")
     weekly = load("clv_report_2026_w7.json")
     holdout = load("holdout_eval_2026_w1.json")
     hmet = holdout.get("metrics") or {}
     rows = []
     board = weekly.get("ledger") or []
     relation_counts = {"values_align": 0, "close_differs": 0, "unlinked": 0}
-    for r in (clv.get("records") or []):
+    originals = original.get("records") or []
+    for index, r in enumerate(clv.get("records") or []):
         outcome = r.get("outcome") or ""
-        relation, relation_label = week_seven_relation(r, board)
+        relation, relation_label = week_seven_relation(originals[index], board)
         relation_counts[relation] += 1
         rows.append(
             f"<tr><td>{esc(r.get('player'))}</td><td>{esc(r.get('market'))}</td>"
             f"<td>{esc(r.get('side'))} {esc(r.get('line'))}</td>"
-            f"<td>{esc(r.get('odds'))}</td><td>{esc(r.get('close_line'))} ({esc(r.get('close_odds'))})</td>"
-            f"<td class='pub-num'>{esc(r.get('clv_yards'))} yds / {esc(r.get('clv_prob_pct'))}%</td>"
             f"<td>{esc('WIN' if outcome == 'win' else outcome.upper())}</td>"
-            f"<td>{esc(relation_label)}</td>"
-            f"<td class='pub-num'>{esc(r.get('net_pnl'))}</td></tr>")
+            f"<td>{esc(relation_label)}</td></tr>")
     body = f"""
     <h1>PropStein Track Record &amp; Evidence</h1>
     <p class="pub-lede">Headline performance is full-board CLV &mdash; every
@@ -547,9 +550,10 @@ def performance_page():
       That is what an honest calibration record looks like early. We publish full-board calibration first so there is zero cherry-picking.</p>
     </section>
     <section>
-      <h2>Graded ledger (preliminary sample, n = {esc(clv.get('total_records'))})</h2>
+      <h2>Hand-entered record (n = {esc(clv.get('total_records'))})</h2>
+      <p class="pub-note"><strong>{esc(clv.get('label'))}</strong> Each row shows the pick and whether it won or lost.</p>
       <p class="pub-note"><strong>How these records relate:</strong> The Week 7 full board contains
-      {esc(len(board))} model decisions; the graded ledger contains {esc(clv.get('total_records'))}
+      {esc(len(board))} model decisions; the hand-entered record contains {esc(clv.get('total_records'))}
       separately recorded entries. Comparing player, market, side, entry line, and entry odds finds
       {esc(relation_counts['values_align'])} row whose entry and close values align,
       {esc(relation_counts['close_differs'])} whose entry values align but closing values differ, and
@@ -558,17 +562,18 @@ def performance_page():
       are a subset of the 37 decisions. The ledger does not add eight observations to the full-board
       denominator or to the prospective commercial gate. Inspect the
       <a href="/clv_report_2026_w7.json">Week 7 board data</a> and
-      <a href="/clv_audit_report.json">graded ledger data</a>.</p>
+      <a href="/clv_audit_report.json">hand-entered record data</a>.</p>
+      <p class="pub-note"><a href="/share/audit/">View all eight hand-entered pick graphics, including the loss</a>. Each card shows a SHA-256 digest of its published data row.</p>
       <p class="pub-note"><strong>Read this honestly:</strong> {esc(clv.get('total_records'))}
-      records is a tiny sample. The rows below are the graded entries, not a
+      records is a tiny sample. The rows below are the hand-entered picks, not a
       win-rate or return claim. None of these results are meaningful evidence of
       edge yet. We publish them below the full board so the methodology is auditable from
       day one, and so there is no incentive to quietly drop bad weeks. Ledger root hash
-      <code>{esc(clv.get('ledger_root_hash'))}</code>.</p>
+      <code>{esc(original.get('ledger_root_hash'))}</code>.</p>
       <div class="pub-tablewrap">
       <table class="pub-table">
-        <thead><tr><th>Player</th><th>Market</th><th>Bet</th><th>Odds</th>
-        <th>Close</th><th>CLV</th><th>Outcome</th><th>Week 7 relation</th><th>Net</th></tr></thead>
+        <thead><tr><th>Player</th><th>Market</th><th>Pick</th>
+        <th>Outcome</th><th>Week 7 relation</th></tr></thead>
         <tbody>{chr(10).join(rows)}</tbody>
       </table>
       </div>

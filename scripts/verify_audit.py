@@ -94,7 +94,7 @@ def verify_banned_claims() -> None:
     Layout uses of 100% (width, height, gradients) are not claims.
     """
     banned = ("100%", "7-1-0", "69.57%", "+4.29%")
-    historical = {(ROOT / "viewer" / "clv_audit_report.json").resolve()}
+    historical = {(ROOT / "viewer" / "archive" / "clv_audit_report_2026-10-22.json").resolve()}
     css_markers = ("width", "height", "calc(", "flex", "opacity", "gradient", "translate", "inset", "rgba")
     offenders: list[str] = []
     for path in (ROOT / "viewer").rglob("*"):
@@ -220,7 +220,7 @@ def run_full_verification() -> int:
         print(f"      Benchmark Status:       INDEPENDENT MODEL ({status_desc}; Edge Gate FROZEN)")
 
         # Check 2: Ledger Root Hash Reconstruction
-        report_path = ROOT / "viewer" / "clv_audit_report.json"
+        report_path = ROOT / "viewer" / "archive" / "clv_audit_report_2026-10-22.json"
         res_root = verify_ledger_root(report_path)
         print(f"[2/5] Ledger Root Hash:       PASSED (Root #{res_root['published_root']})")
         print(f"      Payload SHA-256:        {res_root['records_payload_sha256']}")
