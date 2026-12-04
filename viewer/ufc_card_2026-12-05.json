@@ -1,9 +1,9 @@
 {
   "schema_version": "ufc-card.v1",
   "sport": "ufc",
-  "generated_at": "2026-12-03T13:11:05Z",
+  "generated_at": "2026-12-04T10:29:41Z",
   "event_id": "600062700",
-  "event_name": "UFC Fight Night: Adesanya vs Magomedov",
+  "event_name": "UFC Fight Night: Adesanya vs Kopylov",
   "date": "2026-12-05",
   "honesty": "NO EDGE · model unbacktested vs closing lines",
   "sources": {
@@ -29,7 +29,7 @@
           "age": 31,
           "reach_in": 73.0,
           "stance": "--",
-          "headshot": null
+          "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/5212599.png"
         },
         {
           "id": "4341572",
@@ -543,7 +543,7 @@
           "age": 30,
           "reach_in": null,
           "stance": "--",
-          "headshot": null
+          "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/5292007.png"
         }
       ],
       "model": {
@@ -874,7 +874,7 @@
       "fight_id": "401933596",
       "start": "2026-12-05T18:00Z",
       "weight_class": "Welterweight",
-      "sched_rounds": 3,
+      "sched_rounds": 5,
       "result": null,
       "end_round": null,
       "went_distance": null,
@@ -928,10 +928,12 @@
           -163,
           163
         ],
-        "p_finish": 0.5166,
+        "p_finish": 0.5683,
         "p_over_by_line": {
-          "1.5": 0.6539,
-          "2.5": 0.524
+          "1.5": 0.7564,
+          "2.5": 0.5851,
+          "3.5": 0.5219,
+          "4.5": 0.4528
         }
       },
       "market": null,
@@ -943,7 +945,7 @@
       "edge": "NO EDGE"
     },
     {
-      "fight_id": "401933595",
+      "fight_id": "401938020",
       "start": "2026-12-05T18:00Z",
       "weight_class": "Middleweight",
       "sched_rounds": 5,
@@ -963,56 +965,63 @@
           "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/4285679.png"
         },
         {
-          "id": "4421784",
-          "name": "Shara Magomedov",
-          "record": "17-1-0",
+          "id": "4300149",
+          "name": "Roman Kopylov",
+          "record": "16-5-0",
           "flag": "https://a.espncdn.com/i/teamlogos/countries/500/rus.png",
           "winner": false,
-          "age": 32,
-          "reach_in": 73.0,
-          "stance": "Orthodox",
-          "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/4421784.png"
+          "age": 34,
+          "reach_in": 75.0,
+          "stance": "Southpaw",
+          "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/4300149.png"
         }
       ],
       "model": {
         "p": [
-          0.4081,
-          0.5919
+          0.4258,
+          0.5742
         ],
         "elo": [
           1524.5,
-          1585.1
+          1580.4
         ],
         "fights": [
           12,
-          7
+          12
         ],
         "adjustments": [
           {
-            "reach": 28.0,
+            "reach": 20.0,
             "age": -60.0
           },
           {
-            "reach": -28.0
+            "reach": -20.0,
+            "age": -24.0
           }
         ],
         "fair_american": [
-          145,
-          -145
+          135,
+          -135
         ],
-        "p_finish": 0.6042,
+        "p_finish": 0.6319,
         "p_over_by_line": {
-          "1.5": 0.7411,
-          "2.5": 0.5589,
-          "3.5": 0.4917,
-          "4.5": 0.4182
+          "1.5": 0.7292,
+          "2.5": 0.5386,
+          "3.5": 0.4684,
+          "4.5": 0.3915
         }
       },
       "market": null,
       "totals": [],
-      "status": "scheduled",
-      "status_events": [],
-      "short_notice": false,
+      "status": "replacement",
+      "status_events": [
+        {
+          "at": "2026-12-04T10:29:41Z",
+          "type": "replacement",
+          "detail": "replaces Israel Adesanya vs Shara Magomedov"
+        }
+      ],
+      "short_notice": true,
       "void": false,
       "edge": "NO EDGE"
     }

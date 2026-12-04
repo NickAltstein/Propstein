@@ -1,7 +1,7 @@
 {
   "date": "2026-12-05",
   "event_id": "600062700",
-  "updated_at": "2026-12-03T13:11:05Z",
+  "updated_at": "2026-12-04T10:29:41Z",
   "fights": {
     "401933598": {
       "status": "scheduled",
@@ -58,8 +58,14 @@
       "events": []
     },
     "401933595": {
-      "status": "scheduled",
-      "events": []
+      "status": "scratched",
+      "events": [
+        {
+          "at": "2026-12-04T10:29:41Z",
+          "type": "scratched",
+          "detail": "Israel Adesanya vs Shara Magomedov left the card"
+        }
+      ]
     },
     "401936473": {
       "status": "scheduled",
@@ -68,6 +74,17 @@
     "401937586": {
       "status": "scheduled",
       "events": []
+    },
+    "401938020": {
+      "status": "replacement",
+      "events": [
+        {
+          "at": "2026-12-04T10:29:41Z",
+          "type": "replacement",
+          "detail": "replaces Israel Adesanya vs Shara Magomedov"
+        }
+      ],
+      "short_notice": true
     }
   }
 }
