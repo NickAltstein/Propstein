@@ -1,6 +1,6 @@
 # Close adapter from the capture log
 
-Status: design only; implementation is blocked on prospective identity and run evidence. Inspected `main` at `6aec9e985a` on 2026-12-04. AMEND-003 applies to observations captured at or after `2026-12-04T05:00:00Z`. The 279 rows in `data/close_quality_captures_orphaned.jsonl` are excluded from every count and proposed lookup.
+Status: design only. Capture v3 identity and run metadata landed in #1525, but the tracked log has no v3 Polymarket rows yet; adapter implementation and the owner decisions below remain open. The historical inventory inspected `main` at `6aec9e985a` on 2026-12-04. AMEND-003 applies to observations captured at or after `2026-12-04T05:00:00Z`. The 279 rows in `data/close_quality_captures_orphaned.jsonl` are excluded from every count and proposed lookup.
 
 ## Evidence inventory
 
@@ -17,6 +17,8 @@ The tracked `data/close_quality_captures.jsonl` has 11,798 rows: 5,510 Polymarke
 | Ladder rungs with depth from the same run | `run_id`: 0/5,510; line: 0/5,510. `record_id` identifies a token observation, not a run (`src/close_quality_capture.py:269–286`). The sweep fetches tokens sequentially at :394–410 and stores separate `captured_at`s. | **Missing.** Prospectively stamp one run ID before the sweep; preserve all paired line IDs, both token record IDs, capture/provider times and ask depths for each rung. Only rungs from that run and the same event, player market, selection, source and settlement rules can bracket an entry line. No cross-run assembly or modeled half-yard substitute. |
 
 The source `viewer/live_odds_feed.json` currently has `over_token_id`, `under_token_id`, `market`, `line`, `game_id` and depth fields, but it is a mutable feed rather than an immutable mapping for a past capture. The close log's `raw_payload_sha256` exists in all 5,510 sample rows (`src/close_quality_capture.py:156,175`), but it hashes one token's book and Gamma payload, not the paired quote or whole ladder. The adapter must retain the token hashes and hash its own canonical paired close/run evidence.
+
+Since this inventory, #1525 added prospective v3 fields for the capture run, feed quote identity, explicit side, paired token ID and raw CLOB best ask/bid. It did not alter historical v2 rows. As of the main merge, the tracked log still contains no v3 Polymarket row, so the counts above remain a v2 sample and the adapter cannot yet be validated against a real v3 close. The owner decisions on ledger-to-capture mapping, timing skew, size units and odds rounding remain necessary.
 
 ## Proposed path
 
