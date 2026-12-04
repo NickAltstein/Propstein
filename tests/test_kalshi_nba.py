@@ -23,6 +23,8 @@ EVENTS = [{"event_ticker": "KXNBAPTS-26NOV13ATLCHI", "sub_title": "ATL vs CHI (N
 def market(player_seg, name, k_, bid, ask, no_ask, event="KXNBAPTS-26NOV13ATLCHI"):
     return {"ticker": f"{event}-{player_seg}-{k_}", "event_ticker": event, "title": f"{name}: {k_}+ points",
             "strike_type": "greater", "floor_strike": k_ - 0.5,
+            "rules_primary": f"If {name} records {k_}+ points in the game, then the market resolves to Yes.",
+            "rules_secondary": "If the player never takes the court, the market settles to a fair price.",
             "yes_bid_dollars": bid, "yes_ask_dollars": ask, "no_ask_dollars": no_ask}
 
 
@@ -56,10 +58,22 @@ def test_one_two_sided_main_line_per_player_and_nothing_invented():
     assert (q["over_odds"], q["under_odds"]) == (-108, -108)
     assert q["book"] == "Kalshi" and q["verified"] is False and q["_fixture"] is False
     assert q["provider_quote_id"] == "KXNBAPTS-26NOV13ATLCHI-CHIJSMITH25-15"
+    assert q["outcome_mapping"]["yes_selection"] == "OVER"
+    assert q["outcome_mapping"]["no_selection"] == "UNDER"
+    assert q["outcome_mapping"]["line"] == 14.5
+    assert len(q["outcome_mapping"]["settlement_rules_hash"]) == 64
     assert q["quoted_at"] == q["observed_at"] == "2026-11-13T16:00:00Z"
     assert q["pre_start"] is True
     assert q["scheduled_start"] == "2026-11-14T01:00:00Z"
     assert q["offset_to_scheduled_start_sec"] == -32400.0
+
+
+def test_whole_number_or_conflicting_kalshi_contract_is_not_published():
+    games = k.normalize_espn_games(ESPN, DAY)
+    normal = market("CHIJSMITH25", "Jalen Smith", 15, "0.48", "0.52", "0.52")
+    whole = {**normal, "floor_strike": 15.0}
+    wrong_rule = {**normal, "rules_primary": "If Jalen Smith records 20+ points, then the market resolves to Yes."}
+    assert k.build_quotes(DAY, games, EVENTS, [whole, wrong_rule], "2026-11-13T16:00:00Z") == []
 
 
 def test_quote_attaches_pre_start_and_offset():

@@ -30,6 +30,7 @@
   });
   exploreButton.addEventListener('click', () => setBoardOpen(!document.body.classList.contains('front-board-open'), true));
   document.getElementById('homeEdgeOpenBoard')?.addEventListener('click', () => setBoardOpen(true, true));
+  document.getElementById('homePriceLineBtn')?.addEventListener('click', () => scrollToSection(document.getElementById('pickFlow')));
   const inlineSearch = document.getElementById('frontInlineSearch');
   const boardSearch = document.getElementById('searchInput');
   const searchDialog = document.getElementById('terminalSearchDialog');

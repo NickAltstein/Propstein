@@ -1,45 +1,45 @@
 {
   "schema_version": "feed-status.v1",
-  "generated_at": "2026-11-25T04:38:10Z",
+  "generated_at": "2026-12-04T13:01:29Z",
   "sports": {
     "nba": {
       "level": "ok",
       "fail_closed": false,
       "show_edges": true,
-      "stale_since": "2026-11-25T03:53:15Z",
-      "age_hours": 0.75,
+      "stale_since": "2026-12-04T11:37:31Z",
+      "age_hours": 1.4,
       "last_error": "empty/zero-event response: 0 Kalshi quotes",
-      "quotes": 20,
+      "quotes": 29,
       "slate": "pending"
     },
     "nfl": {
       "level": "ok",
       "fail_closed": false,
       "show_edges": true,
-      "stale_since": "2026-11-25T03:53:32Z",
-      "age_hours": 0.74,
+      "stale_since": "2026-12-04T12:46:27Z",
+      "age_hours": 0.25,
       "last_error": "empty/zero-event response: 0 Polymarket quotes",
-      "quotes": 91,
+      "quotes": 227,
       "slate": "pending",
       "slate_state": {
         "state": "OK",
-        "detail": "slate '2026_w12' has 544 priced row(s)",
-        "slate_key": "2026_w12",
+        "detail": "slate '2026_w13' has 450 priced row(s)",
+        "slate_key": "2026_w13",
         "since": null,
         "alarm_after": null,
         "overdue": false,
         "exclusions": [],
-        "priced_rows": 544
+        "priced_rows": 450
       },
       "line_collisions_excluded": 0,
       "fetch_counters": {
-        "observed_at": "2026-11-25T03:53:32Z",
+        "observed_at": "2026-12-04T12:46:27Z",
         "events": 13,
-        "matched": 91,
-        "skipped_low_liquidity": 98,
-        "skipped_off_slate": 17,
+        "matched": 227,
+        "skipped_low_liquidity": 0,
+        "skipped_off_slate": 41,
         "skipped_unparsed": 0,
-        "skipped_no_book": 544,
+        "skipped_no_book": 738,
         "unparsed_market_ids": [],
         "line_collisions_excluded": 0
       }

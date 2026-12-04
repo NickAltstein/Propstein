@@ -137,12 +137,12 @@ def inspect_field_inventory() -> list[dict[str, Any]]:
         add_row("Polymarket Receipt Log", "data/polymarket_receipt_log.json", len(rcs), keys, "Hash/provenance log only; no prices or depth.")
 
     # 4. CLV audit report (8 rows)
-    clv_a_path = ROOT / "viewer" / "clv_audit_report.json"
+    clv_a_path = ROOT / "viewer" / "archive" / "clv_audit_report_2026-10-22.json"
     if clv_a_path.exists():
         clv_a = json.loads(clv_a_path.read_text(encoding="utf-8"))
         recs = clv_a.get("records") or []
         keys = set(recs[0].keys()) if recs else set()
-        add_row("CLV Audit Report (n=8)", "viewer/clv_audit_report.json", len(recs), keys, "No close_time, bid, ask, depth, or volume stored.")
+        add_row("Hand-entered record, archived (n=8)", "viewer/archive/clv_audit_report_2026-10-22.json", len(recs), keys, "Hand-entered; not graded under AMEND-003. No close_time, bid, ask, depth, or volume stored.")
 
     # 5. CLV report W7 (37 rows)
     clv_w7_path = ROOT / "viewer" / "clv_report_2026_w7.json"

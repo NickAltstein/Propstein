@@ -1,7 +1,7 @@
 {
   "date": "2026-12-05",
   "event_id": "600062700",
-  "updated_at": "2026-11-25T20:24:31Z",
+  "updated_at": "2026-12-04T11:37:32Z",
   "fights": {
     "401933598": {
       "status": "scheduled",
@@ -44,20 +44,47 @@
       "events": []
     },
     "401933597": {
-      "status": "scheduled",
-      "events": []
+      "status": "cancelled",
+      "events": [
+        {
+          "at": "2026-11-29T22:14:08Z",
+          "type": "cancelled",
+          "detail": "Serghei Spivac vs Mario Pinto left the card"
+        }
+      ]
     },
     "401933596": {
       "status": "scheduled",
       "events": []
     },
     "401933595": {
-      "status": "scheduled",
-      "events": []
+      "status": "scratched",
+      "events": [
+        {
+          "at": "2026-12-04T10:29:41Z",
+          "type": "scratched",
+          "detail": "Israel Adesanya vs Shara Magomedov left the card"
+        }
+      ]
     },
     "401936473": {
       "status": "scheduled",
       "events": []
+    },
+    "401937586": {
+      "status": "scheduled",
+      "events": []
+    },
+    "401938020": {
+      "status": "replacement",
+      "events": [
+        {
+          "at": "2026-12-04T10:29:41Z",
+          "type": "replacement",
+          "detail": "replaces Israel Adesanya vs Shara Magomedov"
+        }
+      ],
+      "short_notice": true
     }
   }
 }

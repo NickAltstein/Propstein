@@ -25,7 +25,8 @@
 // Viewports: 375, 390, 430, 768, 1440.
 // Assertions (written to <outDir>/report.json; exit code 1 if any fail):
 //   overflow     no horizontal page overflow
-//   bottomBar    the fixed bottom bar never covers the last content at max scroll
+//   bottomBar    the fixed bottom bar never covers the last visible content at max scroll
+//                (text inside a collapsed <details> is not shown, so it is not counted)
 //   bookOneLine  every list book price (line + price) renders on one line
 //   numberOnce   within each collapsed list card, no displayed number repeats
 //   axe          no serious/critical axe violations (incl. color-contrast) — only with --axe
@@ -173,13 +174,23 @@ async function bottomBarCheck(page) {
     const blocks = [...document.querySelectorAll('main > *, body > footer, .terminal-compliance-footer')]
       .filter((el) => el.offsetParent !== null && getComputedStyle(el).position !== 'fixed');
     const last = blocks.reduce((acc, el) => (el.getBoundingClientRect().bottom > (acc?.getBoundingClientRect().bottom ?? -1) ? el : acc), null);
-    // Find the last line of real text inside it.
+    // Find the last line of real text inside it. Content of a collapsed <details>
+    // (everything but its <summary>) is not rendered, but Chrome still reports a
+    // layout box for it, so it is skipped: it can never sit under the bar.
+    const inClosedDetails = (el) => {
+      for (let d = el.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) {
+        const summary = d.querySelector(':scope > summary');
+        if (!d.open && !(summary && summary.contains(el))) return true;
+      }
+      return false;
+    };
     let textBottom = 0;
     if (last) {
       const walker = document.createTreeWalker(last, NodeFilter.SHOW_TEXT);
       const range = document.createRange();
       for (let n = walker.nextNode(); n; n = walker.nextNode()) {
         if (!n.textContent.trim() || !n.parentElement || n.parentElement.offsetParent === null) continue;
+        if (inClosedDetails(n.parentElement)) continue;
         range.selectNodeContents(n);
         const r = range.getBoundingClientRect();
         if (r.height) textBottom = Math.max(textBottom, r.bottom);

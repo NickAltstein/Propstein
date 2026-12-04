@@ -29,6 +29,8 @@ EXCLUDED_SOURCES = frozenset({
     "viewer/clv_report_2026_w7.json",
     "viewer/clv_audit_report.json",
     "public/clv_audit_report.json",
+    "viewer/archive/clv_audit_report_2026-10-22.json",
+    "public/archive/clv_audit_report_2026-10-22.json",
     "viewer/ufc_ledger.json",
     "snapshots/snapshots_2026_w1.jsonl",
     "snapshots/snapshots_2026_w7.jsonl",

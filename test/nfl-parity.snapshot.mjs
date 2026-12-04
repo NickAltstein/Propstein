@@ -42,6 +42,9 @@ import { canonical, normalizeTokens, buildSandbox, loadApp, attachSyntheticQuote
  *      renders_cards_research_receptions.json) change; evaluations,
  *      projections, detail modal, ledger, breaker config, dom_access_log, and
  *      table renders stay byte-identical.
+ *  10. Detail edge consistency: the detail golden changes only where the hero,
+ *      probability comparison and simulator now use the same quoted side and
+ *      model distribution. Board evaluations and ledger entries remain pinned.
  */
 
 process.env.TZ = 'America/New_York';
@@ -65,6 +68,9 @@ function stripWhitelisted(value) {
 function dumpRegistry(registry) {
   const out = {};
   for (const [selector, el] of [...registry.entries()].sort()) {
+    // Offline cache chrome is covered by its browser test; this frozen live
+    // model parity snapshot should not change for an empty status element.
+    if (selector === '#offlineSlateNotice') continue;
     out[selector] = { innerHTML: el.innerHTML, textContent: el.textContent };
   }
   return canonical(out);

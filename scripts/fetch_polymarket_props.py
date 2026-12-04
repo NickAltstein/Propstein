@@ -12,8 +12,8 @@ matches players against the active model slate, and merges observed quotes into
 viewer/live_odds_feed.json (the file the viewer boots from).
 
 Honesty contract (fail-closed, no fabrication):
-  * Only markets with displayed best-ask depth >= --min-liquidity (default $10)
-    on both outcomes and ask prices in [0.02, 0.98] are recorded.
+  * No depth floor by default (--min-liquidity 0). Empty books and asks outside
+    [0.02, 0.98] are rejected in build_quote.
   * observed_at is the actual fetch time; local receipts are sha256 content
     hashes of the market/book snapshot; source_url points at the tradeable
     Polymarket market.
@@ -567,7 +567,7 @@ def verify_quotes(quotes: list[dict], books_by_token: dict | None = None,
     return quotes, matched
 
 
-def collect_quotes(min_liquidity: float = 10.0, stats: dict | None = None) -> list[dict]:
+def collect_quotes(min_liquidity: float = 0.0, stats: dict | None = None) -> list[dict]:
     stats = stats if stats is not None else {}
     events = fetch_events()
     stats["events"] = len(events)
@@ -885,7 +885,7 @@ def selftest() -> int:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--min-liquidity", type=float, default=10.0)
+    ap.add_argument("--min-liquidity", type=float, default=0.0)
     ap.add_argument("--selftest", action="store_true")
     args = ap.parse_args()
 

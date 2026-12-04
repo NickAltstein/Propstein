@@ -34,6 +34,7 @@ export const SCHEDULE_WORKFLOWS = Object.freeze({
   'game-context-daily': 'game_context_ingest.yml',
   'close-quality-capture': 'close_quality_capture.yml',
   'deploy-gate-sweep': 'deploy_gate.yml',
+  'feed-age-watch': 'feed_age_watch.yml',
 });
 
 /**
@@ -55,6 +56,18 @@ export const SCHEDULE_INPUTS = Object.freeze({
  */
 export const SCHEDULE_COVER_EVENTS = Object.freeze({
   'deploy-gate-sweep': Object.freeze(['schedule', 'workflow_dispatch']),
+});
+
+/**
+ * Which finished conclusions cover a slot, per schedule (default: success
+ * only). The feed age watch exits non-zero on purpose when a feed is
+ * degraded: that red run is the alarm and has already paged and opened its
+ * status PR. Dispatching again would page twice and race a second status PR
+ * against the first, so for that watch a failed run covers its slot too.
+ * A cancelled run never does.
+ */
+export const SCHEDULE_COVER_CONCLUSIONS = Object.freeze({
+  'feed-age-watch': Object.freeze(['success', 'failure']),
 });
 
 /**
@@ -99,10 +112,13 @@ function requireToken(token, workflow) {
 
 /**
  * The newest run of `workflow` created inside the window that is still
- * active or finished successfully, or null. A failed or cancelled run does
- * not cover the slot, so the schedule dispatches a fresh one.
+ * active or finished with one of `conclusions` (default: success), or null.
+ * Any other finished run does not cover the slot, so the schedule
+ * dispatches a fresh one.
  */
-export async function coveringRun(workflow, { token, since, repo = DEFAULT_REPO, events = null, fetchImpl = fetch }) {
+export async function coveringRun(workflow, {
+  token, since, repo = DEFAULT_REPO, events = null, conclusions = ['success'], fetchImpl = fetch,
+}) {
   requireToken(token, workflow);
   const created = `>=${since.toISOString().replace(/\.\d{3}Z$/, 'Z')}`;
   const url = `https://api.github.com/repos/${repo}/actions/workflows/${workflow}/runs`
@@ -116,7 +132,7 @@ export async function coveringRun(workflow, { token, since, repo = DEFAULT_REPO,
   const runs = Array.isArray(body.workflow_runs) ? body.workflow_runs : [];
   return runs.find((run) => (!events || events.includes(run.event))
     && (ACTIVE_STATUSES.has(run.status)
-      || (run.status === 'completed' && run.conclusion === 'success'))) || null;
+      || (run.status === 'completed' && conclusions.includes(run.conclusion)))) || null;
 }
 
 export async function dispatchWorkflow(workflow, { token, repo = DEFAULT_REPO, ref = DEFAULT_REF, inputs = null, fetchImpl = fetch }) {
@@ -185,7 +201,8 @@ export async function runSchedule(metadata, { env = process.env, now = new Date(
   try {
     const since = new Date((Number.isFinite(scheduledAt.getTime()) ? scheduledAt : now).getTime() - SLOT_SLACK_MS);
     const events = SCHEDULE_COVER_EVENTS[metadata.name] || null;
-    const existing = await coveringRun(workflow, { token, repo, fetchImpl, since, events });
+    const conclusions = SCHEDULE_COVER_CONCLUSIONS[metadata.name] || undefined;
+    const existing = await coveringRun(workflow, { token, repo, fetchImpl, since, events, conclusions });
     if (existing) {
       const result = {
         status: 'skipped_covered', schedule: metadata.name, workflow,

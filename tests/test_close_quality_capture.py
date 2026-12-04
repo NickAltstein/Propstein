@@ -9,6 +9,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import src.close_quality_capture as capture_module
+from src.crypto_utils import canonical_json_sha256
 from src.close_quality_capture import (
     _last_volume_by_market,
     analysis_eligible_captures,
@@ -69,7 +70,7 @@ def test_polymarket_normalization_all_fields():
     assert rec["volume_total"] == 1500.0
     assert rec["volume_window"] == 300.0
     assert rec["volume_window_method"] == "successive_volume_total_delta"
-    assert rec["schema_version"] == 2
+    assert rec["schema_version"] == 3
     assert len(rec["depth_levels"]["bids"]) == 2
     assert len(rec["depth_levels"]["asks"]) == 2
 
@@ -77,14 +78,178 @@ def test_polymarket_normalization_all_fields():
 def test_kalshi_normalization_all_fields():
     rec = _kalshi_fixture(datetime(2026, 11, 20, 0, 45, 0, tzinfo=timezone.utc), prev_vol=900.0)
     assert rec["source"] == "kalshi"
+    assert rec["price_source"] == "orderbook_fp"
     assert rec["bid"] == 0.48
     assert rec["ask"] == 0.49
     assert rec["depth_levels"]["asks"][0] == {"price": 0.49, "size": 3891.87}
     assert rec["volume_total"] == 972.27
     assert rec["volume_window"] == 72.27
     assert rec["volume_window_method"] == "successive_volume_total_delta"
-    assert rec["schema_version"] == 2
+    assert rec["schema_version"] == 3
     assert rec["open_interest"] == 962.27
+
+
+def test_kalshi_capture_uses_book_when_market_summary_disagrees():
+    captured = datetime(2026, 11, 20, 0, 45, tzinfo=timezone.utc)
+    rec = normalize_kalshi_capture(
+        market_id="KXNBAPTS-TEST",
+        game_id="nba-test",
+        scheduled_start="2026-11-20T01:00:00Z",
+        market_payload={"market": {
+            "yes_bid_dollars": "0.20", "yes_ask_dollars": "0.90",
+            "updated_time": captured.isoformat(),
+        }},
+        orderbook_payload={"orderbook_fp": {
+            "yes_dollars": [["0.46", "100"]],
+            "no_dollars": [["0.49", "50"]],
+        }},
+        captured_at=captured,
+    )
+    assert (rec["bid"], rec["ask"]) == (0.46, 0.51)
+    assert rec["depth_levels"]["asks"][0] == {"price": 0.51, "size": 50.0}
+
+
+def test_kalshi_capture_does_not_fill_missing_book_from_market_summary():
+    rec = normalize_kalshi_capture(
+        market_id="KXNBAPTS-TEST",
+        game_id="nba-test",
+        scheduled_start="2026-11-20T01:00:00Z",
+        market_payload={"market": {
+            "yes_bid_dollars": "0.48", "yes_ask_dollars": "0.49",
+            "updated_time": "2026-11-20T00:45:00Z",
+        }},
+        orderbook_payload={"orderbook_fp": {"yes_dollars": [], "no_dollars": []}},
+        captured_at=datetime(2026, 11, 20, 0, 45, tzinfo=timezone.utc),
+    )
+    assert rec["bid"] is None and rec["ask"] is None
+
+
+def test_polymarket_capture_does_not_fill_missing_book_from_gamma():
+    rec = normalize_polymarket_capture(
+        market_id="over-token", game_id="game-1", scheduled_start="2026-12-06T18:00:00Z",
+        book_payload={"timestamp": "2026-12-06T17:30:00Z", "bids": [], "asks": []},
+        gamma_payload=[{"bestBid": "0.42", "bestAsk": "0.58"}],
+        captured_at=datetime(2026, 12, 6, 17, 30, tzinfo=timezone.utc),
+    )
+    assert rec["price_source"] == "clob_book"
+    assert rec["bid"] is None and rec["ask"] is None
+    assert rec["book_raw_best_bid"] is None and rec["book_raw_best_ask"] is None
+
+
+def test_polymarket_capture_preserves_raw_best_levels_and_missing_rules():
+    rec = normalize_polymarket_capture(
+        market_id="over-token", game_id="game-1", scheduled_start="2026-12-06T18:00:00Z",
+        book_payload={"timestamp": "2026-12-06T17:30:00Z",
+                      "bids": [{"price": "0.42", "size": "17.500"}, {"price": "0.44", "size": "8.00"}],
+                      "asks": [{"price": "0.61", "size": "9.250"}, {"price": "0.59", "size": "21.00"}]},
+        gamma_payload=[{"conditionId": "condition-1", "bestAsk": "0.50"}],
+        captured_at=datetime(2026, 12, 6, 17, 30, tzinfo=timezone.utc),
+    )
+    assert rec["book_raw_best_bid"] == {"price": "0.44", "size": "8.00"}
+    assert rec["book_raw_best_ask"] == {"price": "0.59", "size": "21.00"}
+    assert rec["ask"] == 0.59
+    assert rec["settlement_rules_text"] is None
+    assert rec["settlement_rules_sha256"] is None
+
+
+def _live_pair_fixture(tmp_path, monkeypatch):
+    viewer = tmp_path / "viewer"
+    viewer.mkdir()
+    quote = {
+        "quote_id": "quote-1", "provider_quote_id": "provider-1",
+        "game_id": "2026_13_KC_LA", "event_title": "Chiefs at Rams",
+        "player_id": "player-1", "player_name": "Fixture Receiver", "team": "KC",
+        "market": "receiving_yards", "line": 79.5,
+        "over_token_id": "over-token", "under_token_id": "under-token",
+        "end_date": "2026-12-06T18:00:00Z", "source": "polymarket",
+        "source_url": "https://polymarket.com/event/fixture",
+    }
+    (viewer / "live_odds_feed.json").write_text(json.dumps({"quotes": [quote]}))
+    (viewer / "nba_odds_2026-12-06.json").write_text(json.dumps({"quotes": [{
+        "provider_quote_id": "KXNBAPTS-TEST", "game_id": "nba-fixture",
+        "scheduled_start": "2026-12-06T18:00:00Z",
+    }]}))
+    gamma = {
+        "conditionId": "condition-1", "question": "Fixture Receiver 79.5 yards?",
+        "outcomes": '["Over","Under"]', "clobTokenIds": '["over-token","under-token"]',
+        "description": "Settles on official receiving yards.",
+    }
+
+    def fetch(url):
+        if "clob.polymarket.com/book" in url:
+            return {"timestamp": "2026-12-06T17:29:00Z",
+                    "bids": [{"price": "0.44", "size": "12.00"}],
+                    "asks": [{"price": "0.58", "size": "25.50"}]}
+        if "gamma-api.polymarket.com" in url:
+            return [gamma]
+        if "/orderbook" in url:
+            return {"orderbook_fp": {"yes_dollars": [["0.40", "25"]],
+                                     "no_dollars": [["0.50", "20"]]}}
+        return {"market": {"ticker": "KXNBAPTS-TEST", "updated_time": "2026-12-06T17:29:00Z"}}
+
+    clock = {"now": datetime(2026, 12, 6, 17, 30, tzinfo=timezone.utc)}
+
+    class FixedDateTime(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return clock["now"]
+
+    monkeypatch.setattr(capture_module, "datetime", FixedDateTime)
+    monkeypatch.setattr(capture_module, "_fetch_json", fetch)
+    return viewer, quote, gamma, clock
+
+
+def test_live_polymarket_pair_copies_identity_and_shares_run_with_kalshi(tmp_path, monkeypatch):
+    viewer, quote, gamma, _ = _live_pair_fixture(tmp_path, monkeypatch)
+    path = tmp_path / "captures.jsonl"
+    start = datetime(2026, 12, 6, 17, 30, tzinfo=timezone.utc)
+    result = run_live_capture(viewer_dir=viewer, jsonl_path=path, status_path=tmp_path / "status.json", now=start)
+    assert result["appended_count"] == 3
+    records, _, valid = load_captures_jsonl(path)
+    assert valid is True
+    assert {r["capture_run_id"] for r in records} == {records[0]["capture_run_id"]}
+    assert records[0]["capture_run_id"]
+    assert {r["capture_run_started_at"] for r in records} == {start.isoformat()}
+    over, under = sorted((r for r in records if r["source"] == "polymarket"), key=lambda r: r["token_side"])
+    assert (over["token_side"], over["market_id"], over["paired_token_id"]) == ("over", "over-token", "under-token")
+    assert (under["token_side"], under["market_id"], under["paired_token_id"]) == ("under", "under-token", "over-token")
+    for rec in (over, under):
+        for field, feed_field in (("feed_quote_id", "quote_id"), ("provider_quote_id", "provider_quote_id"),
+                                  ("feed_source", "source"), ("feed_source_url", "source_url"),
+                                  ("event_title", "event_title"), ("player_id", "player_id"),
+                                  ("player_name", "player_name"), ("team", "team"),
+                                  ("market", "market"), ("line", "line"),
+                                  ("feed_end_date", "end_date")):
+            assert rec[field] == quote[feed_field]
+        assert rec["condition_id"] == gamma["conditionId"]
+        assert rec["question"] == gamma["question"]
+        assert rec["outcomes"] == gamma["outcomes"]
+        assert rec["clob_token_ids"] == gamma["clobTokenIds"]
+        assert rec["settlement_rules_source_field"] == "description"
+        assert rec["settlement_rules_text"] == gamma["description"]
+        assert rec["settlement_rules_sha256"] == canonical_json_sha256(gamma["description"])
+        assert rec["book_raw_best_ask"] == {"price": "0.58", "size": "25.50"}
+    assert records[0]["source"] == "kalshi"
+    assert records[0]["price_source"] == "orderbook_fp"
+
+
+def test_each_live_capture_call_gets_a_different_run_id(tmp_path, monkeypatch):
+    viewer, _, _, clock = _live_pair_fixture(tmp_path, monkeypatch)
+    path = tmp_path / "captures.jsonl"
+    start = datetime(2026, 12, 6, 17, 30, tzinfo=timezone.utc)
+    assert run_live_capture(viewer_dir=viewer, jsonl_path=path,
+                            status_path=tmp_path / "status.json", now=start)["appended_count"] == 3
+    clock["now"] = start + timedelta(seconds=1)
+    assert run_live_capture(viewer_dir=viewer, jsonl_path=path,
+                            status_path=tmp_path / "status.json", now=start)["appended_count"] == 3
+    records, _, valid = load_captures_jsonl(path)
+    assert valid is True
+    first = {r["capture_run_id"] for r in records[:3]}
+    second = {r["capture_run_id"] for r in records[3:]}
+    assert len(first) == len(second) == 1
+    assert first != second
+    assert {r["captured_at"] for r in records} == {start.isoformat(), clock["now"].isoformat()}
+    assert len({r["record_id"] for r in records}) == 6
 
 
 def test_offset_computed_correctly_pre_start():
@@ -161,9 +326,12 @@ def test_v1_excluded_from_analysis_and_volume_baseline():
           "volume_total": 900, "pre_start": True}
     v2 = {**v1, "schema_version": 2, "captured_at": "2026-11-20T00:50:00Z",
           "volume_total": 920}
-    assert analysis_eligible_captures([v1, v2]) == [v2]
+    v3 = {**v2, "schema_version": 3, "captured_at": "2026-11-20T00:51:00Z",
+          "volume_total": 930}
+    assert analysis_eligible_captures([v1, v2, v3]) == [v2, v3]
     assert _last_volume_by_market([v1], before) == {}
     assert _last_volume_by_market([v2, v1], before) == {("kalshi", "K1"): 920}
+    assert _last_volume_by_market([v3, v2, v1], before) == {("kalshi", "K1"): 930}
 
 
 def test_volume_reset_is_unknown_not_zero():
@@ -235,20 +403,29 @@ def test_unchanged_provider_book_at_new_capture_time_remains_distinct(tmp_path):
     assert records[0]["record_id"] != records[1]["record_id"]
 
 
-def test_v2_append_preserves_v1_bytes_and_hash_chain(tmp_path):
+def test_v3_append_preserves_existing_v2_bytes_and_hash_chain(tmp_path):
     path = tmp_path / "close_quality_captures.jsonl"
     status = tmp_path / "status.json"
-    v1 = _kalshi_fixture(datetime(2026, 11, 20, 0, 40, tzinfo=timezone.utc))
-    for key in ("schema_version", "quote_age_minutes", "volume_window_method"):
-        v1.pop(key)
-    append_captures(jsonl_path=path, status_path=status, captures=[v1])
+    v2 = _kalshi_fixture(datetime(2026, 11, 20, 0, 40, tzinfo=timezone.utc))
+    v2["schema_version"] = 2
+    v2.pop("capture_run_id")
+    v2.pop("capture_run_started_at")
+    append_captures(jsonl_path=path, status_path=status, captures=[v2])
     original = path.read_bytes()
-    v2 = _kalshi_fixture(datetime(2026, 11, 20, 0, 50, tzinfo=timezone.utc))
-    assert append_captures(jsonl_path=path, status_path=status, captures=[v2])["appended_count"] == 1
+    v3 = _kalshi_fixture(datetime(2026, 11, 20, 0, 50, tzinfo=timezone.utc))
+    assert append_captures(jsonl_path=path, status_path=status, captures=[v3])["appended_count"] == 1
+    later = _kalshi_fixture(datetime(2026, 11, 20, 0, 55, tzinfo=timezone.utc))
+    assert append_captures(jsonl_path=path, status_path=status, captures=[later])["appended_count"] == 1
     assert path.read_bytes().startswith(original)
     records, _, valid = load_captures_jsonl(path)
     assert valid is True
-    assert analysis_eligible_captures(records) == [records[1]]
+    assert analysis_eligible_captures(records) == records
+    lines = path.read_text().splitlines()
+    tampered = json.loads(lines[1])
+    tampered["ask"] = 0.99
+    lines[1] = json.dumps(tampered, sort_keys=True, separators=(",", ":"))
+    path.write_text("\n".join(lines) + "\n")
+    assert load_captures_jsonl(path)[2] is False
 
 
 def test_live_fetch_stamps_snapshot_after_book_read_across_tip(tmp_path, monkeypatch):
@@ -300,7 +477,7 @@ def test_fetch_failure_keeps_previous_data_and_emits_stale_signal(tmp_path):
 
 
 def test_existing_ledger_and_viewer_files_stay_byte_identical(tmp_path):
-    audit_path = Path("viewer/clv_audit_report.json")
+    audit_path = Path("viewer/archive/clv_audit_report_2026-10-22.json")
     before_sha = hashlib.sha256(audit_path.read_bytes()).hexdigest()
     rec = _pm_fixture(datetime(2026, 11, 20, 0, 30, 0, tzinfo=timezone.utc))
     append_captures(

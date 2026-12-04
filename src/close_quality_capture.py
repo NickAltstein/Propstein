@@ -14,15 +14,18 @@ import json
 from pathlib import Path
 from typing import Any, Collection, Mapping, Sequence
 import urllib.request
+from uuid import uuid4
 from zoneinfo import ZoneInfo
 
 from src.crypto_utils import canonical_json_sha256
+from src.kalshi_outcome import map_nba_points_outcomes
 
 POLYMARKET_BOOK_URL = "https://clob.polymarket.com/book?token_id={token_id}"
 POLYMARKET_GAMMA_URL = "https://gamma-api.polymarket.com/markets?clob_token_ids={token_id}"
 KALSHI_MARKET_URL = "https://api.elections.kalshi.com/trade-api/v2/markets/{ticker}"
 KALSHI_ORDERBOOK_URL = "https://api.elections.kalshi.com/trade-api/v2/markets/{ticker}/orderbook?depth=5"
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
+ANALYSIS_ELIGIBLE_VERSIONS = frozenset({2, 3})
 VOLUME_WINDOW_METHOD = "successive_volume_total_delta"
 
 
@@ -82,8 +85,8 @@ def load_captures_jsonl(jsonl_path: Path) -> tuple[list[dict[str, Any]], str, bo
 
 
 def analysis_eligible_captures(records: Sequence[Mapping[str, Any]]) -> list[Mapping[str, Any]]:
-    """Exclude implicit v1 records: their pre_start used the provider's old quote time."""
-    return [record for record in records if record.get("schema_version") == SCHEMA_VERSION]
+    """Keep v2/v3 captures; implicit v1 used provider time for pre_start."""
+    return [record for record in records if record.get("schema_version") in ANALYSIS_ELIGIBLE_VERSIONS]
 
 
 def _capture_timing(
@@ -110,6 +113,11 @@ def normalize_polymarket_capture(
     gamma_payload: Mapping[str, Any] | Sequence[Mapping[str, Any]] | None = None,
     captured_at: datetime | None = None,
     prev_volume_total: float | None = None,
+    feed_quote: Mapping[str, Any] | None = None,
+    token_side: str | None = None,
+    paired_token_id: str | None = None,
+    capture_run_id: str | None = None,
+    capture_run_started_at: datetime | None = None,
 ) -> dict[str, Any]:
     """Normalize Polymarket CLOB `/book` + Gamma `/markets` into one additive capture."""
     cap_dt = (captured_at or datetime.now(timezone.utc)).astimezone(timezone.utc)
@@ -120,6 +128,13 @@ def normalize_polymarket_capture(
         gamma_obj = gamma_payload[0] if gamma_payload else {}
     elif isinstance(gamma_payload, Mapping):
         gamma_obj = gamma_payload
+
+    quote = feed_quote or {}
+    rule_field = next(
+        (key for key in ("rules", "description") if isinstance(gamma_obj.get(key), str) and gamma_obj[key].strip()),
+        None,
+    )
+    rule_text = gamma_obj[rule_field] if rule_field else None
 
     bids_raw = (book_payload or {}).get("bids") or []
     asks_raw = (book_payload or {}).get("asks") or []
@@ -142,8 +157,12 @@ def normalize_polymarket_capture(
         key=lambda x: x["price"],
     )[:5]
 
-    bid = bids_sorted[0]["price"] if bids_sorted else _float_or_none(gamma_obj.get("bestBid"))
-    ask = asks_sorted[0]["price"] if asks_sorted else _float_or_none(gamma_obj.get("bestAsk"))
+    bid = bids_sorted[0]["price"] if bids_sorted else None
+    ask = asks_sorted[0]["price"] if asks_sorted else None
+    raw_bids = [b for b in bids_raw if isinstance(b, Mapping) and b.get("price") is not None and b.get("size") is not None]
+    raw_asks = [a for a in asks_raw if isinstance(a, Mapping) and a.get("price") is not None and a.get("size") is not None]
+    best_raw_bid = max(raw_bids, key=lambda b: float(b["price"])) if raw_bids else None
+    best_raw_ask = min(raw_asks, key=lambda a: float(a["price"])) if raw_asks else None
     depth_levels = {"bids": bids_sorted, "asks": asks_sorted} if (bids_sorted or asks_sorted) else None
 
     quoted_dt = _parse_utc((book_payload or {}).get("timestamp"))
@@ -156,8 +175,31 @@ def normalize_polymarket_capture(
     return {
         "schema_version": SCHEMA_VERSION,
         "source": "polymarket",
+        "price_source": "clob_book",
         "market_id": str(market_id),
         "game_id": str(game_id),
+        "capture_run_id": capture_run_id,
+        "capture_run_started_at": capture_run_started_at.isoformat() if capture_run_started_at else None,
+        "feed_quote_id": quote.get("quote_id"),
+        "provider_quote_id": quote.get("provider_quote_id"),
+        "feed_source": quote.get("source"),
+        "feed_source_url": quote.get("source_url"),
+        "event_title": quote.get("event_title"),
+        "player_id": quote.get("player_id"),
+        "player_name": quote.get("player_name"),
+        "team": quote.get("team"),
+        "market": quote.get("market"),
+        "line": quote.get("line"),
+        "feed_end_date": quote.get("end_date"),
+        "token_side": token_side,
+        "paired_token_id": paired_token_id,
+        "condition_id": gamma_obj.get("conditionId"),
+        "question": gamma_obj.get("question"),
+        "outcomes": gamma_obj.get("outcomes"),
+        "clob_token_ids": gamma_obj.get("clobTokenIds"),
+        "settlement_rules_source_field": rule_field,
+        "settlement_rules_text": rule_text if rule_text is not None and len(rule_text) <= 4096 else None,
+        "settlement_rules_sha256": canonical_json_sha256(rule_text) if rule_text is not None else None,
         "quoted_at": quoted_dt.isoformat() if quoted_dt else None,
         "quote_age_minutes": quote_age_minutes,
         "captured_at": cap_dt.isoformat(),
@@ -166,6 +208,8 @@ def normalize_polymarket_capture(
         "pre_start": pre_start,
         "bid": bid,
         "ask": ask,
+        "book_raw_best_bid": {"price": best_raw_bid["price"], "size": best_raw_bid["size"]} if best_raw_bid else None,
+        "book_raw_best_ask": {"price": best_raw_ask["price"], "size": best_raw_ask["size"]} if best_raw_ask else None,
         "depth_levels": depth_levels,
         "volume_total": vol_total,
         "volume_window": vol_window,
@@ -184,12 +228,19 @@ def normalize_kalshi_capture(
     orderbook_payload: Mapping[str, Any] | None = None,
     captured_at: datetime | None = None,
     prev_volume_total: float | None = None,
+    capture_run_id: str | None = None,
+    capture_run_started_at: datetime | None = None,
 ) -> dict[str, Any]:
     """Normalize Kalshi `/markets/{ticker}` + `/orderbook?depth=5` into one additive capture."""
     cap_dt = (captured_at or datetime.now(timezone.utc)).astimezone(timezone.utc)
     start_dt = _parse_utc(scheduled_start)
 
     mkt = (market_payload or {}).get("market", market_payload or {})
+    outcome_mapping = (
+        map_nba_points_outcomes(mkt)
+        if str(market_id).startswith("KXNBAPTS-") and str(mkt.get("ticker") or "") == str(market_id)
+        else None
+    )
     ob_fp = (orderbook_payload or {}).get("orderbook_fp") or {}
     yes_raw = ob_fp.get("yes_dollars") or []
     no_raw = ob_fp.get("no_dollars") or []
@@ -205,12 +256,10 @@ def normalize_kalshi_capture(
         key=lambda x: x["price"],
     )[:5]
 
-    bid = _float_or_none(mkt.get("yes_bid_dollars"))
-    if bid is None and bids_sorted:
-        bid = bids_sorted[0]["price"]
-    ask = _float_or_none(mkt.get("yes_ask_dollars"))
-    if ask is None and asks_sorted:
-        ask = asks_sorted[0]["price"]
+    # The market summary can lag the separately fetched order book. Keep the
+    # captured book as the sole price source; missing book sides stay missing.
+    bid = bids_sorted[0]["price"] if bids_sorted else None
+    ask = asks_sorted[0]["price"] if asks_sorted else None
     depth_levels = {"bids": bids_sorted, "asks": asks_sorted} if (bids_sorted or asks_sorted) else None
 
     quoted_dt = _parse_utc(mkt.get("updated_time"))
@@ -224,6 +273,10 @@ def normalize_kalshi_capture(
     return {
         "schema_version": SCHEMA_VERSION,
         "source": "kalshi",
+        "capture_run_id": capture_run_id,
+        "capture_run_started_at": capture_run_started_at.isoformat() if capture_run_started_at else None,
+        "price_source": "orderbook_fp",
+        "outcome_mapping": outcome_mapping,
         "market_id": str(market_id),
         "game_id": str(game_id),
         "quoted_at": quoted_dt.isoformat() if quoted_dt else None,
@@ -251,9 +304,9 @@ def capture_record_id(cap: Mapping[str, Any]) -> str:
         "quoted_at": cap.get("quoted_at"),
         "raw_payload_sha256": cap.get("raw_payload_sha256"),
     }
-    # Each v2 observation is a distinct snapshot, even when the provider's
+    # Each v2+ observation is a distinct snapshot, even when the provider's
     # last-update timestamp and book payload have not changed.
-    if cap.get("schema_version") == SCHEMA_VERSION:
+    if cap.get("schema_version") in ANALYSIS_ELIGIBLE_VERSIONS:
         identity["captured_at"] = cap.get("captured_at")
     return canonical_json_sha256(identity)[:24]
 
@@ -341,10 +394,10 @@ def _game_key(source: str, game_id: Any, start_dt: datetime) -> GameKey:
 
 
 def _iter_feed_markets(viewer_dir: Path, now_dt: datetime):
-    """Yield `(source, market_id, game_id, start_dt)` for every market in the live feeds.
+    """Yield `(source, market_id, game_id, start_dt, quote, side_key)` for every feed market.
 
-    Kalshi NBA comes from today's (ET) `nba_odds_<day>.json`; Polymarket NFL
-    from `live_odds_feed.json`, one entry per over/under token.
+    Kalshi NBA comes from today's (ET) `nba_odds_<day>.json` (side_key None);
+    Polymarket NFL from `live_odds_feed.json`, one entry per over/under token.
     """
     et_day = now_dt.astimezone(ZoneInfo("America/New_York")).strftime("%Y-%m-%d")
     nba_odds_path = viewer_dir / f"nba_odds_{et_day}.json"
@@ -354,7 +407,7 @@ def _iter_feed_markets(viewer_dir: Path, now_dt: datetime):
             ticker = str(q.get("provider_quote_id") or "").strip()
             start_dt = _parse_utc(q.get("scheduled_start"))
             if ticker and start_dt is not None:
-                yield "kalshi", ticker, q.get("game_id"), start_dt
+                yield "kalshi", ticker, q.get("game_id"), start_dt, q, None
 
     pm_path = viewer_dir / "live_odds_feed.json"
     if pm_path.exists():
@@ -366,7 +419,7 @@ def _iter_feed_markets(viewer_dir: Path, now_dt: datetime):
             for side_key in ("over_token_id", "under_token_id"):
                 tok = str(q.get(side_key) or "").strip()
                 if tok:
-                    yield "polymarket", tok, q.get("game_id"), start_dt
+                    yield "polymarket", tok, q.get("game_id"), start_dt, q, side_key
 
 
 def upcoming_games(
@@ -375,7 +428,7 @@ def upcoming_games(
     """Games in the live feeds starting after `now` and within the horizon, with market counts."""
     now_dt = now.astimezone(timezone.utc)
     games: dict[GameKey, int] = {}
-    for source, _market_id, game_id, start_dt in _iter_feed_markets(viewer_dir, now_dt):
+    for source, _market_id, game_id, start_dt, _q, _side in _iter_feed_markets(viewer_dir, now_dt):
         ahead = (start_dt - now_dt).total_seconds() / 60.0
         if 0 < ahead <= horizon_minutes:
             key = _game_key(source, game_id, start_dt)
@@ -400,12 +453,13 @@ def collect_live_captures(
     markets attempted and the fetch errors for each game.
     """
     now_dt = now.astimezone(timezone.utc)
+    capture_run_id = uuid4().hex
     wanted = {s.astimezone(timezone.utc) for s in only_starts} if only_starts is not None else None
     captures: list[dict[str, Any]] = []
     errors: list[str] = []
     per_game: dict[GameKey, dict[str, int]] = {}
 
-    for source, market_id, game_id, start_dt in _iter_feed_markets(viewer_dir, now_dt):
+    for source, market_id, game_id, start_dt, q, side_key in _iter_feed_markets(viewer_dir, now_dt):
         if wanted is not None and start_dt not in wanted:
             continue
         off_min = (start_dt - now_dt).total_seconds() / 60.0
@@ -426,6 +480,8 @@ def collect_live_captures(
                     orderbook_payload=ob,
                     captured_at=observed_at,
                     prev_volume_total=prev_vols.get(("kalshi", market_id)),
+                    capture_run_id=capture_run_id,
+                    capture_run_started_at=now_dt,
                 ))
             else:
                 bk = _fetch_json(POLYMARKET_BOOK_URL.format(token_id=market_id))
@@ -439,6 +495,11 @@ def collect_live_captures(
                     gamma_payload=gm,
                     captured_at=observed_at,
                     prev_volume_total=prev_vols.get(("polymarket", market_id)),
+                    feed_quote=q,
+                    token_side=side_key.removesuffix("_token_id"),
+                    paired_token_id=q.get("under_token_id" if side_key == "over_token_id" else "over_token_id"),
+                    capture_run_id=capture_run_id,
+                    capture_run_started_at=now_dt,
                 ))
         except Exception as exc:
             counts["errors"] += 1
