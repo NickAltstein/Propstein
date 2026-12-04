@@ -833,9 +833,11 @@ async def post_verify_receipt(request: Request):
     if not target_hash:
         raise HTTPException(400, "Missing receipt_hash in request body")
 
-    report_path = Path(resolve_file("AUDIT_REPORT", "public/clv_audit_report.json"))
+    # Receipts and the root live in the original hand-entered file, archived
+    # byte-identical; the public clv_audit_report.json now carries outcomes only.
+    report_path = Path(resolve_file("AUDIT_ARCHIVE", "public/archive/clv_audit_report_2026-10-22.json"))
     if not report_path.exists():
-        report_path = Path(resolve_file("AUDIT_REPORT", "viewer/clv_audit_report.json"))
+        report_path = Path(resolve_file("AUDIT_ARCHIVE", "viewer/archive/clv_audit_report_2026-10-22.json"))
     try:
         report = json.loads(report_path.read_text(encoding="utf-8"))
     except (OSError, ValueError):

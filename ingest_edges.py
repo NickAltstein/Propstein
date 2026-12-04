@@ -292,9 +292,11 @@ def ingest_data(
     if not snap_p.exists():
         snap_p = base_dir / "data" / f"snapshots_{slate_id}.jsonl"
 
-    clv_p = Path(clv_file) if clv_file else base_dir / "viewer" / "clv_audit_report.json"
+    # The public clv_audit_report.json now carries outcomes only; the original
+    # rows (with close and CLV fields this merge reads) are archived unchanged.
+    clv_p = Path(clv_file) if clv_file else base_dir / "viewer" / "archive" / "clv_audit_report_2026-10-22.json"
     if not clv_p.exists():
-        clv_p = base_dir / "public" / "clv_audit_report.json"
+        clv_p = base_dir / "public" / "archive" / "clv_audit_report_2026-10-22.json"
 
     feed_p = base_dir / "viewer" / "live_odds_feed.json"
 

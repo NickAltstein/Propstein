@@ -34,7 +34,7 @@ function serverForFixtures({ omitQuant = false } = {}) {
     const reply = (code, mime, body) => { res.writeHead(code, { 'Content-Type': mime }); res.end(body); };
     if (omitQuant && pathname === '/js/quant-math.js') return reply(404, 'text/plain', 'missing prerequisite');
     if (pathname === '/clv_report_2026_w7.json') return reply(200, 'application/json', ledger);
-    if (pathname === '/clv_audit_report.json') return reply(200, 'application/json', '{"ledger":[],"ledger_root_hash":"fixture-root"}');
+    if (pathname === '/archive/clv_audit_report_2026-10-22.json') return reply(200, 'application/json', '{"ledger":[],"ledger_root_hash":"fixture-root"}');
     if (pathname === '/feeds/slate-index.json') return reply(200, 'application/json', JSON.stringify({
       schema_version: 'slate-index.v1', sports: { nfl: { default_slate: 'fixture', slates: { fixture: {
         season: 2026, week: 1, slate: 'slate_fixture.json', games: 'games_fixture.json',

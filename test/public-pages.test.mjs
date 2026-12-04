@@ -106,21 +106,23 @@ test('robots.txt points at the sitemap', () => {
   assert.match(txt, /Allow: \//);
 });
 
-test('performance page publishes the real graded record, honestly framed', () => {
+test('performance page publishes the hand-entered record, honestly framed', () => {
   const clv = JSON.parse(fs.readFileSync(V('clv_audit_report.json'), 'utf8'));
+  const original = JSON.parse(fs.readFileSync(V('archive/clv_audit_report_2026-10-22.json'), 'utf8'));
   const html = fs.readFileSync(V('performance/index.html'), 'utf8');
+  assert.ok(html.includes(clv.label), 'hand-entered label missing');
   assert.ok(!html.includes('87.5%'), 'win-rate headline must not be published');
-  assert.ok(!html.includes(clv.record_str), 'win-loss record must not be a headline');
+  assert.ok(!html.includes(original.record_str), 'win-loss record must not be a headline');
   assert.ok(!/ROI\s+\d/.test(html), 'return figure must not be a headline');
   for (const record of clv.records || []) {
-    assert.ok(html.includes(record.player), `graded row missing: ${record.player}`);
+    assert.ok(html.includes(record.player), `hand-entered row missing: ${record.player}`);
   }
   assert.ok(html.includes(String(clv.total_records)), 'n missing');
   assert.ok(/tiny sample/i.test(html), 'sample-size honesty missing');
   assert.ok(/2 of 37|beat the close/i.test(html), 'full-board calibration missing');
   assert.ok(/underperforms the naive/i.test(html),
     'negative holdout result must be disclosed');
-  assert.ok(html.includes(clv.ledger_root_hash), 'ledger root hash missing');
+  assert.ok(html.includes(clv.original_ledger_root_hash), 'ledger root hash missing');
 });
 
 test('player page renders the snapshot data faithfully (spot check)', () => {

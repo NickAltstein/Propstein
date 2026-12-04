@@ -656,9 +656,9 @@ def test_paid_tier_pass_file_invariants_and_evaluable_count(app_conn, tmp_path):
     assert read_independent_gates(tmp_path)["paid_tier_clv"]["passed"] is False
 
     # Mismatched ledger root hash must fail
-    viewer_dir = tmp_path / "viewer"
-    viewer_dir.mkdir(exist_ok=True)
-    (viewer_dir / "clv_audit_report.json").write_text(
+    archive_dir = tmp_path / "viewer" / "archive"
+    archive_dir.mkdir(parents=True, exist_ok=True)
+    (archive_dir / "clv_audit_report_2026-10-22.json").write_text(
         json.dumps({"ledger_root_hash": "178e29974bf8748c"}), encoding="utf-8"
     )
     bad_root = {
@@ -789,10 +789,10 @@ def test_historical_inventory_lists_missing_evidence():
     ledger = summary["viewer/clv_report_2026_w7.json"]
     assert ledger["records"] == 37
     assert ledger["missing_fields"]["event_id"] == 37
-    audit = summary["viewer/clv_audit_report.json"]
+    audit = summary["viewer/archive/clv_audit_report_2026-10-22.json"]
     assert audit["records"] == 8
     assert audit["missing_fields"]["event_id"] == 8
-    assert summary["public/clv_audit_report.json"]["records"] == 8
+    assert summary["public/archive/clv_audit_report_2026-10-22.json"]["records"] == 8
     for name in (
         "snapshots/snapshots_2026_w1.jsonl",
         "snapshots/snapshots_2026_w7.jsonl",

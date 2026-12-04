@@ -6,7 +6,8 @@ const readJson = (name) => JSON.parse(fs.readFileSync(`viewer/${name}`, 'utf8'))
 
 test('public performance keeps the two cohorts separate and describes their value matches', () => {
   const board = readJson('clv_report_2026_w7.json').ledger;
-  const ledger = readJson('clv_audit_report.json').records;
+  // Entry and close values live in the archived original; the public file has outcomes only.
+  const ledger = readJson('archive/clv_audit_report_2026-10-22.json').records;
   const page = fs.readFileSync('viewer/performance/index.html', 'utf8');
   assert.equal(board.length, 37);
   assert.equal(ledger.length, 8);
