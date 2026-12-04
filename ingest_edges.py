@@ -4,9 +4,13 @@ ingest_edges.py — Direct Postgres Ingestion Pipeline for PropWire Market Edges
 
 Reads:
   1. snapshots_<slate>.jsonl (latest live snapshots)
-  2. clv_audit_report.json (settlement / CLV audit metrics)
+  2. viewer/live_odds_feed.json (supplement for players missing from the snapshot)
 
-Merges on (player_name/id + market) and executes a high-speed bulk upsert into the
+It does not read clv_audit_report.json or its archive. Those eight rows are a
+hand-entered October 2026 record with unverified closing prices, not graded
+under AMEND-003, so they must never raise an edge or set a fair line.
+
+Keys on (player_name/id + market) and executes a high-speed bulk upsert into the
 Postgres "MarketEdge" table via psycopg2.execute_values.
 
 Supports both:
@@ -64,31 +68,15 @@ def parse_market_label(m: Optional[str]) -> str:
 def extract_edges_from_sources(
     slate_id: str,
     snapshot_path: Path,
-    clv_path: Optional[Path] = None,
     live_feed_path: Optional[Path] = None,
 ) -> List[Tuple[Any, ...]]:
     """
     Extracts, merges, and normalizes edge records into tuple format:
     (slateId, playerId, playerName, market, bookLine, odds, fairLine, edgePct)
     """
-    # 1. Load CLV / Settlement report if available
-    clv_lookup: Dict[str, Dict[str, Any]] = {}
-    if clv_path and clv_path.exists():
-        try:
-            clv_raw = json.loads(clv_path.read_text(encoding="utf-8"))
-            records = clv_raw.get("records", []) if isinstance(clv_raw, dict) else clv_raw
-            for rec in records:
-                p_name = rec.get("player") or rec.get("player_name", "")
-                mkt = rec.get("market", "receiving_yards")
-                if p_name:
-                    k = normalize_key(p_name, mkt)
-                    clv_lookup[k] = rec
-        except Exception as e:
-            print(f"[ingest_edges] Notice: could not parse CLV file {clv_path}: {e}")
-
     rows_by_key: Dict[str, Tuple[Any, ...]] = {}
 
-    # 2. Ingest from snapshot JSONL (latest state)
+    # 1. Ingest from snapshot JSONL (latest state)
     if snapshot_path.exists():
         with open(snapshot_path, "r", encoding="utf-8") as f:
             for line in f:
@@ -124,16 +112,6 @@ def extract_edges_from_sources(
                 elif "edge" in snap:
                     edge_pct = float(snap["edge"]) * (100.0 if abs(float(snap["edge"])) <= 1.0 else 1.0)
 
-                # Merge CLV audit if available
-                lookup_key = normalize_key(player_name, market)
-                if lookup_key in clv_lookup:
-                    audit = clv_lookup[lookup_key]
-                    if audit.get("clv_prob_pct") is not None:
-                        # Use verified CLV delta if available
-                        edge_pct = max(edge_pct, float(audit["clv_prob_pct"]))
-                    if audit.get("close_line") is not None:
-                        fair_line = float(audit["close_line"])
-
                 clean_market = parse_market_label(market)
                 row_tuple = (
                     slate_id,
@@ -147,7 +125,7 @@ def extract_edges_from_sources(
                 )
                 rows_by_key[f"{player_name}::{clean_market}"] = row_tuple
 
-    # 3. Optional fallback: If snapshot has fewer rows, supplement with live_feed_path
+    # 2. Optional fallback: If snapshot has fewer rows, supplement with live_feed_path
     if live_feed_path and live_feed_path.exists():
         try:
             feed = json.loads(live_feed_path.read_text(encoding="utf-8"))
@@ -278,7 +256,6 @@ def upsert_to_sqlite(db_path: Path, edges: List[Tuple[Any, ...]]) -> int:
 def ingest_data(
     slate_id: str = "2026_w7",
     snapshot_file: Optional[str] = None,
-    clv_file: Optional[str] = None,
     database_url: Optional[str] = None,
     sqlite_fallback_path: Path = Path("data/market_edges.db"),
 ) -> int:
@@ -292,18 +269,11 @@ def ingest_data(
     if not snap_p.exists():
         snap_p = base_dir / "data" / f"snapshots_{slate_id}.jsonl"
 
-    # The public clv_audit_report.json now carries outcomes only; the original
-    # rows (with close and CLV fields this merge reads) are archived unchanged.
-    clv_p = Path(clv_file) if clv_file else base_dir / "viewer" / "archive" / "clv_audit_report_2026-10-22.json"
-    if not clv_p.exists():
-        clv_p = base_dir / "public" / "archive" / "clv_audit_report_2026-10-22.json"
-
     feed_p = base_dir / "viewer" / "live_odds_feed.json"
 
     edges = extract_edges_from_sources(
         slate_id=slate_id,
         snapshot_path=snap_p,
-        clv_path=clv_p if clv_p.exists() else None,
         live_feed_path=feed_p if feed_p.exists() else None,
     )
 
@@ -330,14 +300,12 @@ def main():
     parser = argparse.ArgumentParser(description="PropWire Live MarketEdge DB Ingestion")
     parser.add_argument("--slate", type=str, default="2026_w7", help="Slate identifier (e.g. 2026_w7)")
     parser.add_argument("--snapshot-file", type=str, default=None, help="Path to snapshots jsonl file")
-    parser.add_argument("--clv-file", type=str, default=None, help="Path to clv_audit_report.json")
     parser.add_argument("--database-url", type=str, default=None, help="Postgres connection string")
     args = parser.parse_args()
 
     count = ingest_data(
         slate_id=args.slate,
         snapshot_file=args.snapshot_file,
-        clv_file=args.clv_file,
         database_url=args.database_url,
     )
     sys.exit(0 if count > 0 else 1)
