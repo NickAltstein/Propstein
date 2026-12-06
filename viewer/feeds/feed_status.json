@@ -1,13 +1,13 @@
 {
   "schema_version": "feed-status.v1",
-  "generated_at": "2026-12-06T11:31:27Z",
+  "generated_at": "2026-12-06T12:01:31Z",
   "sports": {
     "nba": {
       "level": "ok",
       "fail_closed": false,
       "show_edges": true,
-      "stale_since": "2026-12-06T10:55:16Z",
-      "age_hours": 0.6,
+      "stale_since": "2026-12-06T11:44:49Z",
+      "age_hours": 0.28,
       "last_error": "empty/zero-event response: 0 Kalshi quotes",
       "quotes": 91,
       "slate": "pending"
@@ -16,10 +16,10 @@
       "level": "ok",
       "fail_closed": false,
       "show_edges": true,
-      "stale_since": "2026-12-06T11:16:21Z",
+      "stale_since": "2026-12-06T11:46:22Z",
       "age_hours": 0.25,
       "last_error": "Remote end closed connection without response",
-      "quotes": 243,
+      "quotes": 247,
       "slate": "pending",
       "slate_state": {
         "state": "OK",
@@ -33,9 +33,9 @@
       },
       "line_collisions_excluded": 0,
       "fetch_counters": {
-        "observed_at": "2026-12-06T11:16:21Z",
+        "observed_at": "2026-12-06T11:46:22Z",
         "events": 13,
-        "matched": 243,
+        "matched": 247,
         "skipped_low_liquidity": 0,
         "skipped_off_slate": 57,
         "skipped_unparsed": 0,
