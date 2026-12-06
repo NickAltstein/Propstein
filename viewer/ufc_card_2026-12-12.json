@@ -1,7 +1,7 @@
 {
   "schema_version": "ufc-card.v1",
   "sport": "ufc",
-  "generated_at": "2026-12-06T14:02:59Z",
+  "generated_at": "2026-12-06T22:58:12Z",
   "event_id": "600061401",
   "event_name": "UFC 335: Oliveira vs. Lopes",
   "date": "2026-12-12",
@@ -13,7 +13,7 @@
   "fights": [
     {
       "fight_id": "401936140",
-      "start": "2026-12-12T22:00Z",
+      "start": "2026-12-12T21:00Z",
       "weight_class": "Flyweight",
       "sched_rounds": 3,
       "result": null,
@@ -84,7 +84,7 @@
     },
     {
       "fight_id": "401936998",
-      "start": "2026-12-12T22:00Z",
+      "start": "2026-12-12T21:00Z",
       "weight_class": "W Bantamweight",
       "sched_rounds": 3,
       "result": null,
@@ -156,7 +156,7 @@
     },
     {
       "fight_id": "401930356",
-      "start": "2026-12-12T22:00Z",
+      "start": "2026-12-12T23:00Z",
       "weight_class": "Light Heavyweight",
       "sched_rounds": 3,
       "result": null,
@@ -227,7 +227,7 @@
     },
     {
       "fight_id": "401937588",
-      "start": "2026-12-13T00:00Z",
+      "start": "2026-12-12T23:00Z",
       "weight_class": "Bantamweight",
       "sched_rounds": 3,
       "result": null,
@@ -300,7 +300,7 @@
     },
     {
       "fight_id": "401937587",
-      "start": "2026-12-13T00:00Z",
+      "start": "2026-12-12T23:00Z",
       "weight_class": "Lightweight",
       "sched_rounds": 3,
       "result": null,
@@ -371,7 +371,7 @@
     },
     {
       "fight_id": "401936138",
-      "start": "2026-12-13T02:00Z",
+      "start": "2026-12-12T23:00Z",
       "weight_class": "Bantamweight",
       "sched_rounds": 3,
       "result": null,
@@ -443,7 +443,7 @@
     {
       "fight_id": "401938150",
       "start": "2026-12-13T02:00Z",
-      "weight_class": "Middleweight",
+      "weight_class": "Light Heavyweight",
       "sched_rounds": 3,
       "result": null,
       "end_round": null,
@@ -487,22 +487,24 @@
         ],
         "adjustments": [
           {
-            "reach": 18.0
+            "reach": 18.0,
+            "weight_class_up": -20.0
           },
           {
             "reach": -18.0,
             "age": -12.0,
-            "layoff": -25.0
+            "layoff": -25.0,
+            "weight_class_up": -20.0
           }
         ],
         "fair_american": [
           -281,
           281
         ],
-        "p_finish": 0.6244,
+        "p_finish": 0.6815,
         "p_over_by_line": {
-          "1.5": 0.5819,
-          "2.5": 0.4245
+          "1.5": 0.5437,
+          "2.5": 0.3719
         }
       },
       "market": null,
