@@ -1,13 +1,13 @@
 {
   "feed_status": "LIVE_POLYMARKET_CLOB_RECEIPTED",
-  "updated_at": "2026-12-07T09:01:25.423208Z",
+  "updated_at": "2026-12-07T09:16:23.867055Z",
   "quotes": [
     {
-      "quote_id": "pm_408831e02deac465",
+      "quote_id": "pm_ca3c8da59706c4fe",
       "provider_quote_id": "7549999",
-      "receipt_id": "pm_408831e02deac465",
+      "receipt_id": "pm_ca3c8da59706c4fe",
       "source_url": "https://polymarket.com/market/nfl-dal-sea-2026-12-08-recyd-aj-barner-19pt5",
-      "content_hash": "408831e02deac46533666dd7627b0d8e24696be65e2cf64b2015f810e14d4e90",
+      "content_hash": "ca3c8da59706c4fe54d792f24b0d89a1206c471a374c94dc1e4294a364660882",
       "book": "Polymarket",
       "player_id": "00-0039793",
       "player_name": "AJ Barner",
@@ -18,26 +18,26 @@
       "market": "receiving_yards",
       "line": 19.5,
       "fair_line": 25.0,
-      "over_odds": -203,
-      "under_odds": -2400,
-      "observed_at": "2026-12-07T09:01:25.423208+00:00",
+      "over_odds": -194,
+      "under_odds": 113,
+      "observed_at": "2026-12-07T09:16:23.867055+00:00",
       "source": "https://clob.polymarket.com",
-      "liquidity_usd": 12.0,
+      "liquidity_usd": 46.53,
       "over_token_id": "887075079374504638273720139197722318105778046134737879796040780829041885184",
       "under_token_id": "887075079374504638273720139197722318105778046134737879796040780829041885185",
-      "over_ask_price": 0.67,
-      "under_ask_price": 0.96,
-      "over_ask_depth_usd": 1005.0,
-      "under_ask_depth_usd": 12.0,
+      "over_ask_price": 0.66,
+      "under_ask_price": 0.47,
+      "over_ask_depth_usd": 848.1,
+      "under_ask_depth_usd": 46.53,
       "event_title": "Cowboys vs. Seahawks - Player Props",
       "end_date": "2026-12-08T01:15:00Z",
       "evaluation": {
         "is_qualified": true,
         "status": "OBSERVED",
         "best_side": "OVER",
-        "prob_edge": 0.1401,
-        "break_even_adv": 0.1401,
-        "expected_return": 0.2091,
+        "prob_edge": 0.1501,
+        "break_even_adv": 0.1502,
+        "expected_return": 0.2277,
         "actionable_stake": 0.0,
         "catalyst": "none",
         "injury_context": "",
@@ -45,7 +45,7 @@
       },
       "verification_engine": "verification.v1",
       "verification_status": "OBSERVED",
-      "verification_receipt_id": "pmr_163a52451989718b",
+      "verification_receipt_id": "pmr_f81558a8a9d9fb36",
       "verification_clauses": [
         {
           "clause_id": "V1_receipt",
@@ -72,88 +72,15 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-07T09:01:25.415886+00:00",
-      "quoted_at": "2026-12-07T09:01:25.423208+00:00"
+      "verification_checked_at": "2026-12-07T09:16:23.852200+00:00",
+      "quoted_at": "2026-12-07T09:16:23.867055+00:00"
     },
     {
-      "quote_id": "pm_947e3c4a7f7b1150",
-      "provider_quote_id": "7550000",
-      "receipt_id": "pm_947e3c4a7f7b1150",
-      "source_url": "https://polymarket.com/market/nfl-dal-sea-2026-12-08-recyd-aj-barner-29pt5",
-      "content_hash": "947e3c4a7f7b1150357c4590fafff79346e3dff93268fffe692068108b718fff",
-      "book": "Polymarket",
-      "player_id": "00-0039793",
-      "player_name": "AJ Barner",
-      "team": "SEA",
-      "opponent": "DAL",
-      "game_id": "2026_13_DAL_SEA",
-      "position": "TE",
-      "market": "receiving_yards",
-      "line": 29.5,
-      "fair_line": 25.0,
-      "over_odds": 117,
-      "under_odds": -178,
-      "observed_at": "2026-12-07T09:01:25.423209+00:00",
-      "source": "https://clob.polymarket.com",
-      "liquidity_usd": 39.04,
-      "over_token_id": "830873131429405736851245041485496080482841942414781179154450103973139447808",
-      "under_token_id": "830873131429405736851245041485496080482841942414781179154450103973139447809",
-      "over_ask_price": 0.46,
-      "under_ask_price": 0.64,
-      "over_ask_depth_usd": 294.86,
-      "under_ask_depth_usd": 39.04,
-      "event_title": "Cowboys vs. Seahawks - Player Props",
-      "end_date": "2026-12-08T01:15:00Z",
-      "evaluation": {
-        "is_qualified": true,
-        "status": "OBSERVED",
-        "best_side": "OVER",
-        "prob_edge": 0.0609,
-        "break_even_adv": 0.0601,
-        "expected_return": 0.1303,
-        "actionable_stake": 0.0,
-        "catalyst": "none",
-        "injury_context": "",
-        "method": "normal-approximation (see viewer line simulator)"
-      },
-      "verification_engine": "verification.v1",
-      "verification_status": "OBSERVED",
-      "verification_receipt_id": "pmr_d3c59548626dd43c",
-      "verification_clauses": [
-        {
-          "clause_id": "V1_receipt",
-          "description": "receipt log match for (market, book, payload hash)",
-          "operator": "==",
-          "actual": "receipt_found",
-          "threshold": "receipt_found",
-          "passed": true
-        },
-        {
-          "clause_id": "V2_staleness",
-          "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
-          "operator": "<=",
-          "actual": 0.005,
-          "threshold": 90.0,
-          "passed": true
-        },
-        {
-          "clause_id": "V3_conflict",
-          "description": "sharp-book no-vig divergence (percentage points); None = uncheckable (fewer sharp quotes than min_sharp_books)",
-          "operator": "<=",
-          "actual": null,
-          "threshold": 5.0,
-          "passed": false
-        }
-      ],
-      "verification_checked_at": "2026-12-07T09:01:25.415886+00:00",
-      "quoted_at": "2026-12-07T09:01:25.423209+00:00"
-    },
-    {
-      "quote_id": "pm_de9924afc6f01ca0",
-      "provider_quote_id": "7550005",
-      "receipt_id": "pm_de9924afc6f01ca0",
-      "source_url": "https://polymarket.com/market/nfl-dal-sea-2026-12-08-recyd-ceedee-lamb-39pt5",
-      "content_hash": "de9924afc6f01ca0eec9eccbcf503d4cea806f906c9fbf9a9b1807dea4fe1738",
+      "quote_id": "pm_88bfedaa6c526a42",
+      "provider_quote_id": "7550006",
+      "receipt_id": "pm_88bfedaa6c526a42",
+      "source_url": "https://polymarket.com/market/nfl-dal-sea-2026-12-08-recyd-ceedee-lamb-49pt5",
+      "content_hash": "88bfedaa6c526a4277a302cf49b4c3e27d9d9bbecad8f57c3a41b85f97437774",
       "book": "Polymarket",
       "player_id": "00-0036358",
       "player_name": "CeeDee Lamb",
@@ -162,28 +89,28 @@
       "game_id": "2026_13_DAL_SEA",
       "position": "WR",
       "market": "receiving_yards",
-      "line": 39.5,
+      "line": 49.5,
       "fair_line": 82.5,
-      "over_odds": -809,
-      "under_odds": 285,
-      "observed_at": "2026-12-07T09:01:25.423210+00:00",
+      "over_odds": -488,
+      "under_odds": 212,
+      "observed_at": "2026-12-07T09:16:23.867056+00:00",
       "source": "https://clob.polymarket.com",
-      "liquidity_usd": 35.1,
-      "over_token_id": "865854211755421200443425094855937892226573315457984111837093578294035480576",
-      "under_token_id": "865854211755421200443425094855937892226573315457984111837093578294035480577",
-      "over_ask_price": 0.89,
-      "under_ask_price": 0.26,
-      "over_ask_depth_usd": 175.33,
-      "under_ask_depth_usd": 35.1,
+      "liquidity_usd": 42.88,
+      "over_token_id": "566199770323613840608853060276123795494585601467791743674751343807149637632",
+      "under_token_id": "566199770323613840608853060276123795494585601467791743674751343807149637633",
+      "over_ask_price": 0.83,
+      "under_ask_price": 0.32,
+      "over_ask_depth_usd": 849.17,
+      "under_ask_depth_usd": 42.88,
       "event_title": "Cowboys vs. Seahawks - Player Props",
       "end_date": "2026-12-08T01:15:00Z",
       "evaluation": {
-        "is_qualified": false,
+        "is_qualified": true,
         "status": "OBSERVED",
         "best_side": "OVER",
-        "prob_edge": 0.0454,
-        "break_even_adv": 0.0454,
-        "expected_return": 0.051,
+        "prob_edge": 0.0587,
+        "break_even_adv": 0.0588,
+        "expected_return": 0.0708,
         "actionable_stake": 0.0,
         "catalyst": "none",
         "injury_context": "",
@@ -191,7 +118,7 @@
       },
       "verification_engine": "verification.v1",
       "verification_status": "OBSERVED",
-      "verification_receipt_id": "pmr_e4df176d3e1d6415",
+      "verification_receipt_id": "pmr_8a461c9568776db9",
       "verification_clauses": [
         {
           "clause_id": "V1_receipt",
@@ -218,8 +145,8 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-07T09:01:25.415886+00:00",
-      "quoted_at": "2026-12-07T09:01:25.423210+00:00"
+      "verification_checked_at": "2026-12-07T09:16:23.852200+00:00",
+      "quoted_at": "2026-12-07T09:16:23.867056+00:00"
     },
     {
       "quote_id": "pm_f4c9282a090e9176",
@@ -239,7 +166,7 @@
       "fair_line": 82.5,
       "over_odds": -300,
       "under_odds": 163,
-      "observed_at": "2026-12-07T09:01:25.423211+00:00",
+      "observed_at": "2026-12-07T09:16:23.867057+00:00",
       "source": "https://clob.polymarket.com",
       "liquidity_usd": 5.32,
       "over_token_id": "883534507979207857382493255193730715448520229308150812910166218559214059520",
@@ -291,8 +218,8 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-07T09:01:25.415886+00:00",
-      "quoted_at": "2026-12-07T09:01:25.423211+00:00"
+      "verification_checked_at": "2026-12-07T09:16:23.852200+00:00",
+      "quoted_at": "2026-12-07T09:16:23.867057+00:00"
     },
     {
       "quote_id": "pm_25803f9a76afec9b",
@@ -312,7 +239,7 @@
       "fair_line": 66.0,
       "over_odds": -300,
       "under_odds": 170,
-      "observed_at": "2026-12-07T09:01:25.423212+00:00",
+      "observed_at": "2026-12-07T09:16:23.867058+00:00",
       "source": "https://clob.polymarket.com",
       "liquidity_usd": 37.74,
       "over_token_id": "680241515831126341370769178655753571050874321079520812952403185770692608000",
@@ -364,15 +291,15 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-07T09:01:25.415886+00:00",
-      "quoted_at": "2026-12-07T09:01:25.423212+00:00"
+      "verification_checked_at": "2026-12-07T09:16:23.852200+00:00",
+      "quoted_at": "2026-12-07T09:16:23.867058+00:00"
     },
     {
-      "quote_id": "pm_69a216e2154b383f",
+      "quote_id": "pm_6e40a568db9dc277",
       "provider_quote_id": "7550025",
-      "receipt_id": "pm_69a216e2154b383f",
+      "receipt_id": "pm_6e40a568db9dc277",
       "source_url": "https://polymarket.com/market/nfl-dal-sea-2026-12-08-recyd-george-pickens-49pt5",
-      "content_hash": "69a216e2154b383fb1e3d5eae8a31db91edc1fed7354b0416d90015ae71d44b6",
+      "content_hash": "6e40a568db9dc2774585c1b896ba6c92f459b3365874fa8f29d599ec800947ce",
       "book": "Polymarket",
       "player_id": "00-0037247",
       "player_name": "George Pickens",
@@ -385,14 +312,14 @@
       "fair_line": 66.0,
       "over_odds": -203,
       "under_odds": 122,
-      "observed_at": "2026-12-07T09:01:25.423213+00:00",
+      "observed_at": "2026-12-07T09:16:23.867059+00:00",
       "source": "https://clob.polymarket.com",
       "liquidity_usd": 29.7,
       "over_token_id": "776995981642068968576626214254271342900917488783911590688377320099066937344",
       "under_token_id": "776995981642068968576626214254271342900917488783911590688377320099066937345",
       "over_ask_price": 0.67,
       "under_ask_price": 0.45,
-      "over_ask_depth_usd": 2755.04,
+      "over_ask_depth_usd": 2552.03,
       "under_ask_depth_usd": 29.7,
       "event_title": "Cowboys vs. Seahawks - Player Props",
       "end_date": "2026-12-08T01:15:00Z",
@@ -410,7 +337,7 @@
       },
       "verification_engine": "verification.v1",
       "verification_status": "OBSERVED",
-      "verification_receipt_id": "pmr_7d6048a3a212da9b",
+      "verification_receipt_id": "pmr_c1e6f7f1783b2310",
       "verification_clauses": [
         {
           "clause_id": "V1_receipt",
@@ -437,8 +364,8 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-07T09:01:25.415886+00:00",
-      "quoted_at": "2026-12-07T09:01:25.423213+00:00"
+      "verification_checked_at": "2026-12-07T09:16:23.852200+00:00",
+      "quoted_at": "2026-12-07T09:16:23.867059+00:00"
     },
     {
       "quote_id": "pm_81c2b44516fe23f8",
@@ -458,7 +385,7 @@
       "fair_line": 11.5,
       "over_odds": 355,
       "under_odds": -525,
-      "observed_at": "2026-12-07T09:01:25.423214+00:00",
+      "observed_at": "2026-12-07T09:16:23.867060+00:00",
       "source": "https://clob.polymarket.com",
       "liquidity_usd": 84.0,
       "over_token_id": "752025198981558155395761631177497175725190559033612396430610781440468582400",
@@ -510,15 +437,15 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-07T09:01:25.415886+00:00",
-      "quoted_at": "2026-12-07T09:01:25.423214+00:00"
+      "verification_checked_at": "2026-12-07T09:16:23.852200+00:00",
+      "quoted_at": "2026-12-07T09:16:23.867060+00:00"
     },
     {
-      "quote_id": "pm_d27ff1c15ef70549",
+      "quote_id": "pm_e83d6066381b77da",
       "provider_quote_id": "7550036",
-      "receipt_id": "pm_d27ff1c15ef70549",
+      "receipt_id": "pm_e83d6066381b77da",
       "source_url": "https://polymarket.com/market/nfl-dal-sea-2026-12-08-recyd-jaxon-smith-njigba-69pt5",
-      "content_hash": "d27ff1c15ef705497cdd40fa415a64a279fc0e1207ad5f82f694056c89cd6467",
+      "content_hash": "e83d6066381b77dafcf81b8d5289f8e8963da5ec50af512ec74da58d8cac5c1a",
       "book": "Polymarket",
       "player_id": "00-0038543",
       "player_name": "Jaxon Smith-Njigba",
@@ -531,14 +458,14 @@
       "fair_line": 93.5,
       "over_odds": -525,
       "under_odds": 233,
-      "observed_at": "2026-12-07T09:01:25.423215+00:00",
+      "observed_at": "2026-12-07T09:16:23.867061+00:00",
       "source": "https://clob.polymarket.com",
       "liquidity_usd": 42.6,
       "over_token_id": "477241180227229197021419701449228213209970788739669288945931838201270370304",
       "under_token_id": "477241180227229197021419701449228213209970788739669288945931838201270370305",
       "over_ask_price": 0.84,
       "under_ask_price": 0.3,
-      "over_ask_depth_usd": 98.28,
+      "over_ask_depth_usd": 117.84,
       "under_ask_depth_usd": 42.6,
       "event_title": "Cowboys vs. Seahawks - Player Props",
       "end_date": "2026-12-08T01:15:00Z",
@@ -556,7 +483,7 @@
       },
       "verification_engine": "verification.v1",
       "verification_status": "OBSERVED",
-      "verification_receipt_id": "pmr_f099826c82519c57",
+      "verification_receipt_id": "pmr_bd7be98287e8e00b",
       "verification_clauses": [
         {
           "clause_id": "V1_receipt",
@@ -583,15 +510,15 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-07T09:01:25.415886+00:00",
-      "quoted_at": "2026-12-07T09:01:25.423215+00:00"
+      "verification_checked_at": "2026-12-07T09:16:23.852200+00:00",
+      "quoted_at": "2026-12-07T09:16:23.867061+00:00"
     },
     {
-      "quote_id": "pm_d2342938d9c00f0d",
+      "quote_id": "pm_424dbac868e13366",
       "provider_quote_id": "7550037",
-      "receipt_id": "pm_d2342938d9c00f0d",
+      "receipt_id": "pm_424dbac868e13366",
       "source_url": "https://polymarket.com/market/nfl-dal-sea-2026-12-08-recyd-jaxon-smith-njigba-79pt5",
-      "content_hash": "d2342938d9c00f0dfca435994c81ea9c8bd82d8b2e091f252af293889e9c5698",
+      "content_hash": "424dbac868e133663ad30e4d7216795de6bde301dd0bfc92cffa5d44eeb55f5c",
       "book": "Polymarket",
       "player_id": "00-0038543",
       "player_name": "Jaxon Smith-Njigba",
@@ -603,16 +530,16 @@
       "line": 79.5,
       "fair_line": 93.5,
       "over_odds": -355,
-      "under_odds": 186,
-      "observed_at": "2026-12-07T09:01:25.423216+00:00",
+      "under_odds": 178,
+      "observed_at": "2026-12-07T09:16:23.867062+00:00",
       "source": "https://clob.polymarket.com",
-      "liquidity_usd": 38.85,
+      "liquidity_usd": 38.88,
       "over_token_id": "488496658101824604027476390013403789081048614259836135178018212135483473920",
       "under_token_id": "488496658101824604027476390013403789081048614259836135178018212135483473921",
       "over_ask_price": 0.78,
-      "under_ask_price": 0.35,
+      "under_ask_price": 0.36,
       "over_ask_depth_usd": 68.64,
-      "under_ask_depth_usd": 38.85,
+      "under_ask_depth_usd": 38.88,
       "event_title": "Cowboys vs. Seahawks - Player Props",
       "end_date": "2026-12-08T01:15:00Z",
       "evaluation": {
@@ -620,8 +547,8 @@
         "status": "OBSERVED",
         "best_side": "UNDER",
         "prob_edge": -0.0537,
-        "break_even_adv": -0.076,
-        "expected_return": -0.2173,
+        "break_even_adv": -0.0861,
+        "expected_return": -0.2392,
         "actionable_stake": 0.0,
         "catalyst": "none",
         "injury_context": "",
@@ -629,7 +556,7 @@
       },
       "verification_engine": "verification.v1",
       "verification_status": "OBSERVED",
-      "verification_receipt_id": "pmr_9b088e4c8bc1a3ea",
+      "verification_receipt_id": "pmr_45b7ed241ad620a6",
       "verification_clauses": [
         {
           "clause_id": "V1_receipt",
@@ -656,15 +583,15 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-07T09:01:25.415886+00:00",
-      "quoted_at": "2026-12-07T09:01:25.423216+00:00"
+      "verification_checked_at": "2026-12-07T09:16:23.852200+00:00",
+      "quoted_at": "2026-12-07T09:16:23.867062+00:00"
     },
     {
-      "quote_id": "pm_e16ad1ee41e92c1b",
+      "quote_id": "pm_dbf301e33c6abc0c",
       "provider_quote_id": "7550040",
-      "receipt_id": "pm_e16ad1ee41e92c1b",
+      "receipt_id": "pm_dbf301e33c6abc0c",
       "source_url": "https://polymarket.com/market/nfl-dal-sea-2026-12-08-recyd-jaxon-smith-njigba-109pt5",
-      "content_hash": "e16ad1ee41e92c1b469d1cd737a10c69a8717775f35812d26e3911edcf150b10",
+      "content_hash": "dbf301e33c6abc0ca17dee32635ce73084e861be41d9028585c56ac7ad4ed8a5",
       "book": "Polymarket",
       "player_id": "00-0038543",
       "player_name": "Jaxon Smith-Njigba",
@@ -675,16 +602,16 @@
       "market": "receiving_yards",
       "line": 109.5,
       "fair_line": 93.5,
-      "over_odds": -133,
+      "over_odds": -127,
       "under_odds": 117,
-      "observed_at": "2026-12-07T09:01:25.423217+00:00",
+      "observed_at": "2026-12-07T09:16:23.867063+00:00",
       "source": "https://clob.polymarket.com",
-      "liquidity_usd": 2.85,
+      "liquidity_usd": 2.8,
       "over_token_id": "563814321309169849514603668058523302468264275711272662828972349168445030400",
       "under_token_id": "563814321309169849514603668058523302468264275711272662828972349168445030401",
-      "over_ask_price": 0.57,
+      "over_ask_price": 0.56,
       "under_ask_price": 0.46,
-      "over_ask_depth_usd": 2.85,
+      "over_ask_depth_usd": 2.8,
       "under_ask_depth_usd": 46.0,
       "event_title": "Cowboys vs. Seahawks - Player Props",
       "end_date": "2026-12-08T01:15:00Z",
@@ -692,7 +619,7 @@
         "is_qualified": true,
         "status": "OBSERVED",
         "best_side": "UNDER",
-        "prob_edge": -0.1453,
+        "prob_edge": -0.1353,
         "break_even_adv": 0.1145,
         "expected_return": 0.2485,
         "actionable_stake": 0.0,
@@ -702,7 +629,7 @@
       },
       "verification_engine": "verification.v1",
       "verification_status": "OBSERVED",
-      "verification_receipt_id": "pmr_c819267a28272851",
+      "verification_receipt_id": "pmr_bb9224a51500ae1f",
       "verification_clauses": [
         {
           "clause_id": "V1_receipt",
@@ -729,8 +656,8 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-07T09:01:25.415886+00:00",
-      "quoted_at": "2026-12-07T09:01:25.423217+00:00"
+      "verification_checked_at": "2026-12-07T09:16:23.852200+00:00",
+      "quoted_at": "2026-12-07T09:16:23.867063+00:00"
     },
     {
       "quote_id": "pm_40ccc950db38c17e",
@@ -750,7 +677,7 @@
       "fair_line": 19.5,
       "over_odds": -194,
       "under_odds": -122,
-      "observed_at": "2026-12-07T09:01:25.423218+00:00",
+      "observed_at": "2026-12-07T09:16:23.867064+00:00",
       "source": "https://clob.polymarket.com",
       "liquidity_usd": 49.5,
       "over_token_id": "692698303876167655550182765357688922197833859144978842915211963989734981632",
@@ -802,8 +729,8 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-07T09:01:25.415886+00:00",
-      "quoted_at": "2026-12-07T09:01:25.423218+00:00"
+      "verification_checked_at": "2026-12-07T09:16:23.852200+00:00",
+      "quoted_at": "2026-12-07T09:16:23.867064+00:00"
     },
     {
       "quote_id": "pm_c8add46523a8f344",
@@ -823,7 +750,7 @@
       "fair_line": 19.5,
       "over_odds": -133,
       "under_odds": -113,
-      "observed_at": "2026-12-07T09:01:25.423219+00:00",
+      "observed_at": "2026-12-07T09:16:23.867065+00:00",
       "source": "https://clob.polymarket.com",
       "liquidity_usd": 2.85,
       "over_token_id": "728326370542017760679929053773520775670626672074550877776119056982949756928",
@@ -875,8 +802,8 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-07T09:01:25.415886+00:00",
-      "quoted_at": "2026-12-07T09:01:25.423219+00:00"
+      "verification_checked_at": "2026-12-07T09:16:23.852200+00:00",
+      "quoted_at": "2026-12-07T09:16:23.867065+00:00"
     },
     {
       "quote_id": "pm_4e35151056ad4115",
@@ -896,7 +823,7 @@
       "fair_line": 19.5,
       "over_odds": -100,
       "under_odds": -138,
-      "observed_at": "2026-12-07T09:01:25.423220+00:00",
+      "observed_at": "2026-12-07T09:16:23.867066+00:00",
       "source": "https://clob.polymarket.com",
       "liquidity_usd": 58.0,
       "over_token_id": "533159258606667583263236789618845315561247064446071767340702366678512566272",
@@ -948,8 +875,8 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-07T09:01:25.415886+00:00",
-      "quoted_at": "2026-12-07T09:01:25.423220+00:00"
+      "verification_checked_at": "2026-12-07T09:16:23.852200+00:00",
+      "quoted_at": "2026-12-07T09:16:23.867066+00:00"
     },
     {
       "quote_id": "pm_292ab17949cb7993",
@@ -969,7 +896,7 @@
       "fair_line": 19.5,
       "over_odds": 138,
       "under_odds": -213,
-      "observed_at": "2026-12-07T09:01:25.423221+00:00",
+      "observed_at": "2026-12-07T09:16:23.867067+00:00",
       "source": "https://clob.polymarket.com",
       "liquidity_usd": 46.24,
       "over_token_id": "646257914492482792191533044500299916164380470213898531467363829993558769664",
@@ -1021,8 +948,8 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-07T09:01:25.415886+00:00",
-      "quoted_at": "2026-12-07T09:01:25.423221+00:00"
+      "verification_checked_at": "2026-12-07T09:16:23.852200+00:00",
+      "quoted_at": "2026-12-07T09:16:23.867067+00:00"
     },
     {
       "quote_id": "pm_7844e3f0dd38f2af",
@@ -1042,7 +969,7 @@
       "fair_line": 20.5,
       "over_odds": -170,
       "under_odds": 104,
-      "observed_at": "2026-12-07T09:01:25.423222+00:00",
+      "observed_at": "2026-12-07T09:16:23.867068+00:00",
       "source": "https://clob.polymarket.com",
       "liquidity_usd": 34.79,
       "over_token_id": "531437892842568078123989088874527690207594062752945734605320482491539128320",
@@ -1094,15 +1021,15 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-07T09:01:25.415886+00:00",
-      "quoted_at": "2026-12-07T09:01:25.423222+00:00"
+      "verification_checked_at": "2026-12-07T09:16:23.852200+00:00",
+      "quoted_at": "2026-12-07T09:16:23.867068+00:00"
     },
     {
-      "quote_id": "pm_4f3565e19c67fd96",
-      "provider_quote_id": "7550055",
-      "receipt_id": "pm_4f3565e19c67fd96",
-      "source_url": "https://polymarket.com/market/nfl-dal-sea-2026-12-08-recyd-ryan-flournoy-24pt5",
-      "content_hash": "4f3565e19c67fd96362890c7c220e4e5585ef755f7bc33fae6a34eb85b267dc3",
+      "quote_id": "pm_1f7c98d7eb7405fe",
+      "provider_quote_id": "7550056",
+      "receipt_id": "pm_1f7c98d7eb7405fe",
+      "source_url": "https://polymarket.com/market/nfl-dal-sea-2026-12-08-recyd-ryan-flournoy-29pt5",
+      "content_hash": "1f7c98d7eb7405fea7fe9b3b46feb77bcc8f1c1ef7a420437f4aedabfa822197",
       "book": "Polymarket",
       "player_id": "00-0039410",
       "player_name": "Ryan Flournoy",
@@ -1111,28 +1038,28 @@
       "game_id": "2026_13_DAL_SEA",
       "position": "WR",
       "market": "receiving_yards",
-      "line": 24.5,
+      "line": 29.5,
       "fair_line": 20.5,
-      "over_odds": -113,
-      "under_odds": -138,
-      "observed_at": "2026-12-07T09:01:25.423223+00:00",
+      "over_odds": 117,
+      "under_odds": -170,
+      "observed_at": "2026-12-07T09:16:23.867069+00:00",
       "source": "https://clob.polymarket.com",
-      "liquidity_usd": 2.65,
-      "over_token_id": "532244619123371899466317636552244582974376915944213857517035660080391913472",
-      "under_token_id": "532244619123371899466317636552244582974376915944213857517035660080391913473",
-      "over_ask_price": 0.53,
-      "under_ask_price": 0.58,
-      "over_ask_depth_usd": 2.65,
-      "under_ask_depth_usd": 46.4,
+      "liquidity_usd": 15.75,
+      "over_token_id": "857819580729217810716428052356066218854707656766841610040539532878071988224",
+      "under_token_id": "857819580729217810716428052356066218854707656766841610040539532878071988225",
+      "over_ask_price": 0.46,
+      "under_ask_price": 0.63,
+      "over_ask_depth_usd": 161.92,
+      "under_ask_depth_usd": 15.75,
       "event_title": "Cowboys vs. Seahawks - Player Props",
       "end_date": "2026-12-08T01:15:00Z",
       "evaluation": {
-        "is_qualified": false,
+        "is_qualified": true,
         "status": "OBSERVED",
-        "best_side": "OVER",
-        "prob_edge": 0.0128,
-        "break_even_adv": 0.0123,
-        "expected_return": 0.0232,
+        "best_side": "UNDER",
+        "prob_edge": -0.1098,
+        "break_even_adv": 0.0202,
+        "expected_return": 0.032,
         "actionable_stake": 0.0,
         "catalyst": "none",
         "injury_context": "",
@@ -1140,7 +1067,7 @@
       },
       "verification_engine": "verification.v1",
       "verification_status": "OBSERVED",
-      "verification_receipt_id": "pmr_43edfdc96987f368",
+      "verification_receipt_id": "pmr_e6fe40da754d8df7",
       "verification_clauses": [
         {
           "clause_id": "V1_receipt",
@@ -1167,8 +1094,8 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-07T09:01:25.415886+00:00",
-      "quoted_at": "2026-12-07T09:01:25.423223+00:00"
+      "verification_checked_at": "2026-12-07T09:16:23.852200+00:00",
+      "quoted_at": "2026-12-07T09:16:23.867069+00:00"
     },
     {
       "quote_id": "pm_25d23eaf7619807a",
@@ -1188,7 +1115,7 @@
       "fair_line": 1.5,
       "over_odds": -525,
       "under_odds": 212,
-      "observed_at": "2026-12-07T09:01:25.423224+00:00",
+      "observed_at": "2026-12-07T09:16:23.867070+00:00",
       "source": "https://clob.polymarket.com",
       "liquidity_usd": 6.72,
       "over_token_id": "849816891247712161486236226167600936267309600072567653586983801021764993024",
@@ -1240,15 +1167,15 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-07T09:01:25.415886+00:00",
-      "quoted_at": "2026-12-07T09:01:25.423224+00:00"
+      "verification_checked_at": "2026-12-07T09:16:23.852200+00:00",
+      "quoted_at": "2026-12-07T09:16:23.867070+00:00"
     },
     {
-      "quote_id": "pm_fa8c0459d2b1a057",
+      "quote_id": "pm_254e0a33eda49671",
       "provider_quote_id": "7593315",
-      "receipt_id": "pm_fa8c0459d2b1a057",
+      "receipt_id": "pm_254e0a33eda49671",
       "source_url": "https://polymarket.com/market/nfl-dal-sea-2026-12-08-recyd-tory-horton-9pt5",
-      "content_hash": "fa8c0459d2b1a057d4d516da3f4008f4698a389e14d25b335207c3a21286dbb2",
+      "content_hash": "254e0a33eda49671225db561eb8998511844d5004974eb277a96b6ec9f7614fe",
       "book": "Polymarket",
       "player_id": "00-0040648",
       "player_name": "Tory Horton",
@@ -1261,14 +1188,14 @@
       "fair_line": 18.5,
       "over_odds": 138,
       "under_odds": -223,
-      "observed_at": "2026-12-07T09:01:25.423225+00:00",
+      "observed_at": "2026-12-07T09:16:23.867071+00:00",
       "source": "https://clob.polymarket.com",
       "liquidity_usd": 45.54,
       "over_token_id": "659309141776448358955014764472012088742326692362989444347725201405156261888",
       "under_token_id": "659309141776448358955014764472012088742326692362989444347725201405156261889",
       "over_ask_price": 0.42,
       "under_ask_price": 0.69,
-      "over_ask_depth_usd": 78.35,
+      "over_ask_depth_usd": 469.37,
       "under_ask_depth_usd": 45.54,
       "event_title": "Cowboys vs. Seahawks - Player Props",
       "end_date": "2026-12-08T01:15:00Z",
@@ -1286,7 +1213,7 @@
       },
       "verification_engine": "verification.v1",
       "verification_status": "OBSERVED",
-      "verification_receipt_id": "pmr_1330fa04beb17646",
+      "verification_receipt_id": "pmr_628d7cb15bee5c79",
       "verification_clauses": [
         {
           "clause_id": "V1_receipt",
@@ -1313,8 +1240,8 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-07T09:01:25.415886+00:00",
-      "quoted_at": "2026-12-07T09:01:25.423225+00:00"
+      "verification_checked_at": "2026-12-07T09:16:23.852200+00:00",
+      "quoted_at": "2026-12-07T09:16:23.867071+00:00"
     },
     {
       "quote_id": "pm_6339e509ecfbe776",
@@ -1334,7 +1261,7 @@
       "fair_line": 1.5,
       "over_odds": -138,
       "under_odds": -122,
-      "observed_at": "2026-12-07T09:01:25.423226+00:00",
+      "observed_at": "2026-12-07T09:16:23.867072+00:00",
       "source": "https://clob.polymarket.com",
       "liquidity_usd": 48.4,
       "over_token_id": "872265466053728593075416817648515430688739213017313412894426443182440972288",
@@ -1386,15 +1313,15 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-07T09:01:25.415886+00:00",
-      "quoted_at": "2026-12-07T09:01:25.423226+00:00"
+      "verification_checked_at": "2026-12-07T09:16:23.852200+00:00",
+      "quoted_at": "2026-12-07T09:16:23.867072+00:00"
     },
     {
-      "quote_id": "pm_260a59c17a9676c4",
-      "provider_quote_id": "7620712",
-      "receipt_id": "pm_260a59c17a9676c4",
-      "source_url": "https://polymarket.com/market/nfl-dal-sea-2026-12-08-recyd-brevyn-spann-ford-14pt5",
-      "content_hash": "260a59c17a9676c442f41dfe9cf324051bf30cb1d47e63126a0be595cdf517cb",
+      "quote_id": "pm_84fbdc570d8e9c0c",
+      "provider_quote_id": "7620711",
+      "receipt_id": "pm_84fbdc570d8e9c0c",
+      "source_url": "https://polymarket.com/market/nfl-dal-sea-2026-12-08-recyd-brevyn-spann-ford-9pt5",
+      "content_hash": "84fbdc570d8e9c0c70fb4194bcb326462b6a7a0216c127b5d1cf48ad8a8613f4",
       "book": "Polymarket",
       "player_id": "00-0039530",
       "player_name": "Brevyn Spann-Ford",
@@ -1403,28 +1330,28 @@
       "game_id": "2026_13_DAL_SEA",
       "position": "TE",
       "market": "receiving_yards",
-      "line": 14.5,
+      "line": 9.5,
       "fair_line": 12.5,
-      "over_odds": 104,
-      "under_odds": -170,
-      "observed_at": "2026-12-07T09:01:25.423227+00:00",
+      "over_odds": -156,
+      "under_odds": -104,
+      "observed_at": "2026-12-07T09:16:23.867073+00:00",
       "source": "https://clob.polymarket.com",
-      "liquidity_usd": 47.25,
-      "over_token_id": "707201318368522598670659719548298487745901176569212810027915027337546039296",
-      "under_token_id": "707201318368522598670659719548298487745901176569212810027915027337546039297",
-      "over_ask_price": 0.49,
-      "under_ask_price": 0.63,
-      "over_ask_depth_usd": 376.32,
-      "under_ask_depth_usd": 47.25,
+      "liquidity_usd": 3.05,
+      "over_token_id": "545317397681497844503585633708549178047466677401307526703413181184678559744",
+      "under_token_id": "545317397681497844503585633708549178047466677401307526703413181184678559745",
+      "over_ask_price": 0.61,
+      "under_ask_price": 0.51,
+      "over_ask_depth_usd": 3.05,
+      "under_ask_depth_usd": 46.92,
       "event_title": "Cowboys vs. Seahawks - Player Props",
       "end_date": "2026-12-08T01:15:00Z",
       "evaluation": {
         "is_qualified": true,
         "status": "OBSERVED",
         "best_side": "OVER",
-        "prob_edge": 0.1503,
-        "break_even_adv": 0.1501,
-        "expected_return": 0.3063,
+        "prob_edge": 0.2478,
+        "break_even_adv": 0.2484,
+        "expected_return": 0.4077,
         "actionable_stake": 0.0,
         "catalyst": "none",
         "injury_context": "",
@@ -1432,7 +1359,7 @@
       },
       "verification_engine": "verification.v1",
       "verification_status": "OBSERVED",
-      "verification_receipt_id": "pmr_27ca075d4ff92493",
+      "verification_receipt_id": "pmr_af0d946a1054d62f",
       "verification_clauses": [
         {
           "clause_id": "V1_receipt",
@@ -1459,8 +1386,81 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-07T09:01:25.415886+00:00",
-      "quoted_at": "2026-12-07T09:01:25.423227+00:00"
+      "verification_checked_at": "2026-12-07T09:16:23.852200+00:00",
+      "quoted_at": "2026-12-07T09:16:23.867073+00:00"
+    },
+    {
+      "quote_id": "pm_c5fdb0cb5a116bfe",
+      "provider_quote_id": "7620712",
+      "receipt_id": "pm_c5fdb0cb5a116bfe",
+      "source_url": "https://polymarket.com/market/nfl-dal-sea-2026-12-08-recyd-brevyn-spann-ford-14pt5",
+      "content_hash": "c5fdb0cb5a116bfe6b0bbe1debab5e960f1f7095e239c29c94be75dba1067f0f",
+      "book": "Polymarket",
+      "player_id": "00-0039530",
+      "player_name": "Brevyn Spann-Ford",
+      "team": "DAL",
+      "opponent": "SEA",
+      "game_id": "2026_13_DAL_SEA",
+      "position": "TE",
+      "market": "receiving_yards",
+      "line": 14.5,
+      "fair_line": 12.5,
+      "over_odds": 104,
+      "under_odds": -163,
+      "observed_at": "2026-12-07T09:16:23.867074+00:00",
+      "source": "https://clob.polymarket.com",
+      "liquidity_usd": 45.26,
+      "over_token_id": "707201318368522598670659719548298487745901176569212810027915027337546039296",
+      "under_token_id": "707201318368522598670659719548298487745901176569212810027915027337546039297",
+      "over_ask_price": 0.49,
+      "under_ask_price": 0.62,
+      "over_ask_depth_usd": 315.07,
+      "under_ask_depth_usd": 45.26,
+      "event_title": "Cowboys vs. Seahawks - Player Props",
+      "end_date": "2026-12-08T01:15:00Z",
+      "evaluation": {
+        "is_qualified": true,
+        "status": "OBSERVED",
+        "best_side": "OVER",
+        "prob_edge": 0.1503,
+        "break_even_adv": 0.1501,
+        "expected_return": 0.3063,
+        "actionable_stake": 0.0,
+        "catalyst": "none",
+        "injury_context": "",
+        "method": "normal-approximation (see viewer line simulator)"
+      },
+      "verification_engine": "verification.v1",
+      "verification_status": "OBSERVED",
+      "verification_receipt_id": "pmr_03e045eddf11d08e",
+      "verification_clauses": [
+        {
+          "clause_id": "V1_receipt",
+          "description": "receipt log match for (market, book, payload hash)",
+          "operator": "==",
+          "actual": "receipt_found",
+          "threshold": "receipt_found",
+          "passed": true
+        },
+        {
+          "clause_id": "V2_staleness",
+          "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
+          "operator": "<=",
+          "actual": 0.005,
+          "threshold": 90.0,
+          "passed": true
+        },
+        {
+          "clause_id": "V3_conflict",
+          "description": "sharp-book no-vig divergence (percentage points); None = uncheckable (fewer sharp quotes than min_sharp_books)",
+          "operator": "<=",
+          "actual": null,
+          "threshold": 5.0,
+          "passed": false
+        }
+      ],
+      "verification_checked_at": "2026-12-07T09:16:23.852200+00:00",
+      "quoted_at": "2026-12-07T09:16:23.867074+00:00"
     }
   ],
   "total_quotes": 20,
@@ -1484,6 +1484,6 @@
     "Polymarket"
   ],
   "qualified_count": 0,
-  "polymarket_observed_at": "2026-12-07T09:01:25.423208+00:00",
+  "polymarket_observed_at": "2026-12-07T09:16:23.867055+00:00",
   "line_collisions_excluded_count": 0
 }
