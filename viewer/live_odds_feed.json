@@ -1,13 +1,13 @@
 {
   "feed_status": "LIVE_POLYMARKET_CLOB_RECEIPTED",
-  "updated_at": "2026-12-08T19:16:28.014389Z",
+  "updated_at": "2026-12-08T19:31:21.789348Z",
   "quotes": [
     {
-      "quote_id": "pm_358c2bfa3bd22dd7",
+      "quote_id": "pm_3278ac8d328cf744",
       "provider_quote_id": "7687304",
-      "receipt_id": "pm_358c2bfa3bd22dd7",
+      "receipt_id": "pm_3278ac8d328cf744",
       "source_url": "https://polymarket.com/market/nfl-kc-cin-2026-12-13-recyd-jamarr-chase-79pt5",
-      "content_hash": "358c2bfa3bd22dd788ef6c9b38c3a17f877e18abc6c8ca91170589a6de9af10d",
+      "content_hash": "3278ac8d328cf7441c16fcf637186c7ebbaff86ccb438b4db24e71e9077e386c",
       "book": "Polymarket",
       "player_id": "00-0036900",
       "player_name": "Ja'Marr Chase",
@@ -18,16 +18,16 @@
       "market": "receiving_yards",
       "line": 79.5,
       "fair_line": 69.0,
-      "over_odds": -144,
+      "over_odds": -150,
       "under_odds": -113,
-      "observed_at": "2026-12-08T19:16:28.014389+00:00",
+      "observed_at": "2026-12-08T19:31:21.789348+00:00",
       "source": "https://clob.polymarket.com",
-      "liquidity_usd": 2.95,
+      "liquidity_usd": 10.2,
       "over_token_id": "678224492317328442587007624167777769301291402335359750263667003636215447552",
       "under_token_id": "678224492317328442587007624167777769301291402335359750263667003636215447553",
-      "over_ask_price": 0.59,
+      "over_ask_price": 0.6,
       "under_ask_price": 0.53,
-      "over_ask_depth_usd": 2.95,
+      "over_ask_depth_usd": 10.2,
       "under_ask_depth_usd": 21.73,
       "event_title": "Chiefs vs. Bengals - Player Props",
       "end_date": "2026-12-13T18:00:00Z",
@@ -35,7 +35,7 @@
         "is_qualified": true,
         "status": "OBSERVED",
         "best_side": "UNDER",
-        "prob_edge": -0.1325,
+        "prob_edge": -0.1425,
         "break_even_adv": 0.012,
         "expected_return": 0.0226,
         "actionable_stake": 0.0,
@@ -45,7 +45,7 @@
       },
       "verification_engine": "verification.v1",
       "verification_status": "OBSERVED",
-      "verification_receipt_id": "pmr_ca07d2881d10ff10",
+      "verification_receipt_id": "pmr_11a7b0b7a36c9734",
       "verification_clauses": [
         {
           "clause_id": "V1_receipt",
@@ -59,7 +59,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.005,
+          "actual": 0.004,
           "threshold": 90.0,
           "passed": true
         },
@@ -72,8 +72,8 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-08T19:16:28.007741+00:00",
-      "quoted_at": "2026-12-08T19:16:28.014389+00:00"
+      "verification_checked_at": "2026-12-08T19:31:21.783842+00:00",
+      "quoted_at": "2026-12-08T19:31:21.789348+00:00"
     },
     {
       "quote_id": "pm_f618d451d369a9be",
@@ -93,7 +93,7 @@
       "fair_line": 69.0,
       "over_odds": -100,
       "under_odds": -163,
-      "observed_at": "2026-12-08T19:16:28.014390+00:00",
+      "observed_at": "2026-12-08T19:31:21.789349+00:00",
       "source": "https://clob.polymarket.com",
       "liquidity_usd": 11.0,
       "over_token_id": "837565591330359389435824992323870192061351040996751626186702204664700469248",
@@ -132,7 +132,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.005,
+          "actual": 0.004,
           "threshold": 90.0,
           "passed": true
         },
@@ -145,8 +145,8 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-08T19:16:28.007741+00:00",
-      "quoted_at": "2026-12-08T19:16:28.014390+00:00"
+      "verification_checked_at": "2026-12-08T19:31:21.783842+00:00",
+      "quoted_at": "2026-12-08T19:31:21.789349+00:00"
     },
     {
       "quote_id": "pm_477d69dd51873d83",
@@ -166,7 +166,7 @@
       "fair_line": 20.0,
       "over_odds": -133,
       "under_odds": -117,
-      "observed_at": "2026-12-08T19:16:28.014391+00:00",
+      "observed_at": "2026-12-08T19:31:21.789350+00:00",
       "source": "https://clob.polymarket.com",
       "liquidity_usd": 2.85,
       "over_token_id": "643467343652545785633876810343674774422455066097739541884948059279817965568",
@@ -205,7 +205,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.005,
+          "actual": 0.004,
           "threshold": 90.0,
           "passed": true
         },
@@ -218,15 +218,15 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-08T19:16:28.007741+00:00",
-      "quoted_at": "2026-12-08T19:16:28.014391+00:00"
+      "verification_checked_at": "2026-12-08T19:31:21.783842+00:00",
+      "quoted_at": "2026-12-08T19:31:21.789350+00:00"
     },
     {
-      "quote_id": "pm_974bf0ca0b3cf880",
+      "quote_id": "pm_38170d3a788992c1",
       "provider_quote_id": "7670802",
-      "receipt_id": "pm_974bf0ca0b3cf880",
+      "receipt_id": "pm_38170d3a788992c1",
       "source_url": "https://polymarket.com/market/nfl-min-ne-2026-12-11-recyd-eli-raridon-24pt5",
-      "content_hash": "974bf0ca0b3cf88054bdb66b72a1cc6724ae2fb480e213e660d8c84c4971f501",
+      "content_hash": "38170d3a788992c199ae8eeff5e02b3c4de92a3e08bf53ce2038825136f4e150",
       "book": "Polymarket",
       "player_id": "00-0041395",
       "player_name": "Eli Raridon",
@@ -237,26 +237,26 @@
       "market": "receiving_yards",
       "line": 24.5,
       "fair_line": 20.0,
-      "over_odds": 104,
+      "over_odds": 108,
       "under_odds": -170,
-      "observed_at": "2026-12-08T19:16:28.014392+00:00",
+      "observed_at": "2026-12-08T19:31:21.789351+00:00",
       "source": "https://clob.polymarket.com",
-      "liquidity_usd": 36.54,
+      "liquidity_usd": 2.4,
       "over_token_id": "673392466380737709841718975262026127405819683612398507074947276958783766528",
       "under_token_id": "673392466380737709841718975262026127405819683612398507074947276958783766529",
-      "over_ask_price": 0.49,
+      "over_ask_price": 0.48,
       "under_ask_price": 0.63,
-      "over_ask_depth_usd": 37.24,
+      "over_ask_depth_usd": 2.4,
       "under_ask_depth_usd": 36.54,
       "event_title": "Vikings vs. Patriots - Player Props",
       "end_date": "2026-12-11T01:15:00Z",
       "evaluation": {
-        "is_qualified": false,
+        "is_qualified": true,
         "status": "OBSERVED",
         "best_side": "OVER",
-        "prob_edge": 0.0435,
-        "break_even_adv": 0.0433,
-        "expected_return": 0.0883,
+        "prob_edge": 0.0535,
+        "break_even_adv": 0.0527,
+        "expected_return": 0.1097,
         "actionable_stake": 0.0,
         "catalyst": "none",
         "injury_context": "",
@@ -264,7 +264,7 @@
       },
       "verification_engine": "verification.v1",
       "verification_status": "OBSERVED",
-      "verification_receipt_id": "pmr_564e55c822e55272",
+      "verification_receipt_id": "pmr_c5413fb8b767e216",
       "verification_clauses": [
         {
           "clause_id": "V1_receipt",
@@ -278,7 +278,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.005,
+          "actual": 0.004,
           "threshold": 90.0,
           "passed": true
         },
@@ -291,15 +291,15 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-08T19:16:28.007741+00:00",
-      "quoted_at": "2026-12-08T19:16:28.014392+00:00"
+      "verification_checked_at": "2026-12-08T19:31:21.783842+00:00",
+      "quoted_at": "2026-12-08T19:31:21.789351+00:00"
     },
     {
-      "quote_id": "pm_849973dda2f80dc5",
+      "quote_id": "pm_decd786fd145bc65",
       "provider_quote_id": "7670808",
-      "receipt_id": "pm_849973dda2f80dc5",
+      "receipt_id": "pm_decd786fd145bc65",
       "source_url": "https://polymarket.com/market/nfl-min-ne-2026-12-11-recyd-hunter-henry-19pt5",
-      "content_hash": "849973dda2f80dc5b3c4e3f26791848c3a26b5fea0cc4ecf9be380a645aa0db0",
+      "content_hash": "decd786fd145bc655fcb3f79d553c973f278503f3b0959d1c3f2b42bc1ba0585",
       "book": "Polymarket",
       "player_id": "00-0033090",
       "player_name": "Hunter Henry",
@@ -310,16 +310,16 @@
       "market": "receiving_yards",
       "line": 19.5,
       "fair_line": 25.5,
-      "over_odds": -194,
+      "over_odds": -213,
       "under_odds": 127,
-      "observed_at": "2026-12-08T19:16:28.014393+00:00",
+      "observed_at": "2026-12-08T19:31:21.789352+00:00",
       "source": "https://clob.polymarket.com",
-      "liquidity_usd": 3.3,
+      "liquidity_usd": 40.8,
       "over_token_id": "724827839899864784793502099642465317464617733158616743310716555525957353472",
       "under_token_id": "724827839899864784793502099642465317464617733158616743310716555525957353473",
-      "over_ask_price": 0.66,
+      "over_ask_price": 0.68,
       "under_ask_price": 0.44,
-      "over_ask_depth_usd": 3.3,
+      "over_ask_depth_usd": 40.8,
       "under_ask_depth_usd": 48.84,
       "event_title": "Vikings vs. Patriots - Player Props",
       "end_date": "2026-12-11T01:15:00Z",
@@ -327,9 +327,9 @@
         "is_qualified": true,
         "status": "OBSERVED",
         "best_side": "OVER",
-        "prob_edge": 0.1648,
-        "break_even_adv": 0.1649,
-        "expected_return": 0.2499,
+        "prob_edge": 0.1448,
+        "break_even_adv": 0.1442,
+        "expected_return": 0.212,
         "actionable_stake": 0.0,
         "catalyst": "none",
         "injury_context": "",
@@ -337,7 +337,7 @@
       },
       "verification_engine": "verification.v1",
       "verification_status": "OBSERVED",
-      "verification_receipt_id": "pmr_ccdd536a63fd6408",
+      "verification_receipt_id": "pmr_90da143114986b9d",
       "verification_clauses": [
         {
           "clause_id": "V1_receipt",
@@ -351,7 +351,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.005,
+          "actual": 0.004,
           "threshold": 90.0,
           "passed": true
         },
@@ -364,15 +364,15 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-08T19:16:28.007741+00:00",
-      "quoted_at": "2026-12-08T19:16:28.014393+00:00"
+      "verification_checked_at": "2026-12-08T19:31:21.783842+00:00",
+      "quoted_at": "2026-12-08T19:31:21.789352+00:00"
     },
     {
-      "quote_id": "pm_5fa010f37e80af91",
+      "quote_id": "pm_08b296dc4e23a152",
       "provider_quote_id": "7670809",
-      "receipt_id": "pm_5fa010f37e80af91",
+      "receipt_id": "pm_08b296dc4e23a152",
       "source_url": "https://polymarket.com/market/nfl-min-ne-2026-12-11-recyd-hunter-henry-29pt5",
-      "content_hash": "5fa010f37e80af91d804ff890dade1b51209aa6155d98b6197f10fd883b2636e",
+      "content_hash": "08b296dc4e23a15220446a49132f235a3fe63da7577f73fc4f5da819f737ba43",
       "book": "Polymarket",
       "player_id": "00-0033090",
       "player_name": "Hunter Henry",
@@ -383,16 +383,16 @@
       "market": "receiving_yards",
       "line": 29.5,
       "fair_line": 25.5,
-      "over_odds": -100,
+      "over_odds": 104,
       "under_odds": -150,
-      "observed_at": "2026-12-08T19:16:28.014394+00:00",
+      "observed_at": "2026-12-08T19:31:21.789353+00:00",
       "source": "https://clob.polymarket.com",
-      "liquidity_usd": 36.0,
+      "liquidity_usd": 2.45,
       "over_token_id": "791374178330025323100228844678834488619922493126624984533949683793454432256",
       "under_token_id": "791374178330025323100228844678834488619922493126624984533949683793454432257",
-      "over_ask_price": 0.5,
+      "over_ask_price": 0.49,
       "under_ask_price": 0.6,
-      "over_ask_depth_usd": 50.0,
+      "over_ask_depth_usd": 2.45,
       "under_ask_depth_usd": 36.0,
       "event_title": "Vikings vs. Patriots - Player Props",
       "end_date": "2026-12-11T01:15:00Z",
@@ -400,9 +400,9 @@
         "is_qualified": false,
         "status": "OBSERVED",
         "best_side": "OVER",
-        "prob_edge": 0.032,
-        "break_even_adv": 0.032,
-        "expected_return": 0.064,
+        "prob_edge": 0.042,
+        "break_even_adv": 0.0418,
+        "expected_return": 0.0853,
         "actionable_stake": 0.0,
         "catalyst": "none",
         "injury_context": "",
@@ -410,7 +410,7 @@
       },
       "verification_engine": "verification.v1",
       "verification_status": "OBSERVED",
-      "verification_receipt_id": "pmr_1aab7d5b600d5ad2",
+      "verification_receipt_id": "pmr_04e7d15cfa3c2741",
       "verification_clauses": [
         {
           "clause_id": "V1_receipt",
@@ -424,7 +424,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.005,
+          "actual": 0.004,
           "threshold": 90.0,
           "passed": true
         },
@@ -437,15 +437,15 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-08T19:16:28.007741+00:00",
-      "quoted_at": "2026-12-08T19:16:28.014394+00:00"
+      "verification_checked_at": "2026-12-08T19:31:21.783842+00:00",
+      "quoted_at": "2026-12-08T19:31:21.789353+00:00"
     },
     {
-      "quote_id": "pm_b1bfc169f817aef7",
+      "quote_id": "pm_9d7e1333c8c61316",
       "provider_quote_id": "7670816",
-      "receipt_id": "pm_b1bfc169f817aef7",
+      "receipt_id": "pm_9d7e1333c8c61316",
       "source_url": "https://polymarket.com/market/nfl-min-ne-2026-12-11-recyd-justin-jefferson-59pt5",
-      "content_hash": "b1bfc169f817aef79b2e9f7b2c98af16c46378cd94d7f1f4d476867fbc12c320",
+      "content_hash": "9d7e1333c8c613167375c7e9464653786db71561c4a606c9bd8d5ec12e18cb53",
       "book": "Polymarket",
       "player_id": "00-0036322",
       "player_name": "Justin Jefferson",
@@ -456,26 +456,26 @@
       "market": "receiving_yards",
       "line": 59.5,
       "fair_line": 89.0,
-      "over_odds": -285,
-      "under_odds": 150,
-      "observed_at": "2026-12-08T19:16:28.014395+00:00",
+      "over_odds": -270,
+      "under_odds": 144,
+      "observed_at": "2026-12-08T19:31:21.789354+00:00",
       "source": "https://clob.polymarket.com",
-      "liquidity_usd": 19.24,
+      "liquidity_usd": 3.65,
       "over_token_id": "464561190100273249366952961553862041478855096099906495602887220978109120512",
       "under_token_id": "464561190100273249366952961553862041478855096099906495602887220978109120513",
-      "over_ask_price": 0.74,
-      "under_ask_price": 0.4,
-      "over_ask_depth_usd": 19.24,
-      "under_ask_depth_usd": 41.6,
+      "over_ask_price": 0.73,
+      "under_ask_price": 0.41,
+      "over_ask_depth_usd": 3.65,
+      "under_ask_depth_usd": 20.09,
       "event_title": "Vikings vs. Patriots - Player Props",
       "end_date": "2026-12-11T01:15:00Z",
       "evaluation": {
         "is_qualified": true,
         "status": "OBSERVED",
         "best_side": "OVER",
-        "prob_edge": 0.1129,
-        "break_even_adv": 0.1126,
-        "expected_return": 0.1521,
+        "prob_edge": 0.1229,
+        "break_even_adv": 0.1231,
+        "expected_return": 0.1687,
         "actionable_stake": 0.0,
         "catalyst": "none",
         "injury_context": "",
@@ -483,7 +483,7 @@
       },
       "verification_engine": "verification.v1",
       "verification_status": "OBSERVED",
-      "verification_receipt_id": "pmr_fb9edb5b62a9db78",
+      "verification_receipt_id": "pmr_70622f5b7733e974",
       "verification_clauses": [
         {
           "clause_id": "V1_receipt",
@@ -497,7 +497,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.005,
+          "actual": 0.004,
           "threshold": 90.0,
           "passed": true
         },
@@ -510,88 +510,15 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-08T19:16:28.007741+00:00",
-      "quoted_at": "2026-12-08T19:16:28.014395+00:00"
+      "verification_checked_at": "2026-12-08T19:31:21.783842+00:00",
+      "quoted_at": "2026-12-08T19:31:21.789354+00:00"
     },
     {
-      "quote_id": "pm_aedd9291cfd7f31b",
-      "provider_quote_id": "7670817",
-      "receipt_id": "pm_aedd9291cfd7f31b",
-      "source_url": "https://polymarket.com/market/nfl-min-ne-2026-12-11-recyd-justin-jefferson-69pt5",
-      "content_hash": "aedd9291cfd7f31bc653cafb1336ea585ddb8376f23b551cc3481e25afb9ac6d",
-      "book": "Polymarket",
-      "player_id": "00-0036322",
-      "player_name": "Justin Jefferson",
-      "team": "MIN",
-      "opponent": "CAR",
-      "game_id": "2026_13_CAR_MIN",
-      "position": "WR",
-      "market": "receiving_yards",
-      "line": 69.5,
-      "fair_line": 89.0,
-      "over_odds": -178,
-      "under_odds": 108,
-      "observed_at": "2026-12-08T19:16:28.014396+00:00",
-      "source": "https://clob.polymarket.com",
-      "liquidity_usd": 4.32,
-      "over_token_id": "805400359034833079768732866046588868705885636980681148416376340603195097088",
-      "under_token_id": "805400359034833079768732866046588868705885636980681148416376340603195097089",
-      "over_ask_price": 0.64,
-      "under_ask_price": 0.48,
-      "over_ask_depth_usd": 21.76,
-      "under_ask_depth_usd": 4.32,
-      "event_title": "Vikings vs. Patriots - Player Props",
-      "end_date": "2026-12-11T01:15:00Z",
-      "evaluation": {
-        "is_qualified": true,
-        "status": "OBSERVED",
-        "best_side": "OVER",
-        "prob_edge": 0.1386,
-        "break_even_adv": 0.1383,
-        "expected_return": 0.216,
-        "actionable_stake": 0.0,
-        "catalyst": "none",
-        "injury_context": "",
-        "method": "normal-approximation (see viewer line simulator)"
-      },
-      "verification_engine": "verification.v1",
-      "verification_status": "OBSERVED",
-      "verification_receipt_id": "pmr_370ed27f4794d790",
-      "verification_clauses": [
-        {
-          "clause_id": "V1_receipt",
-          "description": "receipt log match for (market, book, payload hash)",
-          "operator": "==",
-          "actual": "receipt_found",
-          "threshold": "receipt_found",
-          "passed": true
-        },
-        {
-          "clause_id": "V2_staleness",
-          "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
-          "operator": "<=",
-          "actual": 0.005,
-          "threshold": 90.0,
-          "passed": true
-        },
-        {
-          "clause_id": "V3_conflict",
-          "description": "sharp-book no-vig divergence (percentage points); None = uncheckable (fewer sharp quotes than min_sharp_books)",
-          "operator": "<=",
-          "actual": null,
-          "threshold": 5.0,
-          "passed": false
-        }
-      ],
-      "verification_checked_at": "2026-12-08T19:16:28.007741+00:00",
-      "quoted_at": "2026-12-08T19:16:28.014396+00:00"
-    },
-    {
-      "quote_id": "pm_09303de210341f9d",
+      "quote_id": "pm_0e3f1cecd4c550bd",
       "provider_quote_id": "7670849",
-      "receipt_id": "pm_09303de210341f9d",
+      "receipt_id": "pm_0e3f1cecd4c550bd",
       "source_url": "https://polymarket.com/market/nfl-min-ne-2026-12-11-recyd-tj-hockenson-39pt5",
-      "content_hash": "09303de210341f9dc10dcd5ac405e1cc920b1768d0806135e8bf17508e2f84ce",
+      "content_hash": "0e3f1cecd4c550bd1b5393ccec17a6c417b679f464fa2f2d84b9372b9877781d",
       "book": "Polymarket",
       "player_id": "00-0035229",
       "player_name": "T.J. Hockenson",
@@ -602,16 +529,16 @@
       "market": "receiving_yards",
       "line": 39.5,
       "fair_line": 37.0,
-      "over_odds": -150,
+      "over_odds": -156,
       "under_odds": -113,
-      "observed_at": "2026-12-08T19:16:28.014397+00:00",
+      "observed_at": "2026-12-08T19:31:21.789355+00:00",
       "source": "https://clob.polymarket.com",
-      "liquidity_usd": 3.0,
+      "liquidity_usd": 17.49,
       "over_token_id": "530673852215998031936943349464093346168694180547390764243371423255821811712",
       "under_token_id": "530673852215998031936943349464093346168694180547390764243371423255821811713",
-      "over_ask_price": 0.6,
+      "over_ask_price": 0.61,
       "under_ask_price": 0.53,
-      "over_ask_depth_usd": 3.0,
+      "over_ask_depth_usd": 21.35,
       "under_ask_depth_usd": 17.49,
       "event_title": "Vikings vs. Patriots - Player Props",
       "end_date": "2026-12-11T01:15:00Z",
@@ -619,7 +546,7 @@
         "is_qualified": false,
         "status": "OBSERVED",
         "best_side": "UNDER",
-        "prob_edge": -0.0283,
+        "prob_edge": -0.0383,
         "break_even_adv": -0.1022,
         "expected_return": -0.1926,
         "actionable_stake": 0.0,
@@ -629,7 +556,7 @@
       },
       "verification_engine": "verification.v1",
       "verification_status": "OBSERVED",
-      "verification_receipt_id": "pmr_1e54b9f824092367",
+      "verification_receipt_id": "pmr_8d3a53a705665a48",
       "verification_clauses": [
         {
           "clause_id": "V1_receipt",
@@ -643,7 +570,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.005,
+          "actual": 0.004,
           "threshold": 90.0,
           "passed": true
         },
@@ -656,15 +583,15 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-08T19:16:28.007741+00:00",
-      "quoted_at": "2026-12-08T19:16:28.014397+00:00"
+      "verification_checked_at": "2026-12-08T19:31:21.783842+00:00",
+      "quoted_at": "2026-12-08T19:31:21.789355+00:00"
     },
     {
-      "quote_id": "pm_d3b8391d48557b59",
+      "quote_id": "pm_97873f1d3dc09cc0",
       "provider_quote_id": "7670850",
-      "receipt_id": "pm_d3b8391d48557b59",
+      "receipt_id": "pm_97873f1d3dc09cc0",
       "source_url": "https://polymarket.com/market/nfl-min-ne-2026-12-11-recyd-tj-hockenson-49pt5",
-      "content_hash": "d3b8391d48557b590bca4043c6075903c27a603e4a79187fc909b3337ce3bbe5",
+      "content_hash": "97873f1d3dc09cc0e1fa96cda950bba70fda9a02f6082ac0dacc44e8a16f4b1e",
       "book": "Polymarket",
       "player_id": "00-0035229",
       "player_name": "T.J. Hockenson",
@@ -675,26 +602,26 @@
       "market": "receiving_yards",
       "line": 49.5,
       "fair_line": 37.0,
-      "over_odds": 108,
-      "under_odds": -170,
-      "observed_at": "2026-12-08T19:16:28.014398+00:00",
+      "over_odds": 104,
+      "under_odds": -163,
+      "observed_at": "2026-12-08T19:31:21.789356+00:00",
       "source": "https://clob.polymarket.com",
-      "liquidity_usd": 12.0,
+      "liquidity_usd": 12.25,
       "over_token_id": "664957952690456516064380351949176681208821694878438199071809425601858633728",
       "under_token_id": "664957952690456516064380351949176681208821694878438199071809425601858633729",
-      "over_ask_price": 0.48,
-      "under_ask_price": 0.63,
-      "over_ask_depth_usd": 12.0,
-      "under_ask_depth_usd": 23.94,
+      "over_ask_price": 0.49,
+      "under_ask_price": 0.62,
+      "over_ask_depth_usd": 12.25,
+      "under_ask_depth_usd": 24.18,
       "event_title": "Vikings vs. Patriots - Player Props",
       "end_date": "2026-12-11T01:15:00Z",
       "evaluation": {
         "is_qualified": true,
         "status": "OBSERVED",
         "best_side": "UNDER",
-        "prob_edge": -0.146,
-        "break_even_adv": 0.0364,
-        "expected_return": 0.0578,
+        "prob_edge": -0.156,
+        "break_even_adv": 0.0462,
+        "expected_return": 0.0746,
         "actionable_stake": 0.0,
         "catalyst": "none",
         "injury_context": "",
@@ -702,7 +629,7 @@
       },
       "verification_engine": "verification.v1",
       "verification_status": "OBSERVED",
-      "verification_receipt_id": "pmr_db65f4ea696e8d41",
+      "verification_receipt_id": "pmr_c520e4b263d60d17",
       "verification_clauses": [
         {
           "clause_id": "V1_receipt",
@@ -716,7 +643,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.005,
+          "actual": 0.004,
           "threshold": 90.0,
           "passed": true
         },
@@ -729,8 +656,8 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-08T19:16:28.007741+00:00",
-      "quoted_at": "2026-12-08T19:16:28.014398+00:00"
+      "verification_checked_at": "2026-12-08T19:31:21.783842+00:00",
+      "quoted_at": "2026-12-08T19:31:21.789356+00:00"
     },
     {
       "quote_id": "pm_540c48c70f68ef1f",
@@ -750,7 +677,7 @@
       "fair_line": 2.5,
       "over_odds": -245,
       "under_odds": 138,
-      "observed_at": "2026-12-08T19:16:28.014399+00:00",
+      "observed_at": "2026-12-08T19:31:21.789357+00:00",
       "source": "https://clob.polymarket.com",
       "liquidity_usd": 17.75,
       "over_token_id": "612571253368853492645818363008471553853278832179042892773105306298312818688",
@@ -789,7 +716,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.005,
+          "actual": 0.004,
           "threshold": 90.0,
           "passed": true
         },
@@ -802,15 +729,15 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-08T19:16:28.007741+00:00",
-      "quoted_at": "2026-12-08T19:16:28.014399+00:00"
+      "verification_checked_at": "2026-12-08T19:31:21.783842+00:00",
+      "quoted_at": "2026-12-08T19:31:21.789357+00:00"
     },
     {
-      "quote_id": "pm_d82a0e2dc85f629d",
+      "quote_id": "pm_f4e707f0046e7848",
       "provider_quote_id": "7670864",
-      "receipt_id": "pm_d82a0e2dc85f629d",
+      "receipt_id": "pm_f4e707f0046e7848",
       "source_url": "https://polymarket.com/market/nfl-min-ne-2026-12-11-rec-hunter-henry-1pt5",
-      "content_hash": "d82a0e2dc85f629d4d2916bb848e772d751b67f5d44d83a2df59a8c2f208ad0d",
+      "content_hash": "f4e707f0046e784895b1189bbdcfca098ed779ccd874742207b14bf786365433",
       "book": "Polymarket",
       "player_id": "00-0033090",
       "player_name": "Hunter Henry",
@@ -823,15 +750,15 @@
       "fair_line": 2.5,
       "over_odds": -614,
       "under_odds": 212,
-      "observed_at": "2026-12-08T19:16:28.014400+00:00",
+      "observed_at": "2026-12-08T19:31:21.789358+00:00",
       "source": "https://clob.polymarket.com",
-      "liquidity_usd": 1.92,
+      "liquidity_usd": 2.56,
       "over_token_id": "579625617425793447001202162269664260652643889923175441055790839315065470976",
       "under_token_id": "579625617425793447001202162269664260652643889923175441055790839315065470977",
       "over_ask_price": 0.86,
       "under_ask_price": 0.32,
       "over_ask_depth_usd": 61.06,
-      "under_ask_depth_usd": 1.92,
+      "under_ask_depth_usd": 2.56,
       "event_title": "Vikings vs. Patriots - Player Props",
       "end_date": "2026-12-11T01:15:00Z",
       "evaluation": {
@@ -848,7 +775,7 @@
       },
       "verification_engine": "verification.v1",
       "verification_status": "OBSERVED",
-      "verification_receipt_id": "pmr_ad5917e6e0422153",
+      "verification_receipt_id": "pmr_83c8a32ee1b14a99",
       "verification_clauses": [
         {
           "clause_id": "V1_receipt",
@@ -862,7 +789,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.005,
+          "actual": 0.004,
           "threshold": 90.0,
           "passed": true
         },
@@ -875,8 +802,8 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-08T19:16:28.007741+00:00",
-      "quoted_at": "2026-12-08T19:16:28.014400+00:00"
+      "verification_checked_at": "2026-12-08T19:31:21.783842+00:00",
+      "quoted_at": "2026-12-08T19:31:21.789358+00:00"
     },
     {
       "quote_id": "pm_ef98e1979b54e885",
@@ -896,7 +823,7 @@
       "fair_line": 3.5,
       "over_odds": -194,
       "under_odds": 113,
-      "observed_at": "2026-12-08T19:16:28.014401+00:00",
+      "observed_at": "2026-12-08T19:31:21.789359+00:00",
       "source": "https://clob.polymarket.com",
       "liquidity_usd": 11.88,
       "over_token_id": "657946082784893834964905385606978676316976590104060000974359107411011174400",
@@ -935,7 +862,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.005,
+          "actual": 0.004,
           "threshold": 90.0,
           "passed": true
         },
@@ -948,15 +875,15 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-08T19:16:28.007741+00:00",
-      "quoted_at": "2026-12-08T19:16:28.014401+00:00"
+      "verification_checked_at": "2026-12-08T19:31:21.783842+00:00",
+      "quoted_at": "2026-12-08T19:31:21.789359+00:00"
     },
     {
-      "quote_id": "pm_23644b8348abf60a",
+      "quote_id": "pm_f639dd0888ad580a",
       "provider_quote_id": "7670893",
-      "receipt_id": "pm_23644b8348abf60a",
+      "receipt_id": "pm_f639dd0888ad580a",
       "source_url": "https://polymarket.com/market/nfl-min-ne-2026-12-11-rec-tj-hockenson-4pt5",
-      "content_hash": "23644b8348abf60a7386a953ba390e922a6c85bf1a1049d9c39824b9cda377be",
+      "content_hash": "f639dd0888ad580aa780e408a1b4f7456aad195799e3f9847bad9a399e0a0191",
       "book": "Polymarket",
       "player_id": "00-0035229",
       "player_name": "T.J. Hockenson",
@@ -967,24 +894,24 @@
       "market": "receptions",
       "line": 4.5,
       "fair_line": 3.5,
-      "over_odds": -100,
+      "over_odds": 104,
       "under_odds": -156,
-      "observed_at": "2026-12-08T19:16:28.014402+00:00",
+      "observed_at": "2026-12-08T19:31:21.789360+00:00",
       "source": "https://clob.polymarket.com",
-      "liquidity_usd": 12.81,
+      "liquidity_usd": 2.45,
       "over_token_id": "704287019061127701307018886676990027056991172579363993971951087739415298048",
       "under_token_id": "704287019061127701307018886676990027056991172579363993971951087739415298049",
-      "over_ask_price": 0.5,
+      "over_ask_price": 0.49,
       "under_ask_price": 0.61,
-      "over_ask_depth_usd": 48.0,
-      "under_ask_depth_usd": 12.81,
+      "over_ask_depth_usd": 2.45,
+      "under_ask_depth_usd": 7.32,
       "event_title": "Vikings vs. Patriots - Player Props",
       "end_date": "2026-12-11T01:15:00Z",
       "evaluation": {
         "is_qualified": true,
         "status": "OBSERVED",
         "best_side": "UNDER",
-        "prob_edge": -0.0755,
+        "prob_edge": -0.0655,
         "break_even_adv": -0.0339,
         "expected_return": -0.0556,
         "actionable_stake": 0.0,
@@ -994,7 +921,7 @@
       },
       "verification_engine": "verification.v1",
       "verification_status": "OBSERVED",
-      "verification_receipt_id": "pmr_d454af25fb6c992a",
+      "verification_receipt_id": "pmr_61b55baa68993a16",
       "verification_clauses": [
         {
           "clause_id": "V1_receipt",
@@ -1008,7 +935,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.005,
+          "actual": 0.004,
           "threshold": 90.0,
           "passed": true
         },
@@ -1021,15 +948,15 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-08T19:16:28.007741+00:00",
-      "quoted_at": "2026-12-08T19:16:28.014402+00:00"
+      "verification_checked_at": "2026-12-08T19:31:21.783842+00:00",
+      "quoted_at": "2026-12-08T19:31:21.789360+00:00"
     }
   ],
-  "total_quotes": 14,
-  "polymarket_quotes_count": 14,
+  "total_quotes": 13,
+  "polymarket_quotes_count": 13,
   "verified_books_count": 0,
   "verified_quotes_count": 0,
-  "receipt_matched_quotes_count": 14,
+  "receipt_matched_quotes_count": 13,
   "slate": "2026-W13",
   "unverified_books": [
     "BetMGM",
@@ -1046,6 +973,6 @@
     "Polymarket"
   ],
   "qualified_count": 0,
-  "polymarket_observed_at": "2026-12-08T19:16:28.014389+00:00",
+  "polymarket_observed_at": "2026-12-08T19:31:21.789348+00:00",
   "line_collisions_excluded_count": 0
 }
