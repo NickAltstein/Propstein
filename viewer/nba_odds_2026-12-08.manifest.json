@@ -1,0 +1,20 @@
+{
+  "run_id": "run_5a60b4b5582e",
+  "commit_sha": "96e1d9ec9caabd9b46a3f2593b48f6b4ca7f0f76",
+  "data_cutoff_timestamp": "2026-12-08T06:53:56.835475Z",
+  "model_version": "ingestion-only",
+  "contracts_version": "quant.v1",
+  "generator": "validate_and_publish:LiveOddsFeed",
+  "schema_version": "propstein_contract_v1",
+  "schema_class": "LiveOddsFeed",
+  "source_feed": "kalshi_nba",
+  "timestamp": "2026-12-08T06:53:56.833646+00:00",
+  "status": "PASS_ATOMIC_PUBLISHED",
+  "target_file": "viewer/nba_odds_2026-12-08.json",
+  "rows_seen": 30,
+  "rows_valid": 30,
+  "rows_rejected": 0,
+  "quarantine_path": null,
+  "config_hash": "dfd1b9e06c70b476445de1287296cacd79bc099ac7d5e7129870cd64f374a6f7",
+  "sha256": "32dd70e538de24114145f0184a2a49bf6bab24eb119ef3b650792e6fbe72b63c"
+}
