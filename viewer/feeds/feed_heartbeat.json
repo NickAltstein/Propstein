@@ -2,30 +2,32 @@
   "schema_version": "feed-heartbeat.v1",
   "sports": {
     "nba": {
-      "last_success_at": "2026-12-07T13:07:53Z",
-      "last_success_quotes": 54,
+      "last_success_at": "2026-12-10T01:21:35Z",
+      "last_success_quotes": 115,
       "last_error": "empty/zero-event response: 0 Kalshi quotes",
-      "last_error_at": "2026-12-06T01:59:24Z",
-      "last_attempt_at": "2026-12-09T16:27:47Z",
+      "last_error_at": "2026-12-10T01:21:36Z",
+      "last_attempt_at": "2026-12-10T01:21:36Z",
       "schedule": {
-        "observed_at": "2026-12-09T16:27:47Z",
-        "state": "none",
-        "starts": []
+        "observed_at": "2026-12-10T01:21:36Z",
+        "state": "pending",
+        "starts": [
+          "2026-12-12T01:00:00Z"
+        ]
       }
     },
     "nfl": {
-      "last_success_at": "2026-12-10T01:01:27Z",
+      "last_success_at": "2026-12-10T01:21:51Z",
       "last_success_quotes": 92,
       "last_error": "Remote end closed connection without response",
       "last_error_at": "2026-12-04T15:01:19Z",
-      "last_attempt_at": "2026-12-10T01:01:27Z",
+      "last_attempt_at": "2026-12-10T01:21:51Z",
       "schedule": {
         "observed_at": null,
         "state": null,
         "starts": []
       },
       "slate_state": {
-        "observed_at": "2026-12-10T01:01:27Z",
+        "observed_at": "2026-12-10T01:21:51Z",
         "state_since": "2026-12-02T01:55:20Z",
         "state": "OK",
         "detail": "slate '2026_w13' has 450 priced row(s)",
@@ -39,13 +41,13 @@
       },
       "line_collisions_excluded": 0,
       "fetch_counters": {
-        "observed_at": "2026-12-10T01:01:27Z",
+        "observed_at": "2026-12-10T01:21:51Z",
         "events": 14,
         "matched": 92,
         "skipped_low_liquidity": 0,
         "skipped_off_slate": 216,
         "skipped_unparsed": 0,
-        "skipped_no_book": 704,
+        "skipped_no_book": 726,
         "unparsed_market_ids": [],
         "line_collisions_excluded": 0
       }
