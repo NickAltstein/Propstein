@@ -1,23 +1,23 @@
 {
   "schema_version": "feed-status.v1",
-  "generated_at": "2026-12-10T22:01:30Z",
+  "generated_at": "2026-12-11T06:31:30Z",
   "sports": {
     "nba": {
-      "level": "suppressed",
-      "fail_closed": false,
-      "show_edges": true,
+      "level": "critical",
+      "fail_closed": true,
+      "show_edges": false,
       "stale_since": "2026-12-07T13:07:53Z",
-      "age_hours": 80.89,
+      "age_hours": 89.39,
       "last_error": "empty/zero-event response: 0 Kalshi quotes",
       "quotes": 54,
-      "slate": "none"
+      "slate": "pending"
     },
     "nfl": {
-      "level": "ok",
+      "level": "degraded",
       "fail_closed": false,
       "show_edges": true,
       "stale_since": "2026-12-10T21:46:27Z",
-      "age_hours": 0.25,
+      "age_hours": 8.75,
       "last_error": "Remote end closed connection without response",
       "quotes": 215,
       "slate": "pending",
