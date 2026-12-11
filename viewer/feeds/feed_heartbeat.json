@@ -2,15 +2,17 @@
   "schema_version": "feed-heartbeat.v1",
   "sports": {
     "nba": {
-      "last_success_at": "2026-12-07T13:07:53Z",
-      "last_success_quotes": 54,
+      "last_success_at": "2026-12-11T19:22:56Z",
+      "last_success_quotes": 13,
       "last_error": "empty/zero-event response: 0 Kalshi quotes",
       "last_error_at": "2026-12-06T01:59:24Z",
-      "last_attempt_at": "2026-12-09T16:27:47Z",
+      "last_attempt_at": "2026-12-11T19:22:56Z",
       "schedule": {
-        "observed_at": "2026-12-09T16:27:47Z",
-        "state": "none",
-        "starts": []
+        "observed_at": "2026-12-11T19:22:56Z",
+        "state": "pending",
+        "starts": [
+          "2026-12-12T01:00:00Z"
+        ]
       }
     },
     "nfl": {
