@@ -1,7 +1,7 @@
 {
   "schema_version": "ufc-card.v1",
   "sport": "ufc",
-  "generated_at": "2026-12-06T14:02:59Z",
+  "generated_at": "2026-12-13T03:51:14Z",
   "event_id": "600061401",
   "event_name": "UFC 335: Oliveira vs. Lopes",
   "date": "2026-12-12",
@@ -16,25 +16,25 @@
       "start": "2026-12-12T22:00Z",
       "weight_class": "Flyweight",
       "sched_rounds": 3,
-      "result": null,
-      "end_round": null,
-      "went_distance": null,
+      "result": "win",
+      "end_round": 3,
+      "went_distance": true,
       "fighters": [
         {
           "id": "5310567",
           "name": "Roque Conceição",
-          "record": "12-3-0",
+          "record": "13-3-0",
           "flag": "https://a.espncdn.com/i/teamlogos/countries/500/bra.png",
-          "winner": false,
+          "winner": true,
           "age": 27,
-          "reach_in": 67.0,
+          "reach_in": 68.5,
           "stance": "Orthodox",
           "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/5310567.png"
         },
         {
           "id": "5399264",
           "name": "Nilson Rojas",
-          "record": "9-1-0",
+          "record": "9-2-0",
           "flag": "https://a.espncdn.com/i/teamlogos/countries/500/chi.png",
           "winner": false,
           "age": 27,
@@ -45,8 +45,8 @@
       ],
       "model": {
         "p": [
-          0.5785,
-          0.4215
+          0.5952,
+          0.4048
         ],
         "elo": [
           1501.5,
@@ -58,15 +58,15 @@
         ],
         "adjustments": [
           {
-            "reach": 16.0
+            "reach": 22.0
           },
           {
-            "reach": -16.0
+            "reach": -22.0
           }
         ],
         "fair_american": [
-          -137,
-          137
+          -147,
+          147
         ],
         "p_finish": 0.5496,
         "p_over_by_line": {
@@ -76,7 +76,152 @@
       },
       "market": null,
       "totals": [],
-      "status": "scheduled",
+      "status": "final",
+      "status_events": [],
+      "short_notice": false,
+      "void": false,
+      "edge": "NO EDGE"
+    },
+    {
+      "fight_id": "401938971",
+      "start": "2026-12-12T22:00Z",
+      "weight_class": "W Strawweight",
+      "sched_rounds": 3,
+      "result": "win",
+      "end_round": 3,
+      "went_distance": true,
+      "fighters": [
+        {
+          "id": "3115931",
+          "name": "Angela Hill",
+          "record": "20-16-0",
+          "flag": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+          "winner": true,
+          "age": 41,
+          "reach_in": 64.5,
+          "stance": "Orthodox",
+          "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/3115931.png"
+        },
+        {
+          "id": "5157674",
+          "name": "Shanelle Dyer",
+          "record": "8-2-0",
+          "flag": "https://a.espncdn.com/i/teamlogos/countries/500/eng.png",
+          "winner": false,
+          "age": 25,
+          "reach_in": 65.0,
+          "stance": "Orthodox",
+          "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/5157674.png"
+        }
+      ],
+      "model": {
+        "p": [
+          0.3404,
+          0.6596
+        ],
+        "elo": [
+          1520.0,
+          1523.0
+        ],
+        "fights": [
+          18,
+          3
+        ],
+        "adjustments": [
+          {
+            "reach": -2.0,
+            "age": -108.0
+          },
+          {
+            "reach": 2.0
+          }
+        ],
+        "fair_american": [
+          194,
+          -194
+        ],
+        "p_finish": 0.3462,
+        "p_over_by_line": {
+          "1.5": 0.7682,
+          "2.5": 0.6809
+        }
+      },
+      "market": null,
+      "totals": [],
+      "status": "final",
+      "status_events": [],
+      "short_notice": false,
+      "void": false,
+      "edge": "NO EDGE"
+    },
+    {
+      "fight_id": "401938970",
+      "start": "2026-12-12T22:00Z",
+      "weight_class": "Featherweight",
+      "sched_rounds": 3,
+      "result": "win",
+      "end_round": 3,
+      "went_distance": true,
+      "fighters": [
+        {
+          "id": "5212854",
+          "name": "Malcolm Wellmaker",
+          "record": "10-4-0",
+          "flag": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+          "winner": false,
+          "age": 32,
+          "reach_in": 71.5,
+          "stance": "Switch",
+          "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/5212854.png"
+        },
+        {
+          "id": "5145575",
+          "name": "John Yannis",
+          "record": "11-5-0",
+          "flag": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+          "winner": true,
+          "age": 32,
+          "reach_in": 70.5,
+          "stance": "Southpaw",
+          "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/5145575.png"
+        }
+      ],
+      "model": {
+        "p": [
+          0.5298,
+          0.4702
+        ],
+        "elo": [
+          1497.8,
+          1485.1
+        ],
+        "fights": [
+          6,
+          3
+        ],
+        "adjustments": [
+          {
+            "reach": 4.0,
+            "weight_class_up": -20.0
+          },
+          {
+            "reach": -4.0,
+            "weight_class_up": -20.0
+          }
+        ],
+        "fair_american": [
+          -113,
+          113
+        ],
+        "p_finish": 0.5516,
+        "p_over_by_line": {
+          "1.5": 0.6307,
+          "2.5": 0.4916
+        }
+      },
+      "market": null,
+      "totals": [],
+      "status": "final",
       "status_events": [],
       "short_notice": false,
       "void": false,
@@ -87,14 +232,14 @@
       "start": "2026-12-12T22:00Z",
       "weight_class": "W Bantamweight",
       "sched_rounds": 3,
-      "result": null,
-      "end_round": null,
-      "went_distance": null,
+      "result": "win",
+      "end_round": 2,
+      "went_distance": false,
       "fighters": [
         {
           "id": "4916251",
           "name": "Jacqueline Cavalcanti",
-          "record": "10-2-0",
+          "record": "10-3-0",
           "flag": "https://a.espncdn.com/i/teamlogos/countries/500/por.png",
           "winner": false,
           "age": 29,
@@ -105,9 +250,9 @@
         {
           "id": "4916259",
           "name": "Michelle Montague",
-          "record": "8-0-0",
+          "record": "9-0-0",
           "flag": "https://a.espncdn.com/i/teamlogos/countries/500/nzl.png",
-          "winner": false,
+          "winner": true,
           "age": 33,
           "reach_in": 68.5,
           "stance": "Southpaw",
@@ -148,7 +293,7 @@
       },
       "market": null,
       "totals": [],
-      "status": "scheduled",
+      "status": "final",
       "status_events": [],
       "short_notice": false,
       "void": false,
@@ -156,17 +301,17 @@
     },
     {
       "fight_id": "401930356",
-      "start": "2026-12-12T22:00Z",
-      "weight_class": "Light Heavyweight",
+      "start": "2026-12-13T00:00Z",
+      "weight_class": "Catch Weight",
       "sched_rounds": 3,
-      "result": null,
-      "end_round": null,
-      "went_distance": null,
+      "result": "win",
+      "end_round": 1,
+      "went_distance": false,
       "fighters": [
         {
           "id": "5307124",
           "name": "Quentin Pasley",
-          "record": "4-0-0",
+          "record": "4-1-0",
           "flag": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
           "winner": false,
           "age": 25,
@@ -177,9 +322,9 @@
         {
           "id": "5122234",
           "name": "Junior Tafa",
-          "record": "7-6-0",
+          "record": "8-6-0",
           "flag": "https://a.espncdn.com/i/teamlogos/countries/500/aus.png",
-          "winner": false,
+          "winner": true,
           "age": 30,
           "reach_in": 75.0,
           "stance": "Orthodox",
@@ -211,15 +356,15 @@
           -162,
           162
         ],
-        "p_finish": 0.7169,
+        "p_finish": 0.6092,
         "p_over_by_line": {
-          "1.5": 0.52,
-          "2.5": 0.3393
+          "1.5": 0.5921,
+          "2.5": 0.4385
         }
       },
       "market": null,
       "totals": [],
-      "status": "scheduled",
+      "status": "final",
       "status_events": [],
       "short_notice": false,
       "void": false,
@@ -371,7 +516,7 @@
     },
     {
       "fight_id": "401936138",
-      "start": "2026-12-13T02:00Z",
+      "start": "2026-12-13T00:00Z",
       "weight_class": "Bantamweight",
       "sched_rounds": 3,
       "result": null,
@@ -396,15 +541,15 @@
           "flag": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
           "winner": false,
           "age": 28,
-          "reach_in": 69.0,
+          "reach_in": 69.5,
           "stance": "Orthodox",
           "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/4917037.png"
         }
       ],
       "model": {
         "p": [
-          0.5117,
-          0.4883
+          0.506,
+          0.494
         ],
         "elo": [
           1534.4,
@@ -416,15 +561,15 @@
         ],
         "adjustments": [
           {
-            "reach": 12.0
+            "reach": 10.0
           },
           {
-            "reach": -12.0
+            "reach": -10.0
           }
         ],
         "fair_american": [
-          -105,
-          105
+          -102,
+          102
         ],
         "p_finish": 0.4302,
         "p_over_by_line": {
@@ -443,7 +588,7 @@
     {
       "fight_id": "401938150",
       "start": "2026-12-13T02:00Z",
-      "weight_class": "Middleweight",
+      "weight_class": "Light Heavyweight",
       "sched_rounds": 3,
       "result": null,
       "end_round": null,
@@ -463,7 +608,7 @@
         {
           "id": "5282842",
           "name": "Chris Ewert",
-          "record": "7-1-0",
+          "record": "9-2-0",
           "flag": "https://a.espncdn.com/i/teamlogos/countries/500/chi.png",
           "winner": false,
           "age": 33,
@@ -487,22 +632,97 @@
         ],
         "adjustments": [
           {
-            "reach": 18.0
+            "reach": 18.0,
+            "weight_class_up": -20.0
           },
           {
             "reach": -18.0,
             "age": -12.0,
-            "layoff": -25.0
+            "layoff": -25.0,
+            "weight_class_up": -20.0
           }
         ],
         "fair_american": [
           -281,
           281
         ],
-        "p_finish": 0.6244,
+        "p_finish": 0.6815,
         "p_over_by_line": {
-          "1.5": 0.5819,
-          "2.5": 0.4245
+          "1.5": 0.5437,
+          "2.5": 0.3719
+        }
+      },
+      "market": null,
+      "totals": [],
+      "status": "scheduled",
+      "status_events": [],
+      "short_notice": false,
+      "void": false,
+      "edge": "NO EDGE"
+    },
+    {
+      "fight_id": "401938585",
+      "start": "2026-12-13T02:00Z",
+      "weight_class": "Catch Weight",
+      "sched_rounds": 3,
+      "result": null,
+      "end_round": null,
+      "went_distance": null,
+      "fighters": [
+        {
+          "id": "2502364",
+          "name": "King Green",
+          "record": "36-18-1",
+          "flag": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+          "winner": false,
+          "age": 40,
+          "reach_in": 71.0,
+          "stance": "Orthodox",
+          "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/2502364.png"
+        },
+        {
+          "id": "3894823",
+          "name": "Jared Gordon",
+          "record": "21-10-0",
+          "flag": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+          "winner": false,
+          "age": 38,
+          "reach_in": 68.0,
+          "stance": "Orthodox",
+          "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/3894823.png"
+        }
+      ],
+      "model": {
+        "p": [
+          0.5646,
+          0.4354
+        ],
+        "elo": [
+          1555.6,
+          1510.4
+        ],
+        "fights": [
+          21,
+          13
+        ],
+        "adjustments": [
+          {
+            "reach": 12.0,
+            "age": -96.0
+          },
+          {
+            "reach": -12.0,
+            "age": -72.0
+          }
+        ],
+        "fair_american": [
+          -130,
+          130
+        ],
+        "p_finish": 0.5423,
+        "p_over_by_line": {
+          "1.5": 0.6369,
+          "2.5": 0.5002
         }
       },
       "market": null,
@@ -528,7 +748,7 @@
           "record": "24-10-2",
           "flag": "https://a.espncdn.com/i/teamlogos/countries/500/mex.png",
           "winner": false,
-          "age": 32,
+          "age": 33,
           "reach_in": 70.0,
           "stance": "Orthodox",
           "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/3027545.png"
@@ -547,8 +767,8 @@
       ],
       "model": {
         "p": [
-          0.5879,
-          0.4121
+          0.571,
+          0.429
         ],
         "elo": [
           1561.7,
@@ -560,7 +780,8 @@
         ],
         "adjustments": [
           {
-            "reach": 0.0
+            "reach": 0.0,
+            "age": -12.0
           },
           {
             "reach": 0.0,
@@ -568,8 +789,8 @@
           }
         ],
         "fair_american": [
-          -143,
-          143
+          -133,
+          133
         ],
         "p_finish": 0.4526,
         "p_over_by_line": {
@@ -741,9 +962,9 @@
   },
   "market_as_of": null,
   "backtest": {
-    "n": 3563,
-    "brier": 0.243,
-    "log_loss": 0.6791,
+    "n": 3572,
+    "brier": 0.2431,
+    "log_loss": 0.6792,
     "coinflip_brier": 0.25,
     "coinflip_log_loss": 0.6931,
     "type": "walk-forward results-only (not closing-line CLV)"
