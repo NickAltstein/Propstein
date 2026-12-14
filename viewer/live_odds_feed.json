@@ -1,80 +1,7 @@
 {
   "feed_status": "LIVE_POLYMARKET_CLOB_RECEIPTED",
-  "updated_at": "2026-12-14T19:01:31.525441Z",
+  "updated_at": "2026-12-14T19:16:33.718948Z",
   "quotes": [
-    {
-      "quote_id": "pm_1988ff5f8a6a642e",
-      "provider_quote_id": "7714963",
-      "receipt_id": "pm_1988ff5f8a6a642e",
-      "source_url": "https://polymarket.com/market/nfl-pit-jax-2026-12-15-recyd-dk-metcalf-29pt5",
-      "content_hash": "1988ff5f8a6a642e4ccc6bc47189e26d2a9291c3fdad2e6836468ea3a775eb51",
-      "book": "Polymarket",
-      "player_id": "00-0035640",
-      "player_name": "DK Metcalf",
-      "team": "PIT",
-      "opponent": "HOU",
-      "game_id": "2026_13_HOU_PIT",
-      "position": "WR",
-      "market": "receiving_yards",
-      "line": 29.5,
-      "fair_line": 35.0,
-      "over_odds": -186,
-      "under_odds": 113,
-      "observed_at": "2026-12-14T19:01:31.525441+00:00",
-      "source": "https://clob.polymarket.com",
-      "liquidity_usd": 8.08,
-      "over_token_id": "472125329187273254351480205882392236147114775829620912392844803667342131200",
-      "under_token_id": "472125329187273254351480205882392236147114775829620912392844803667342131201",
-      "over_ask_price": 0.65,
-      "under_ask_price": 0.47,
-      "over_ask_depth_usd": 8.08,
-      "under_ask_depth_usd": 35.25,
-      "event_title": "Steelers vs. Jaguars - Player Props",
-      "end_date": "2026-12-15T01:15:00Z",
-      "evaluation": {
-        "is_qualified": true,
-        "status": "OBSERVED",
-        "best_side": "OVER",
-        "prob_edge": 0.1196,
-        "break_even_adv": 0.1193,
-        "expected_return": 0.1834,
-        "actionable_stake": 0.0,
-        "catalyst": "none",
-        "injury_context": "",
-        "method": "normal-approximation (see viewer line simulator)"
-      },
-      "verification_engine": "verification.v1",
-      "verification_status": "OBSERVED",
-      "verification_receipt_id": "pmr_e36eee5a65ce2490",
-      "verification_clauses": [
-        {
-          "clause_id": "V1_receipt",
-          "description": "receipt log match for (market, book, payload hash)",
-          "operator": "==",
-          "actual": "receipt_found",
-          "threshold": "receipt_found",
-          "passed": true
-        },
-        {
-          "clause_id": "V2_staleness",
-          "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
-          "operator": "<=",
-          "actual": 0.006,
-          "threshold": 90.0,
-          "passed": true
-        },
-        {
-          "clause_id": "V3_conflict",
-          "description": "sharp-book no-vig divergence (percentage points); None = uncheckable (fewer sharp quotes than min_sharp_books)",
-          "operator": "<=",
-          "actual": null,
-          "threshold": 5.0,
-          "passed": false
-        }
-      ],
-      "verification_checked_at": "2026-12-14T19:01:31.520209+00:00",
-      "quoted_at": "2026-12-14T19:01:31.525441+00:00"
-    },
     {
       "quote_id": "pm_a8d02984494e82f7",
       "provider_quote_id": "7714964",
@@ -93,7 +20,7 @@
       "fair_line": 35.0,
       "over_odds": -117,
       "under_odds": -133,
-      "observed_at": "2026-12-14T19:01:31.525442+00:00",
+      "observed_at": "2026-12-14T19:16:33.718948+00:00",
       "source": "https://clob.polymarket.com",
       "liquidity_usd": 8.1,
       "over_token_id": "693545198856268702288071593815322507727054370543939055294531122118873055232",
@@ -132,7 +59,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.006,
+          "actual": 0.005,
           "threshold": 90.0,
           "passed": true
         },
@@ -145,8 +72,81 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-14T19:01:31.520209+00:00",
-      "quoted_at": "2026-12-14T19:01:31.525442+00:00"
+      "verification_checked_at": "2026-12-14T19:16:33.713803+00:00",
+      "quoted_at": "2026-12-14T19:16:33.718948+00:00"
+    },
+    {
+      "quote_id": "pm_9f778234d7b11a6d",
+      "provider_quote_id": "7714965",
+      "receipt_id": "pm_9f778234d7b11a6d",
+      "source_url": "https://polymarket.com/market/nfl-pit-jax-2026-12-15-recyd-dk-metcalf-49pt5",
+      "content_hash": "9f778234d7b11a6d55ccb76a8f2a4cced6d23df0a3dbefd3c12fd3db71ec3246",
+      "book": "Polymarket",
+      "player_id": "00-0035640",
+      "player_name": "DK Metcalf",
+      "team": "PIT",
+      "opponent": "HOU",
+      "game_id": "2026_13_HOU_PIT",
+      "position": "WR",
+      "market": "receiving_yards",
+      "line": 49.5,
+      "fair_line": 35.0,
+      "over_odds": 138,
+      "under_odds": -213,
+      "observed_at": "2026-12-14T19:16:33.718949+00:00",
+      "source": "https://clob.polymarket.com",
+      "liquidity_usd": 39.44,
+      "over_token_id": "809618167797119312694712657947957024140573466808838716904122748973355106304",
+      "under_token_id": "809618167797119312694712657947957024140573466808838716904122748973355106305",
+      "over_ask_price": 0.42,
+      "under_ask_price": 0.68,
+      "over_ask_depth_usd": 898.38,
+      "under_ask_depth_usd": 39.44,
+      "event_title": "Steelers vs. Jaguars - Player Props",
+      "end_date": "2026-12-15T01:15:00Z",
+      "evaluation": {
+        "is_qualified": true,
+        "status": "OBSERVED",
+        "best_side": "UNDER",
+        "prob_edge": -0.1049,
+        "break_even_adv": 0.0044,
+        "expected_return": 0.0065,
+        "actionable_stake": 0.0,
+        "catalyst": "none",
+        "injury_context": "",
+        "method": "normal-approximation (see viewer line simulator)"
+      },
+      "verification_engine": "verification.v1",
+      "verification_status": "OBSERVED",
+      "verification_receipt_id": "pmr_4b82a3536e46dd24",
+      "verification_clauses": [
+        {
+          "clause_id": "V1_receipt",
+          "description": "receipt log match for (market, book, payload hash)",
+          "operator": "==",
+          "actual": "receipt_found",
+          "threshold": "receipt_found",
+          "passed": true
+        },
+        {
+          "clause_id": "V2_staleness",
+          "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
+          "operator": "<=",
+          "actual": 0.005,
+          "threshold": 90.0,
+          "passed": true
+        },
+        {
+          "clause_id": "V3_conflict",
+          "description": "sharp-book no-vig divergence (percentage points); None = uncheckable (fewer sharp quotes than min_sharp_books)",
+          "operator": "<=",
+          "actual": null,
+          "threshold": 5.0,
+          "passed": false
+        }
+      ],
+      "verification_checked_at": "2026-12-14T19:16:33.713803+00:00",
+      "quoted_at": "2026-12-14T19:16:33.718949+00:00"
     },
     {
       "quote_id": "pm_bc57f4dd66bdbba4",
@@ -166,7 +166,7 @@
       "fair_line": 32.5,
       "over_odds": -108,
       "under_odds": -127,
-      "observed_at": "2026-12-14T19:01:31.525443+00:00",
+      "observed_at": "2026-12-14T19:16:33.718950+00:00",
       "source": "https://clob.polymarket.com",
       "liquidity_usd": 7.8,
       "over_token_id": "638171716700931287290474518318598325791578810008101724909230244481183252480",
@@ -205,7 +205,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.006,
+          "actual": 0.005,
           "threshold": 90.0,
           "passed": true
         },
@@ -218,8 +218,8 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-14T19:01:31.520209+00:00",
-      "quoted_at": "2026-12-14T19:01:31.525443+00:00"
+      "verification_checked_at": "2026-12-14T19:16:33.713803+00:00",
+      "quoted_at": "2026-12-14T19:16:33.718950+00:00"
     },
     {
       "quote_id": "pm_e8cb757d05d4445a",
@@ -239,7 +239,7 @@
       "fair_line": 32.5,
       "over_odds": 133,
       "under_odds": -186,
-      "observed_at": "2026-12-14T19:01:31.525444+00:00",
+      "observed_at": "2026-12-14T19:16:33.718951+00:00",
       "source": "https://clob.polymarket.com",
       "liquidity_usd": 2.15,
       "over_token_id": "661396770539468010320614034324220494781722618852471946132178201986342060032",
@@ -278,7 +278,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.006,
+          "actual": 0.005,
           "threshold": 90.0,
           "passed": true
         },
@@ -291,81 +291,8 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-14T19:01:31.520209+00:00",
-      "quoted_at": "2026-12-14T19:01:31.525444+00:00"
-    },
-    {
-      "quote_id": "pm_d649a54d5ef222f5",
-      "provider_quote_id": "7714976",
-      "receipt_id": "pm_d649a54d5ef222f5",
-      "source_url": "https://polymarket.com/market/nfl-pit-jax-2026-12-15-recyd-pat-freiermuth-9pt5",
-      "content_hash": "d649a54d5ef222f55b48b5f14f570d92c271475c793c69395aadd283854da301",
-      "book": "Polymarket",
-      "player_id": "00-0036894",
-      "player_name": "Pat Freiermuth",
-      "team": "PIT",
-      "opponent": "HOU",
-      "game_id": "2026_13_HOU_PIT",
-      "position": "TE",
-      "market": "receiving_yards",
-      "line": 9.5,
-      "fair_line": 15.5,
-      "over_odds": -300,
-      "under_odds": 163,
-      "observed_at": "2026-12-14T19:01:31.525445+00:00",
-      "source": "https://clob.polymarket.com",
-      "liquidity_usd": 48.64,
-      "over_token_id": "503494985614821457382336502650877440673194720705565237160651955286719856640",
-      "under_token_id": "503494985614821457382336502650877440673194720705565237160651955286719856641",
-      "over_ask_price": 0.75,
-      "under_ask_price": 0.38,
-      "over_ask_depth_usd": 96.75,
-      "under_ask_depth_usd": 48.64,
-      "event_title": "Steelers vs. Jaguars - Player Props",
-      "end_date": "2026-12-15T01:15:00Z",
-      "evaluation": {
-        "is_qualified": true,
-        "status": "OBSERVED",
-        "best_side": "OVER",
-        "prob_edge": 0.1585,
-        "break_even_adv": 0.1585,
-        "expected_return": 0.2113,
-        "actionable_stake": 0.0,
-        "catalyst": "none",
-        "injury_context": "",
-        "method": "normal-approximation (see viewer line simulator)"
-      },
-      "verification_engine": "verification.v1",
-      "verification_status": "OBSERVED",
-      "verification_receipt_id": "pmr_7113d644baf79701",
-      "verification_clauses": [
-        {
-          "clause_id": "V1_receipt",
-          "description": "receipt log match for (market, book, payload hash)",
-          "operator": "==",
-          "actual": "receipt_found",
-          "threshold": "receipt_found",
-          "passed": true
-        },
-        {
-          "clause_id": "V2_staleness",
-          "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
-          "operator": "<=",
-          "actual": 0.006,
-          "threshold": 90.0,
-          "passed": true
-        },
-        {
-          "clause_id": "V3_conflict",
-          "description": "sharp-book no-vig divergence (percentage points); None = uncheckable (fewer sharp quotes than min_sharp_books)",
-          "operator": "<=",
-          "actual": null,
-          "threshold": 5.0,
-          "passed": false
-        }
-      ],
-      "verification_checked_at": "2026-12-14T19:01:31.520209+00:00",
-      "quoted_at": "2026-12-14T19:01:31.525445+00:00"
+      "verification_checked_at": "2026-12-14T19:16:33.713803+00:00",
+      "quoted_at": "2026-12-14T19:16:33.718951+00:00"
     },
     {
       "quote_id": "pm_ee2d9af55ea877ac",
@@ -385,7 +312,7 @@
       "fair_line": 15.5,
       "over_odds": -117,
       "under_odds": -122,
-      "observed_at": "2026-12-14T19:01:31.525446+00:00",
+      "observed_at": "2026-12-14T19:16:33.718952+00:00",
       "source": "https://clob.polymarket.com",
       "liquidity_usd": 8.1,
       "over_token_id": "454755086141053108952114859143385834311066376295054412358017627303083769856",
@@ -424,7 +351,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.006,
+          "actual": 0.005,
           "threshold": 90.0,
           "passed": true
         },
@@ -437,8 +364,81 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-14T19:01:31.520209+00:00",
-      "quoted_at": "2026-12-14T19:01:31.525446+00:00"
+      "verification_checked_at": "2026-12-14T19:16:33.713803+00:00",
+      "quoted_at": "2026-12-14T19:16:33.718952+00:00"
+    },
+    {
+      "quote_id": "pm_73b5ed1de66a0d7f",
+      "provider_quote_id": "7714979",
+      "receipt_id": "pm_73b5ed1de66a0d7f",
+      "source_url": "https://polymarket.com/market/nfl-pit-jax-2026-12-15-recyd-pat-freiermuth-24pt5",
+      "content_hash": "73b5ed1de66a0d7fddeb90f2d8bc405f09614aef0c0b3d30db08e22059ad3bd7",
+      "book": "Polymarket",
+      "player_id": "00-0036894",
+      "player_name": "Pat Freiermuth",
+      "team": "PIT",
+      "opponent": "HOU",
+      "game_id": "2026_13_HOU_PIT",
+      "position": "TE",
+      "market": "receiving_yards",
+      "line": 24.5,
+      "fair_line": 15.5,
+      "over_odds": 127,
+      "under_odds": -186,
+      "observed_at": "2026-12-14T19:16:33.718953+00:00",
+      "source": "https://clob.polymarket.com",
+      "liquidity_usd": 41.6,
+      "over_token_id": "820809253471044531726026433161336409023446109679259872227895470469448466432",
+      "under_token_id": "820809253471044531726026433161336409023446109679259872227895470469448466433",
+      "over_ask_price": 0.44,
+      "under_ask_price": 0.65,
+      "over_ask_depth_usd": 184.8,
+      "under_ask_depth_usd": 41.6,
+      "event_title": "Steelers vs. Jaguars - Player Props",
+      "end_date": "2026-12-15T01:15:00Z",
+      "evaluation": {
+        "is_qualified": true,
+        "status": "OBSERVED",
+        "best_side": "UNDER",
+        "prob_edge": -0.1619,
+        "break_even_adv": 0.0716,
+        "expected_return": 0.1101,
+        "actionable_stake": 0.0,
+        "catalyst": "none",
+        "injury_context": "",
+        "method": "normal-approximation (see viewer line simulator)"
+      },
+      "verification_engine": "verification.v1",
+      "verification_status": "OBSERVED",
+      "verification_receipt_id": "pmr_dd4574e896b5af5b",
+      "verification_clauses": [
+        {
+          "clause_id": "V1_receipt",
+          "description": "receipt log match for (market, book, payload hash)",
+          "operator": "==",
+          "actual": "receipt_found",
+          "threshold": "receipt_found",
+          "passed": true
+        },
+        {
+          "clause_id": "V2_staleness",
+          "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
+          "operator": "<=",
+          "actual": 0.005,
+          "threshold": 90.0,
+          "passed": true
+        },
+        {
+          "clause_id": "V3_conflict",
+          "description": "sharp-book no-vig divergence (percentage points); None = uncheckable (fewer sharp quotes than min_sharp_books)",
+          "operator": "<=",
+          "actual": null,
+          "threshold": 5.0,
+          "passed": false
+        }
+      ],
+      "verification_checked_at": "2026-12-14T19:16:33.713803+00:00",
+      "quoted_at": "2026-12-14T19:16:33.718953+00:00"
     },
     {
       "quote_id": "pm_6717fbf9d8eec5dd",
@@ -458,7 +458,7 @@
       "fair_line": 2.5,
       "over_odds": -525,
       "under_odds": -3233,
-      "observed_at": "2026-12-14T19:01:31.525447+00:00",
+      "observed_at": "2026-12-14T19:16:33.718954+00:00",
       "source": "https://clob.polymarket.com",
       "liquidity_usd": 4.2,
       "over_token_id": "831535987063518683656810701928748871088510021027093576811895708096346980352",
@@ -497,7 +497,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.006,
+          "actual": 0.005,
           "threshold": 90.0,
           "passed": true
         },
@@ -510,8 +510,8 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-14T19:01:31.520209+00:00",
-      "quoted_at": "2026-12-14T19:01:31.525447+00:00"
+      "verification_checked_at": "2026-12-14T19:16:33.713803+00:00",
+      "quoted_at": "2026-12-14T19:16:33.718954+00:00"
     },
     {
       "quote_id": "pm_cc0273d558b0d128",
@@ -531,7 +531,7 @@
       "fair_line": 2.5,
       "over_odds": -223,
       "under_odds": 133,
-      "observed_at": "2026-12-14T19:01:31.525448+00:00",
+      "observed_at": "2026-12-14T19:16:33.718955+00:00",
       "source": "https://clob.polymarket.com",
       "liquidity_usd": 3.45,
       "over_token_id": "698924970362459088305518434716542042549508477233729935633986794467914416128",
@@ -570,7 +570,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.006,
+          "actual": 0.005,
           "threshold": 90.0,
           "passed": true
         },
@@ -583,8 +583,8 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-14T19:01:31.520209+00:00",
-      "quoted_at": "2026-12-14T19:01:31.525448+00:00"
+      "verification_checked_at": "2026-12-14T19:16:33.713803+00:00",
+      "quoted_at": "2026-12-14T19:16:33.718955+00:00"
     },
     {
       "quote_id": "pm_3e13c4bf0875f175",
@@ -604,7 +604,7 @@
       "fair_line": 1.5,
       "over_odds": -233,
       "under_odds": -1567,
-      "observed_at": "2026-12-14T19:01:31.525449+00:00",
+      "observed_at": "2026-12-14T19:16:33.718956+00:00",
       "source": "https://clob.polymarket.com",
       "liquidity_usd": 3.5,
       "over_token_id": "724440233827519292791352183728854966577923759245384210572325942422751150080",
@@ -643,7 +643,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.006,
+          "actual": 0.005,
           "threshold": 90.0,
           "passed": true
         },
@@ -656,15 +656,15 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-14T19:01:31.520209+00:00",
-      "quoted_at": "2026-12-14T19:01:31.525449+00:00"
+      "verification_checked_at": "2026-12-14T19:16:33.713803+00:00",
+      "quoted_at": "2026-12-14T19:16:33.718956+00:00"
     },
     {
-      "quote_id": "pm_d197ce82f4fea531",
+      "quote_id": "pm_f18f4cd78738db33",
       "provider_quote_id": "7734595",
-      "receipt_id": "pm_d197ce82f4fea531",
+      "receipt_id": "pm_f18f4cd78738db33",
       "source_url": "https://polymarket.com/market/nfl-pit-jax-2026-12-15-recyd-jaylen-warren-9pt5",
-      "content_hash": "d197ce82f4fea531068eb24ceeeee9863ccb14d36df9560cb3c13fcb5b7486f8",
+      "content_hash": "f18f4cd78738db33deb568092e920cc34bc6a559f08294c84a7063dc444acad8",
       "book": "Polymarket",
       "player_id": "00-0037228",
       "player_name": "Jaylen Warren",
@@ -677,7 +677,7 @@
       "fair_line": 11.5,
       "over_odds": -223,
       "under_odds": 133,
-      "observed_at": "2026-12-14T19:01:31.525450+00:00",
+      "observed_at": "2026-12-14T19:16:33.718957+00:00",
       "source": "https://clob.polymarket.com",
       "liquidity_usd": 6.9,
       "over_token_id": "832607035056361824855192528284697621997684379334730184227758118842308493312",
@@ -685,7 +685,7 @@
       "over_ask_price": 0.69,
       "under_ask_price": 0.43,
       "over_ask_depth_usd": 6.9,
-      "under_ask_depth_usd": 12.47,
+      "under_ask_depth_usd": 15.91,
       "event_title": "Steelers vs. Jaguars - Player Props",
       "end_date": "2026-12-15T01:15:00Z",
       "evaluation": {
@@ -702,7 +702,7 @@
       },
       "verification_engine": "verification.v1",
       "verification_status": "OBSERVED",
-      "verification_receipt_id": "pmr_62a2058e2f3817ed",
+      "verification_receipt_id": "pmr_01eeaec8d58b7131",
       "verification_clauses": [
         {
           "clause_id": "V1_receipt",
@@ -716,7 +716,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.006,
+          "actual": 0.005,
           "threshold": 90.0,
           "passed": true
         },
@@ -729,88 +729,15 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-14T19:01:31.520209+00:00",
-      "quoted_at": "2026-12-14T19:01:31.525450+00:00"
+      "verification_checked_at": "2026-12-14T19:16:33.713803+00:00",
+      "quoted_at": "2026-12-14T19:16:33.718957+00:00"
     },
     {
-      "quote_id": "pm_63aa40feb0649509",
-      "provider_quote_id": "7758539",
-      "receipt_id": "pm_63aa40feb0649509",
-      "source_url": "https://polymarket.com/market/nfl-pit-jax-2026-12-15-recyd-brian-thomas-jr-9pt5",
-      "content_hash": "63aa40feb0649509b0bbd56b28487d8620f049b718dfdf1fd80052e2ffebef00",
-      "book": "Polymarket",
-      "player_id": "00-0039893",
-      "player_name": "Brian Thomas Jr.",
-      "team": "JAX",
-      "opponent": "CHI",
-      "game_id": "2026_13_JAX_CHI",
-      "position": "WR",
-      "market": "receiving_yards",
-      "line": 9.5,
-      "fair_line": 20.5,
-      "over_odds": -156,
-      "under_odds": -100,
-      "observed_at": "2026-12-14T19:01:31.525451+00:00",
-      "source": "https://clob.polymarket.com",
-      "liquidity_usd": 9.15,
-      "over_token_id": "841361954878073369076618618472230412392519518049956272963804645852039872512",
-      "under_token_id": "841361954878073369076618618472230412392519518049956272963804645852039872513",
-      "over_ask_price": 0.61,
-      "under_ask_price": 0.5,
-      "over_ask_depth_usd": 9.15,
-      "under_ask_depth_usd": 38.0,
-      "event_title": "Steelers vs. Jaguars - Player Props",
-      "end_date": "2026-12-15T01:15:00Z",
-      "evaluation": {
-        "is_qualified": true,
-        "status": "OBSERVED",
-        "best_side": "OVER",
-        "prob_edge": 0.3336,
-        "break_even_adv": 0.3343,
-        "expected_return": 0.5485,
-        "actionable_stake": 0.0,
-        "catalyst": "none",
-        "injury_context": "",
-        "method": "normal-approximation (see viewer line simulator)"
-      },
-      "verification_engine": "verification.v1",
-      "verification_status": "OBSERVED",
-      "verification_receipt_id": "pmr_74a11494b2d33541",
-      "verification_clauses": [
-        {
-          "clause_id": "V1_receipt",
-          "description": "receipt log match for (market, book, payload hash)",
-          "operator": "==",
-          "actual": "receipt_found",
-          "threshold": "receipt_found",
-          "passed": true
-        },
-        {
-          "clause_id": "V2_staleness",
-          "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
-          "operator": "<=",
-          "actual": 0.006,
-          "threshold": 90.0,
-          "passed": true
-        },
-        {
-          "clause_id": "V3_conflict",
-          "description": "sharp-book no-vig divergence (percentage points); None = uncheckable (fewer sharp quotes than min_sharp_books)",
-          "operator": "<=",
-          "actual": null,
-          "threshold": 5.0,
-          "passed": false
-        }
-      ],
-      "verification_checked_at": "2026-12-14T19:01:31.520209+00:00",
-      "quoted_at": "2026-12-14T19:01:31.525451+00:00"
-    },
-    {
-      "quote_id": "pm_0ac56fe30e9fbe05",
+      "quote_id": "pm_dbc22701e6769c25",
       "provider_quote_id": "7758541",
-      "receipt_id": "pm_0ac56fe30e9fbe05",
+      "receipt_id": "pm_dbc22701e6769c25",
       "source_url": "https://polymarket.com/market/nfl-pit-jax-2026-12-15-recyd-brian-thomas-jr-19pt5",
-      "content_hash": "0ac56fe30e9fbe0521ba39530aa1097d9f7a10605a1f53c70e66b11467a434c9",
+      "content_hash": "dbc22701e6769c25585aefb8f3b7da567b34fb34c04e85fa8b44e79adb11cf74",
       "book": "Polymarket",
       "player_id": "00-0039893",
       "player_name": "Brian Thomas Jr.",
@@ -823,7 +750,7 @@
       "fair_line": 20.5,
       "over_odds": 127,
       "under_odds": -178,
-      "observed_at": "2026-12-14T19:01:31.525452+00:00",
+      "observed_at": "2026-12-14T19:16:33.718958+00:00",
       "source": "https://clob.polymarket.com",
       "liquidity_usd": 2.2,
       "over_token_id": "492080545081362066482556202997233198373780522593663294836580458730440622080",
@@ -831,7 +758,7 @@
       "over_ask_price": 0.44,
       "under_ask_price": 0.64,
       "over_ask_depth_usd": 2.2,
-      "under_ask_depth_usd": 46.08,
+      "under_ask_depth_usd": 46.72,
       "event_title": "Steelers vs. Jaguars - Player Props",
       "end_date": "2026-12-15T01:15:00Z",
       "evaluation": {
@@ -848,7 +775,7 @@
       },
       "verification_engine": "verification.v1",
       "verification_status": "OBSERVED",
-      "verification_receipt_id": "pmr_10a6ce66cc550f63",
+      "verification_receipt_id": "pmr_9265b9745c92bb15",
       "verification_clauses": [
         {
           "clause_id": "V1_receipt",
@@ -862,7 +789,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.006,
+          "actual": 0.005,
           "threshold": 90.0,
           "passed": true
         },
@@ -875,8 +802,81 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-14T19:01:31.520209+00:00",
-      "quoted_at": "2026-12-14T19:01:31.525452+00:00"
+      "verification_checked_at": "2026-12-14T19:16:33.713803+00:00",
+      "quoted_at": "2026-12-14T19:16:33.718958+00:00"
+    },
+    {
+      "quote_id": "pm_2d83165f2fdffc26",
+      "provider_quote_id": "7758542",
+      "receipt_id": "pm_2d83165f2fdffc26",
+      "source_url": "https://polymarket.com/market/nfl-pit-jax-2026-12-15-recyd-brian-thomas-jr-24pt5",
+      "content_hash": "2d83165f2fdffc26ac5f4b12b53577d18fa159fea43aef2f8d56785b16a19d33",
+      "book": "Polymarket",
+      "player_id": "00-0039893",
+      "player_name": "Brian Thomas Jr.",
+      "team": "JAX",
+      "opponent": "CHI",
+      "game_id": "2026_13_JAX_CHI",
+      "position": "WR",
+      "market": "receiving_yards",
+      "line": 24.5,
+      "fair_line": 20.5,
+      "over_odds": 186,
+      "under_odds": -285,
+      "observed_at": "2026-12-14T19:16:33.718959+00:00",
+      "source": "https://clob.polymarket.com",
+      "liquidity_usd": 1.75,
+      "over_token_id": "546832523424550549423398995149740034638980815484318853599698186680328519680",
+      "under_token_id": "546832523424550549423398995149740034638980815484318853599698186680328519681",
+      "over_ask_price": 0.35,
+      "under_ask_price": 0.74,
+      "over_ask_depth_usd": 1.75,
+      "under_ask_depth_usd": 42.18,
+      "event_title": "Steelers vs. Jaguars - Player Props",
+      "end_date": "2026-12-15T01:15:00Z",
+      "evaluation": {
+        "is_qualified": true,
+        "status": "OBSERVED",
+        "best_side": "OVER",
+        "prob_edge": 0.235,
+        "break_even_adv": 0.2353,
+        "expected_return": 0.6731,
+        "actionable_stake": 0.0,
+        "catalyst": "none",
+        "injury_context": "",
+        "method": "normal-approximation (see viewer line simulator)"
+      },
+      "verification_engine": "verification.v1",
+      "verification_status": "OBSERVED",
+      "verification_receipt_id": "pmr_e0f4bc6c9f73c2bd",
+      "verification_clauses": [
+        {
+          "clause_id": "V1_receipt",
+          "description": "receipt log match for (market, book, payload hash)",
+          "operator": "==",
+          "actual": "receipt_found",
+          "threshold": "receipt_found",
+          "passed": true
+        },
+        {
+          "clause_id": "V2_staleness",
+          "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
+          "operator": "<=",
+          "actual": 0.005,
+          "threshold": 90.0,
+          "passed": true
+        },
+        {
+          "clause_id": "V3_conflict",
+          "description": "sharp-book no-vig divergence (percentage points); None = uncheckable (fewer sharp quotes than min_sharp_books)",
+          "operator": "<=",
+          "actual": null,
+          "threshold": 5.0,
+          "passed": false
+        }
+      ],
+      "verification_checked_at": "2026-12-14T19:16:33.713803+00:00",
+      "quoted_at": "2026-12-14T19:16:33.718959+00:00"
     },
     {
       "quote_id": "pm_83d59512bb572c91",
@@ -896,7 +896,7 @@
       "fair_line": 21.5,
       "over_odds": -156,
       "under_odds": -100,
-      "observed_at": "2026-12-14T19:01:31.525453+00:00",
+      "observed_at": "2026-12-14T19:16:33.718960+00:00",
       "source": "https://clob.polymarket.com",
       "liquidity_usd": 9.15,
       "over_token_id": "803888308880735823717424379439531786155988563487572634352466071625977036800",
@@ -935,7 +935,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.006,
+          "actual": 0.005,
           "threshold": 90.0,
           "passed": true
         },
@@ -948,81 +948,8 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-14T19:01:31.520209+00:00",
-      "quoted_at": "2026-12-14T19:01:31.525453+00:00"
-    },
-    {
-      "quote_id": "pm_705047504b466289",
-      "provider_quote_id": "7780799",
-      "receipt_id": "pm_705047504b466289",
-      "source_url": "https://polymarket.com/market/nfl-pit-jax-2026-12-15-recyd-nate-boerkircher-9pt5",
-      "content_hash": "705047504b466289535601c7bdb854b14e42d573afac7245462b989009388174",
-      "book": "Polymarket",
-      "player_id": "00-0041503",
-      "player_name": "Nate Boerkircher",
-      "team": "JAX",
-      "opponent": "CHI",
-      "game_id": "2026_13_JAX_CHI",
-      "position": "TE",
-      "market": "receiving_yards",
-      "line": 9.5,
-      "fair_line": 12.5,
-      "over_odds": 104,
-      "under_odds": -156,
-      "observed_at": "2026-12-14T19:01:31.525454+00:00",
-      "source": "https://clob.polymarket.com",
-      "liquidity_usd": 2.45,
-      "over_token_id": "779731103833324280388086668053634811313233488313294035314840859783836205056",
-      "under_token_id": "779731103833324280388086668053634811313233488313294035314840859783836205057",
-      "over_ask_price": 0.49,
-      "under_ask_price": 0.61,
-      "over_ask_depth_usd": 2.45,
-      "under_ask_depth_usd": 38.43,
-      "event_title": "Steelers vs. Jaguars - Player Props",
-      "end_date": "2026-12-15T01:15:00Z",
-      "evaluation": {
-        "is_qualified": true,
-        "status": "OBSERVED",
-        "best_side": "OVER",
-        "prob_edge": 0.3726,
-        "break_even_adv": 0.3724,
-        "expected_return": 0.7598,
-        "actionable_stake": 0.0,
-        "catalyst": "none",
-        "injury_context": "",
-        "method": "normal-approximation (see viewer line simulator)"
-      },
-      "verification_engine": "verification.v1",
-      "verification_status": "OBSERVED",
-      "verification_receipt_id": "pmr_14b9634a43a7d4ba",
-      "verification_clauses": [
-        {
-          "clause_id": "V1_receipt",
-          "description": "receipt log match for (market, book, payload hash)",
-          "operator": "==",
-          "actual": "receipt_found",
-          "threshold": "receipt_found",
-          "passed": true
-        },
-        {
-          "clause_id": "V2_staleness",
-          "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
-          "operator": "<=",
-          "actual": 0.006,
-          "threshold": 90.0,
-          "passed": true
-        },
-        {
-          "clause_id": "V3_conflict",
-          "description": "sharp-book no-vig divergence (percentage points); None = uncheckable (fewer sharp quotes than min_sharp_books)",
-          "operator": "<=",
-          "actual": null,
-          "threshold": 5.0,
-          "passed": false
-        }
-      ],
-      "verification_checked_at": "2026-12-14T19:01:31.520209+00:00",
-      "quoted_at": "2026-12-14T19:01:31.525454+00:00"
+      "verification_checked_at": "2026-12-14T19:16:33.713803+00:00",
+      "quoted_at": "2026-12-14T19:16:33.718960+00:00"
     },
     {
       "quote_id": "pm_a1bad454e553053c",
@@ -1042,7 +969,7 @@
       "fair_line": 12.5,
       "over_odds": 170,
       "under_odds": -223,
-      "observed_at": "2026-12-14T19:01:31.525455+00:00",
+      "observed_at": "2026-12-14T19:16:33.718961+00:00",
       "source": "https://clob.polymarket.com",
       "liquidity_usd": 1.85,
       "over_token_id": "628036931135230249061879498202760412527373855016352782168835547758757675008",
@@ -1081,7 +1008,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.006,
+          "actual": 0.005,
           "threshold": 90.0,
           "passed": true
         },
@@ -1094,8 +1021,81 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-14T19:01:31.520209+00:00",
-      "quoted_at": "2026-12-14T19:01:31.525455+00:00"
+      "verification_checked_at": "2026-12-14T19:16:33.713803+00:00",
+      "quoted_at": "2026-12-14T19:16:33.718961+00:00"
+    },
+    {
+      "quote_id": "pm_882c45b66fe5a346",
+      "provider_quote_id": "7780803",
+      "receipt_id": "pm_882c45b66fe5a346",
+      "source_url": "https://polymarket.com/market/nfl-pit-jax-2026-12-15-recyd-nate-boerkircher-29pt5",
+      "content_hash": "882c45b66fe5a346f783a9ea0c78338e4cc4989f1315d2ed357b14d3d5282a63",
+      "book": "Polymarket",
+      "player_id": "00-0041503",
+      "player_name": "Nate Boerkircher",
+      "team": "JAX",
+      "opponent": "CHI",
+      "game_id": "2026_13_JAX_CHI",
+      "position": "TE",
+      "market": "receiving_yards",
+      "line": 29.5,
+      "fair_line": 12.5,
+      "over_odds": 488,
+      "under_odds": -669,
+      "observed_at": "2026-12-14T19:16:33.718962+00:00",
+      "source": "https://clob.polymarket.com",
+      "liquidity_usd": 0.85,
+      "over_token_id": "510141026926944212225277896437366726082533638786772917883410902028847677440",
+      "under_token_id": "510141026926944212225277896437366726082533638786772917883410902028847677441",
+      "over_ask_price": 0.17,
+      "under_ask_price": 0.87,
+      "over_ask_depth_usd": 0.85,
+      "under_ask_depth_usd": 46.11,
+      "event_title": "Steelers vs. Jaguars - Player Props",
+      "end_date": "2026-12-15T01:15:00Z",
+      "evaluation": {
+        "is_qualified": true,
+        "status": "OBSERVED",
+        "best_side": "UNDER",
+        "prob_edge": -0.1155,
+        "break_even_adv": 0.0755,
+        "expected_return": 0.0868,
+        "actionable_stake": 0.0,
+        "catalyst": "none",
+        "injury_context": "",
+        "method": "normal-approximation (see viewer line simulator)"
+      },
+      "verification_engine": "verification.v1",
+      "verification_status": "OBSERVED",
+      "verification_receipt_id": "pmr_8670cb9ece1d34ba",
+      "verification_clauses": [
+        {
+          "clause_id": "V1_receipt",
+          "description": "receipt log match for (market, book, payload hash)",
+          "operator": "==",
+          "actual": "receipt_found",
+          "threshold": "receipt_found",
+          "passed": true
+        },
+        {
+          "clause_id": "V2_staleness",
+          "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
+          "operator": "<=",
+          "actual": 0.005,
+          "threshold": 90.0,
+          "passed": true
+        },
+        {
+          "clause_id": "V3_conflict",
+          "description": "sharp-book no-vig divergence (percentage points); None = uncheckable (fewer sharp quotes than min_sharp_books)",
+          "operator": "<=",
+          "actual": null,
+          "threshold": 5.0,
+          "passed": false
+        }
+      ],
+      "verification_checked_at": "2026-12-14T19:16:33.713803+00:00",
+      "quoted_at": "2026-12-14T19:16:33.718962+00:00"
     },
     {
       "quote_id": "pm_40f3955bed3b0231",
@@ -1115,7 +1115,7 @@
       "fair_line": 1.5,
       "over_odds": 1011,
       "under_odds": -1567,
-      "observed_at": "2026-12-14T19:01:31.525456+00:00",
+      "observed_at": "2026-12-14T19:16:33.718963+00:00",
       "source": "https://clob.polymarket.com",
       "liquidity_usd": 0.45,
       "over_token_id": "878702399740120020251070038881214665946672117917421209857959472491785093120",
@@ -1154,7 +1154,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.006,
+          "actual": 0.005,
           "threshold": 90.0,
           "passed": true
         },
@@ -1167,8 +1167,8 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-14T19:01:31.520209+00:00",
-      "quoted_at": "2026-12-14T19:01:31.525456+00:00"
+      "verification_checked_at": "2026-12-14T19:16:33.713803+00:00",
+      "quoted_at": "2026-12-14T19:16:33.718963+00:00"
     }
   ],
   "total_quotes": 16,
@@ -1192,6 +1192,6 @@
     "Polymarket"
   ],
   "qualified_count": 0,
-  "polymarket_observed_at": "2026-12-14T19:01:31.525441+00:00",
+  "polymarket_observed_at": "2026-12-14T19:16:33.718948+00:00",
   "line_collisions_excluded_count": 0
 }
