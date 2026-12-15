@@ -1,13 +1,13 @@
 {
   "feed_status": "LIVE_POLYMARKET_CLOB_RECEIPTED",
-  "updated_at": "2026-12-15T16:31:23.671173Z",
+  "updated_at": "2026-12-15T16:46:31.061541Z",
   "quotes": [
     {
-      "quote_id": "pm_77be45e5fb48e964",
+      "quote_id": "pm_9fcde7b8e5528557",
       "provider_quote_id": "7830592",
-      "receipt_id": "pm_77be45e5fb48e964",
+      "receipt_id": "pm_9fcde7b8e5528557",
       "source_url": "https://polymarket.com/market/nfl-chi-buf-2026-12-20-recyd-dj-moore-59pt5",
-      "content_hash": "77be45e5fb48e9649f65d79bfb4c78c068f6ae86152f41e8042dff56b73174a7",
+      "content_hash": "9fcde7b8e5528557193951b1f2a13707e1428aae5dc2308c9328cd29c5aff69c",
       "book": "Polymarket",
       "player_id": "00-0034827",
       "player_name": "DJ Moore",
@@ -18,16 +18,16 @@
       "market": "receiving_yards",
       "line": 59.5,
       "fair_line": 48.5,
-      "over_odds": -122,
+      "over_odds": -127,
       "under_odds": -138,
-      "observed_at": "2026-12-15T16:31:23.671173+00:00",
+      "observed_at": "2026-12-15T16:46:31.061541+00:00",
       "source": "https://clob.polymarket.com",
-      "liquidity_usd": 23.1,
+      "liquidity_usd": 2.8,
       "over_token_id": "723802245954365055771182465050301573901150934505611831261559697504655638528",
       "under_token_id": "723802245954365055771182465050301573901150934505611831261559697504655638529",
-      "over_ask_price": 0.55,
+      "over_ask_price": 0.56,
       "under_ask_price": 0.58,
-      "over_ask_depth_usd": 23.1,
+      "over_ask_depth_usd": 2.8,
       "under_ask_depth_usd": 40.6,
       "event_title": "Bears vs. Bills - Player Props",
       "end_date": "2026-12-20T01:20:00Z",
@@ -35,7 +35,7 @@
         "is_qualified": true,
         "status": "OBSERVED",
         "best_side": "UNDER",
-        "prob_edge": -0.1186,
+        "prob_edge": -0.1286,
         "break_even_adv": -0.0113,
         "expected_return": -0.0194,
         "actionable_stake": 0.0,
@@ -45,7 +45,7 @@
       },
       "verification_engine": "verification.v1",
       "verification_status": "OBSERVED",
-      "verification_receipt_id": "pmr_ac5f4646c6eb533c",
+      "verification_receipt_id": "pmr_1a9042eff881869d",
       "verification_clauses": [
         {
           "clause_id": "V1_receipt",
@@ -59,7 +59,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.004,
+          "actual": 0.005,
           "threshold": 90.0,
           "passed": true
         },
@@ -72,15 +72,15 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-15T16:31:23.663982+00:00",
-      "quoted_at": "2026-12-15T16:31:23.671173+00:00"
+      "verification_checked_at": "2026-12-15T16:46:31.056176+00:00",
+      "quoted_at": "2026-12-15T16:46:31.061541+00:00"
     },
     {
-      "quote_id": "pm_aa43bb3dae99a52d",
+      "quote_id": "pm_aa95a28840f36f96",
       "provider_quote_id": "7830607",
-      "receipt_id": "pm_aa43bb3dae99a52d",
+      "receipt_id": "pm_aa95a28840f36f96",
       "source_url": "https://polymarket.com/market/nfl-chi-buf-2026-12-20-recyd-keon-coleman-14pt5",
-      "content_hash": "aa43bb3dae99a52d7487a1e6cc56e958eb1d63dde8a2c2e2dc14bd654faf7d55",
+      "content_hash": "aa95a28840f36f96879a28673ef80b601fed3267e14c87f4ee85557d83ed5193",
       "book": "Polymarket",
       "player_id": "00-0039901",
       "player_name": "Keon Coleman",
@@ -91,26 +91,26 @@
       "market": "receiving_yards",
       "line": 14.5,
       "fair_line": 19.5,
-      "over_odds": -138,
+      "over_odds": -144,
       "under_odds": -122,
-      "observed_at": "2026-12-15T16:31:23.671174+00:00",
+      "observed_at": "2026-12-15T16:46:31.061542+00:00",
       "source": "https://clob.polymarket.com",
-      "liquidity_usd": 9.86,
+      "liquidity_usd": 19.47,
       "over_token_id": "836098462511657440704620791759001100575558030424201585955095533273938395136",
       "under_token_id": "836098462511657440704620791759001100575558030424201585955095533273938395137",
-      "over_ask_price": 0.58,
+      "over_ask_price": 0.59,
       "under_ask_price": 0.55,
-      "over_ask_depth_usd": 9.86,
-      "under_ask_depth_usd": 22.55,
+      "over_ask_depth_usd": 19.47,
+      "under_ask_depth_usd": 45.65,
       "event_title": "Bears vs. Bills - Player Props",
       "end_date": "2026-12-20T01:20:00Z",
       "evaluation": {
         "is_qualified": true,
         "status": "OBSERVED",
         "best_side": "OVER",
-        "prob_edge": 0.272,
-        "break_even_adv": 0.2721,
-        "expected_return": 0.4693,
+        "prob_edge": 0.262,
+        "break_even_adv": 0.2618,
+        "expected_return": 0.4436,
         "actionable_stake": 0.0,
         "catalyst": "none",
         "injury_context": "",
@@ -118,7 +118,7 @@
       },
       "verification_engine": "verification.v1",
       "verification_status": "OBSERVED",
-      "verification_receipt_id": "pmr_91d1d21d47aa3770",
+      "verification_receipt_id": "pmr_9fdb6a368c14b5bb",
       "verification_clauses": [
         {
           "clause_id": "V1_receipt",
@@ -132,7 +132,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.004,
+          "actual": 0.005,
           "threshold": 90.0,
           "passed": true
         },
@@ -145,154 +145,8 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-15T16:31:23.663982+00:00",
-      "quoted_at": "2026-12-15T16:31:23.671174+00:00"
-    },
-    {
-      "quote_id": "pm_9df52a0cacf9ba8e",
-      "provider_quote_id": "7830611",
-      "receipt_id": "pm_9df52a0cacf9ba8e",
-      "source_url": "https://polymarket.com/market/nfl-chi-buf-2026-12-20-recyd-keon-coleman-19pt5",
-      "content_hash": "9df52a0cacf9ba8e14b528e14d6d221fc34ddfb5fb9a6026b082a81dff7ad622",
-      "book": "Polymarket",
-      "player_id": "00-0039901",
-      "player_name": "Keon Coleman",
-      "team": "BUF",
-      "opponent": "NE",
-      "game_id": "2026_13_BUF_NE",
-      "position": "WR",
-      "market": "receiving_yards",
-      "line": 19.5,
-      "fair_line": 19.5,
-      "over_odds": -100,
-      "under_odds": -163,
-      "observed_at": "2026-12-15T16:31:23.671175+00:00",
-      "source": "https://clob.polymarket.com",
-      "liquidity_usd": 12.0,
-      "over_token_id": "638718191802068970813036333368249391711421794721407861796316719430659735552",
-      "under_token_id": "638718191802068970813036333368249391711421794721407861796316719430659735553",
-      "over_ask_price": 0.5,
-      "under_ask_price": 0.62,
-      "over_ask_depth_usd": 12.0,
-      "under_ask_depth_usd": 23.56,
-      "event_title": "Bears vs. Bills - Player Props",
-      "end_date": "2026-12-20T01:20:00Z",
-      "evaluation": {
-        "is_qualified": true,
-        "status": "OBSERVED",
-        "best_side": "OVER",
-        "prob_edge": 0.2159,
-        "break_even_adv": 0.2159,
-        "expected_return": 0.4319,
-        "actionable_stake": 0.0,
-        "catalyst": "none",
-        "injury_context": "",
-        "method": "normal-approximation (see viewer line simulator)"
-      },
-      "verification_engine": "verification.v1",
-      "verification_status": "OBSERVED",
-      "verification_receipt_id": "pmr_f725a66b91dda8e1",
-      "verification_clauses": [
-        {
-          "clause_id": "V1_receipt",
-          "description": "receipt log match for (market, book, payload hash)",
-          "operator": "==",
-          "actual": "receipt_found",
-          "threshold": "receipt_found",
-          "passed": true
-        },
-        {
-          "clause_id": "V2_staleness",
-          "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
-          "operator": "<=",
-          "actual": 0.004,
-          "threshold": 90.0,
-          "passed": true
-        },
-        {
-          "clause_id": "V3_conflict",
-          "description": "sharp-book no-vig divergence (percentage points); None = uncheckable (fewer sharp quotes than min_sharp_books)",
-          "operator": "<=",
-          "actual": null,
-          "threshold": 5.0,
-          "passed": false
-        }
-      ],
-      "verification_checked_at": "2026-12-15T16:31:23.663982+00:00",
-      "quoted_at": "2026-12-15T16:31:23.671175+00:00"
-    },
-    {
-      "quote_id": "pm_5e62ea964a4a1026",
-      "provider_quote_id": "7830643",
-      "receipt_id": "pm_5e62ea964a4a1026",
-      "source_url": "https://polymarket.com/market/nfl-chi-buf-2026-12-20-recyd-luther-burden-iii-29pt5",
-      "content_hash": "5e62ea964a4a1026310e14619830a7ee3b2b50d5e6d998482959397d81068455",
-      "book": "Polymarket",
-      "player_id": "00-0040735",
-      "player_name": "Luther Burden III",
-      "team": "CHI",
-      "opponent": "JAX",
-      "game_id": "2026_13_JAX_CHI",
-      "position": "WR",
-      "market": "receiving_yards",
-      "line": 29.5,
-      "fair_line": 37.5,
-      "over_odds": -376,
-      "under_odds": 170,
-      "observed_at": "2026-12-15T16:31:23.671176+00:00",
-      "source": "https://clob.polymarket.com",
-      "liquidity_usd": 19.98,
-      "over_token_id": "897773586468537548360404431960756843978899546337648965935593680135197294592",
-      "under_token_id": "897773586468537548360404431960756843978899546337648965935593680135197294593",
-      "over_ask_price": 0.79,
-      "under_ask_price": 0.37,
-      "over_ask_depth_usd": 35.55,
-      "under_ask_depth_usd": 19.98,
-      "event_title": "Bears vs. Bills - Player Props",
-      "end_date": "2026-12-20T01:20:00Z",
-      "evaluation": {
-        "is_qualified": false,
-        "status": "OBSERVED",
-        "best_side": "OVER",
-        "prob_edge": 0.0132,
-        "break_even_adv": 0.0133,
-        "expected_return": 0.0169,
-        "actionable_stake": 0.0,
-        "catalyst": "none",
-        "injury_context": "",
-        "method": "normal-approximation (see viewer line simulator)"
-      },
-      "verification_engine": "verification.v1",
-      "verification_status": "OBSERVED",
-      "verification_receipt_id": "pmr_0d6ac19d8bfe2aad",
-      "verification_clauses": [
-        {
-          "clause_id": "V1_receipt",
-          "description": "receipt log match for (market, book, payload hash)",
-          "operator": "==",
-          "actual": "receipt_found",
-          "threshold": "receipt_found",
-          "passed": true
-        },
-        {
-          "clause_id": "V2_staleness",
-          "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
-          "operator": "<=",
-          "actual": 0.004,
-          "threshold": 90.0,
-          "passed": true
-        },
-        {
-          "clause_id": "V3_conflict",
-          "description": "sharp-book no-vig divergence (percentage points); None = uncheckable (fewer sharp quotes than min_sharp_books)",
-          "operator": "<=",
-          "actual": null,
-          "threshold": 5.0,
-          "passed": false
-        }
-      ],
-      "verification_checked_at": "2026-12-15T16:31:23.663982+00:00",
-      "quoted_at": "2026-12-15T16:31:23.671176+00:00"
+      "verification_checked_at": "2026-12-15T16:46:31.056176+00:00",
+      "quoted_at": "2026-12-15T16:46:31.061542+00:00"
     },
     {
       "quote_id": "pm_7d0d5327a80489cb",
@@ -312,7 +166,7 @@
       "fair_line": 37.5,
       "over_odds": -127,
       "under_odds": -133,
-      "observed_at": "2026-12-15T16:31:23.671177+00:00",
+      "observed_at": "2026-12-15T16:46:31.061543+00:00",
       "source": "https://clob.polymarket.com",
       "liquidity_usd": 10.08,
       "over_token_id": "807562217054293649734938560720625592588197041334136333076605835980337840128",
@@ -351,7 +205,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.004,
+          "actual": 0.005,
           "threshold": 90.0,
           "passed": true
         },
@@ -364,81 +218,8 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-15T16:31:23.663982+00:00",
-      "quoted_at": "2026-12-15T16:31:23.671177+00:00"
-    },
-    {
-      "quote_id": "pm_5f43953a1681071d",
-      "provider_quote_id": "7830661",
-      "receipt_id": "pm_5f43953a1681071d",
-      "source_url": "https://polymarket.com/market/nfl-chi-buf-2026-12-20-recyd-rome-odunze-59pt5",
-      "content_hash": "5f43953a1681071daeeba750e5ee40a8d12b2fdf9f65ef7fbc74d62cf205e3bd",
-      "book": "Polymarket",
-      "player_id": "00-0039919",
-      "player_name": "Rome Odunze",
-      "team": "CHI",
-      "opponent": "JAX",
-      "game_id": "2026_13_JAX_CHI",
-      "position": "WR",
-      "market": "receiving_yards",
-      "line": 59.5,
-      "fair_line": 38.0,
-      "over_odds": -150,
-      "under_odds": -117,
-      "observed_at": "2026-12-15T16:31:23.671178+00:00",
-      "source": "https://clob.polymarket.com",
-      "liquidity_usd": 9.0,
-      "over_token_id": "469744971084214593525549237108955529788574616638059612358998177713043275776",
-      "under_token_id": "469744971084214593525549237108955529788574616638059612358998177713043275777",
-      "over_ask_price": 0.6,
-      "under_ask_price": 0.54,
-      "over_ask_depth_usd": 9.0,
-      "under_ask_depth_usd": 19.98,
-      "event_title": "Bears vs. Bills - Player Props",
-      "end_date": "2026-12-20T01:20:00Z",
-      "evaluation": {
-        "is_qualified": true,
-        "status": "OBSERVED",
-        "best_side": "UNDER",
-        "prob_edge": -0.405,
-        "break_even_adv": 0.2659,
-        "expected_return": 0.4931,
-        "actionable_stake": 0.0,
-        "catalyst": "none",
-        "injury_context": "",
-        "method": "normal-approximation (see viewer line simulator)"
-      },
-      "verification_engine": "verification.v1",
-      "verification_status": "OBSERVED",
-      "verification_receipt_id": "pmr_577e130285426db5",
-      "verification_clauses": [
-        {
-          "clause_id": "V1_receipt",
-          "description": "receipt log match for (market, book, payload hash)",
-          "operator": "==",
-          "actual": "receipt_found",
-          "threshold": "receipt_found",
-          "passed": true
-        },
-        {
-          "clause_id": "V2_staleness",
-          "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
-          "operator": "<=",
-          "actual": 0.004,
-          "threshold": 90.0,
-          "passed": true
-        },
-        {
-          "clause_id": "V3_conflict",
-          "description": "sharp-book no-vig divergence (percentage points); None = uncheckable (fewer sharp quotes than min_sharp_books)",
-          "operator": "<=",
-          "actual": null,
-          "threshold": 5.0,
-          "passed": false
-        }
-      ],
-      "verification_checked_at": "2026-12-15T16:31:23.663982+00:00",
-      "quoted_at": "2026-12-15T16:31:23.671178+00:00"
+      "verification_checked_at": "2026-12-15T16:46:31.056176+00:00",
+      "quoted_at": "2026-12-15T16:46:31.061543+00:00"
     },
     {
       "quote_id": "pm_cdc7d325753c1949",
@@ -458,7 +239,7 @@
       "fair_line": 38.0,
       "over_odds": -100,
       "under_odds": -170,
-      "observed_at": "2026-12-15T16:31:23.671179+00:00",
+      "observed_at": "2026-12-15T16:46:31.061544+00:00",
       "source": "https://clob.polymarket.com",
       "liquidity_usd": 9.0,
       "over_token_id": "578415984317592504051403685975080572189392813763374756241705075901831577600",
@@ -497,7 +278,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.004,
+          "actual": 0.005,
           "threshold": 90.0,
           "passed": true
         },
@@ -510,8 +291,8 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-15T16:31:23.663982+00:00",
-      "quoted_at": "2026-12-15T16:31:23.671179+00:00"
+      "verification_checked_at": "2026-12-15T16:46:31.056176+00:00",
+      "quoted_at": "2026-12-15T16:46:31.061544+00:00"
     },
     {
       "quote_id": "pm_540c6eaf2cbacc12",
@@ -531,7 +312,7 @@
       "fair_line": 25.0,
       "over_odds": -133,
       "under_odds": -133,
-      "observed_at": "2026-12-15T16:31:23.671180+00:00",
+      "observed_at": "2026-12-15T16:46:31.061545+00:00",
       "source": "https://clob.polymarket.com",
       "liquidity_usd": 10.83,
       "over_token_id": "764419932018321818793877578027231040056770625859219556172575793806466613248",
@@ -570,7 +351,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.004,
+          "actual": 0.005,
           "threshold": 90.0,
           "passed": true
         },
@@ -583,8 +364,8 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-15T16:31:23.663982+00:00",
-      "quoted_at": "2026-12-15T16:31:23.671180+00:00"
+      "verification_checked_at": "2026-12-15T16:46:31.056176+00:00",
+      "quoted_at": "2026-12-15T16:46:31.061545+00:00"
     },
     {
       "quote_id": "pm_9c408361719bcf65",
@@ -604,7 +385,7 @@
       "fair_line": 25.0,
       "over_odds": 156,
       "under_odds": -257,
-      "observed_at": "2026-12-15T16:31:23.671181+00:00",
+      "observed_at": "2026-12-15T16:46:31.061546+00:00",
       "source": "https://clob.polymarket.com",
       "liquidity_usd": 11.7,
       "over_token_id": "714761913608998652505911684444345160717039687640831035034968696669050241024",
@@ -643,7 +424,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.004,
+          "actual": 0.005,
           "threshold": 90.0,
           "passed": true
         },
@@ -656,15 +437,15 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-15T16:31:23.663982+00:00",
-      "quoted_at": "2026-12-15T16:31:23.671181+00:00"
+      "verification_checked_at": "2026-12-15T16:46:31.056176+00:00",
+      "quoted_at": "2026-12-15T16:46:31.061546+00:00"
     },
     {
-      "quote_id": "pm_0ee8711c0d99f507",
+      "quote_id": "pm_eba3b5fe9dda1d0b",
       "provider_quote_id": "7828115",
-      "receipt_id": "pm_0ee8711c0d99f507",
+      "receipt_id": "pm_eba3b5fe9dda1d0b",
       "source_url": "https://polymarket.com/market/nfl-sea-phi-2026-12-19-recyd-cooper-kupp-9pt5",
-      "content_hash": "0ee8711c0d99f5075f0fa9ef8432753acba050a851d9d0b323abba27cebadd0b",
+      "content_hash": "eba3b5fe9dda1d0bf49b6341d0d8be2740f76598f567ce40f35ab266caf76059",
       "book": "Polymarket",
       "player_id": "00-0033908",
       "player_name": "Cooper Kupp",
@@ -675,16 +456,16 @@
       "market": "receiving_yards",
       "line": 9.5,
       "fair_line": 31.5,
-      "over_odds": -285,
+      "over_odds": -270,
       "under_odds": 138,
-      "observed_at": "2026-12-15T16:31:23.671182+00:00",
+      "observed_at": "2026-12-15T16:46:31.061547+00:00",
       "source": "https://clob.polymarket.com",
-      "liquidity_usd": 10.36,
+      "liquidity_usd": 10.22,
       "over_token_id": "534199398543654462913228179552235846291098773317568969403209120755352600576",
       "under_token_id": "534199398543654462913228179552235846291098773317568969403209120755352600577",
-      "over_ask_price": 0.74,
+      "over_ask_price": 0.73,
       "under_ask_price": 0.42,
-      "over_ask_depth_usd": 10.36,
+      "over_ask_depth_usd": 10.22,
       "under_ask_depth_usd": 19.32,
       "event_title": "Seahawks vs. Eagles - Player Props",
       "end_date": "2026-12-19T22:00:00Z",
@@ -692,9 +473,9 @@
         "is_qualified": true,
         "status": "OBSERVED",
         "best_side": "OVER",
-        "prob_edge": 0.21,
-        "break_even_adv": 0.2097,
-        "expected_return": 0.2833,
+        "prob_edge": 0.22,
+        "break_even_adv": 0.2203,
+        "expected_return": 0.3019,
         "actionable_stake": 0.0,
         "catalyst": "none",
         "injury_context": "",
@@ -702,7 +483,7 @@
       },
       "verification_engine": "verification.v1",
       "verification_status": "OBSERVED",
-      "verification_receipt_id": "pmr_51a5d8c23820c525",
+      "verification_receipt_id": "pmr_5b4ae08377ab8d40",
       "verification_clauses": [
         {
           "clause_id": "V1_receipt",
@@ -716,7 +497,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.004,
+          "actual": 0.005,
           "threshold": 90.0,
           "passed": true
         },
@@ -729,8 +510,8 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-15T16:31:23.663982+00:00",
-      "quoted_at": "2026-12-15T16:31:23.671182+00:00"
+      "verification_checked_at": "2026-12-15T16:46:31.056176+00:00",
+      "quoted_at": "2026-12-15T16:46:31.061547+00:00"
     },
     {
       "quote_id": "pm_f4c45706d08c6747",
@@ -750,7 +531,7 @@
       "fair_line": 31.5,
       "over_odds": -113,
       "under_odds": -144,
-      "observed_at": "2026-12-15T16:31:23.671183+00:00",
+      "observed_at": "2026-12-15T16:46:31.061548+00:00",
       "source": "https://clob.polymarket.com",
       "liquidity_usd": 9.01,
       "over_token_id": "455340356274588877447056239902676419755743149449060644112540649730892365824",
@@ -789,7 +570,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.004,
+          "actual": 0.005,
           "threshold": 90.0,
           "passed": true
         },
@@ -802,15 +583,15 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-15T16:31:23.663982+00:00",
-      "quoted_at": "2026-12-15T16:31:23.671183+00:00"
+      "verification_checked_at": "2026-12-15T16:46:31.056176+00:00",
+      "quoted_at": "2026-12-15T16:46:31.061548+00:00"
     },
     {
-      "quote_id": "pm_6ce7a2f6edfebb6e",
-      "provider_quote_id": "7828134",
-      "receipt_id": "pm_6ce7a2f6edfebb6e",
-      "source_url": "https://polymarket.com/market/nfl-sea-phi-2026-12-19-recyd-jaxon-smith-njigba-89pt5",
-      "content_hash": "6ce7a2f6edfebb6e726b6a74613bf2aec9f9077494d7e6abb8a921f667f884e0",
+      "quote_id": "pm_eaadbefb70bc15e2",
+      "provider_quote_id": "7828135",
+      "receipt_id": "pm_eaadbefb70bc15e2",
+      "source_url": "https://polymarket.com/market/nfl-sea-phi-2026-12-19-recyd-jaxon-smith-njigba-99pt5",
+      "content_hash": "eaadbefb70bc15e268f279e652be0128376f2255e06416c3319962652410dcd0",
       "book": "Polymarket",
       "player_id": "00-0038543",
       "player_name": "Jaxon Smith-Njigba",
@@ -819,28 +600,28 @@
       "game_id": "2026_13_DAL_SEA",
       "position": "WR",
       "market": "receiving_yards",
-      "line": 89.5,
+      "line": 99.5,
       "fair_line": 93.5,
-      "over_odds": -170,
-      "under_odds": -104,
-      "observed_at": "2026-12-15T16:31:23.671184+00:00",
+      "over_odds": -133,
+      "under_odds": -133,
+      "observed_at": "2026-12-15T16:46:31.061549+00:00",
       "source": "https://clob.polymarket.com",
-      "liquidity_usd": 8.82,
-      "over_token_id": "604387409630174622845401196830800854737157000080660652034450693472068304896",
-      "under_token_id": "604387409630174622845401196830800854737157000080660652034450693472068304897",
-      "over_ask_price": 0.63,
-      "under_ask_price": 0.51,
-      "over_ask_depth_usd": 8.82,
-      "under_ask_depth_usd": 19.38,
+      "liquidity_usd": 21.09,
+      "over_token_id": "533957211002400233071386072998686557122588409430311486931958246017702297600",
+      "under_token_id": "533957211002400233071386072998686557122588409430311486931958246017702297601",
+      "over_ask_price": 0.57,
+      "under_ask_price": 0.57,
+      "over_ask_depth_usd": 21.09,
+      "under_ask_depth_usd": 42.75,
       "event_title": "Seahawks vs. Eagles - Player Props",
       "end_date": "2026-12-19T22:00:00Z",
       "evaluation": {
         "is_qualified": false,
         "status": "OBSERVED",
-        "best_side": "OVER",
-        "prob_edge": 0.0023,
-        "break_even_adv": 0.0026,
-        "expected_return": 0.0042,
+        "best_side": "UNDER",
+        "prob_edge": -0.0405,
+        "break_even_adv": -0.1003,
+        "expected_return": -0.1757,
         "actionable_stake": 0.0,
         "catalyst": "none",
         "injury_context": "",
@@ -848,7 +629,7 @@
       },
       "verification_engine": "verification.v1",
       "verification_status": "OBSERVED",
-      "verification_receipt_id": "pmr_769cd672009b017b",
+      "verification_receipt_id": "pmr_45021a8c6fbdf09e",
       "verification_clauses": [
         {
           "clause_id": "V1_receipt",
@@ -862,7 +643,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.004,
+          "actual": 0.005,
           "threshold": 90.0,
           "passed": true
         },
@@ -875,8 +656,8 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-15T16:31:23.663982+00:00",
-      "quoted_at": "2026-12-15T16:31:23.671184+00:00"
+      "verification_checked_at": "2026-12-15T16:46:31.056176+00:00",
+      "quoted_at": "2026-12-15T16:46:31.061549+00:00"
     },
     {
       "quote_id": "pm_3860c8b5c4de01a2",
@@ -896,7 +677,7 @@
       "fair_line": 93.5,
       "over_odds": 117,
       "under_odds": -186,
-      "observed_at": "2026-12-15T16:31:23.671185+00:00",
+      "observed_at": "2026-12-15T16:46:31.061550+00:00",
       "source": "https://clob.polymarket.com",
       "liquidity_usd": 11.04,
       "over_token_id": "730151442413540344010980860644938406291073854974245859358035706848993083392",
@@ -935,7 +716,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.004,
+          "actual": 0.005,
           "threshold": 90.0,
           "passed": true
         },
@@ -948,15 +729,15 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-15T16:31:23.663982+00:00",
-      "quoted_at": "2026-12-15T16:31:23.671185+00:00"
+      "verification_checked_at": "2026-12-15T16:46:31.056176+00:00",
+      "quoted_at": "2026-12-15T16:46:31.061550+00:00"
     },
     {
-      "quote_id": "pm_cc8952b4c5ca67b6",
+      "quote_id": "pm_e73353d81f2f471c",
       "provider_quote_id": "7828140",
-      "receipt_id": "pm_cc8952b4c5ca67b6",
+      "receipt_id": "pm_e73353d81f2f471c",
       "source_url": "https://polymarket.com/market/nfl-sea-phi-2026-12-19-recyd-rashid-shaheed-9pt5",
-      "content_hash": "cc8952b4c5ca67b6e402623d328aab5e4a8ddab819e8cc5bc8aa308182b76c80",
+      "content_hash": "e73353d81f2f471ca9c54cd68bef260ba22c4ce0156b72d89a968031fcb147dc",
       "book": "Polymarket",
       "player_id": "00-0037545",
       "player_name": "Rashid Shaheed",
@@ -967,16 +748,16 @@
       "market": "receiving_yards",
       "line": 9.5,
       "fair_line": 19.5,
-      "over_odds": -213,
+      "over_odds": -245,
       "under_odds": 127,
-      "observed_at": "2026-12-15T16:31:23.671186+00:00",
+      "observed_at": "2026-12-15T16:46:31.061551+00:00",
       "source": "https://clob.polymarket.com",
-      "liquidity_usd": 3.4,
+      "liquidity_usd": 43.56,
       "over_token_id": "565809214118013220068815904752408619919348843428293275987375555881373532160",
       "under_token_id": "565809214118013220068815904752408619919348843428293275987375555881373532161",
-      "over_ask_price": 0.68,
+      "over_ask_price": 0.71,
       "under_ask_price": 0.44,
-      "over_ask_depth_usd": 3.4,
+      "over_ask_depth_usd": 112.18,
       "under_ask_depth_usd": 43.56,
       "event_title": "Seahawks vs. Eagles - Player Props",
       "end_date": "2026-12-19T22:00:00Z",
@@ -984,9 +765,9 @@
         "is_qualified": true,
         "status": "OBSERVED",
         "best_side": "OVER",
-        "prob_edge": 0.2566,
-        "break_even_adv": 0.2561,
-        "expected_return": 0.3763,
+        "prob_edge": 0.2266,
+        "break_even_adv": 0.2265,
+        "expected_return": 0.3189,
         "actionable_stake": 0.0,
         "catalyst": "none",
         "injury_context": "",
@@ -994,7 +775,7 @@
       },
       "verification_engine": "verification.v1",
       "verification_status": "OBSERVED",
-      "verification_receipt_id": "pmr_8d6914c29d948f4a",
+      "verification_receipt_id": "pmr_bc32848d5748631c",
       "verification_clauses": [
         {
           "clause_id": "V1_receipt",
@@ -1008,7 +789,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.004,
+          "actual": 0.005,
           "threshold": 90.0,
           "passed": true
         },
@@ -1021,15 +802,15 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-15T16:31:23.663982+00:00",
-      "quoted_at": "2026-12-15T16:31:23.671186+00:00"
+      "verification_checked_at": "2026-12-15T16:46:31.056176+00:00",
+      "quoted_at": "2026-12-15T16:46:31.061551+00:00"
     },
     {
-      "quote_id": "pm_0a11b9f664c79233",
+      "quote_id": "pm_33f6e27b5ccd1b38",
       "provider_quote_id": "7828142",
-      "receipt_id": "pm_0a11b9f664c79233",
+      "receipt_id": "pm_33f6e27b5ccd1b38",
       "source_url": "https://polymarket.com/market/nfl-sea-phi-2026-12-19-recyd-rashid-shaheed-19pt5",
-      "content_hash": "0a11b9f664c792339ce21d464c1621f20c7ba16d1edcf06f44ae3627f5ef9dd8",
+      "content_hash": "33f6e27b5ccd1b3824d6f41483b9b3f921286f6fd48ac2cce6b348be3e218ca3",
       "book": "Polymarket",
       "player_id": "00-0037545",
       "player_name": "Rashid Shaheed",
@@ -1042,7 +823,7 @@
       "fair_line": 19.5,
       "over_odds": 104,
       "under_odds": -170,
-      "observed_at": "2026-12-15T16:31:23.671187+00:00",
+      "observed_at": "2026-12-15T16:46:31.061552+00:00",
       "source": "https://clob.polymarket.com",
       "liquidity_usd": 8.82,
       "over_token_id": "686965810741943520726085638903261918245229130780203380178952314676580450304",
@@ -1050,7 +831,7 @@
       "over_ask_price": 0.49,
       "under_ask_price": 0.63,
       "over_ask_depth_usd": 8.82,
-      "under_ask_depth_usd": 24.57,
+      "under_ask_depth_usd": 23.94,
       "event_title": "Seahawks vs. Eagles - Player Props",
       "end_date": "2026-12-19T22:00:00Z",
       "evaluation": {
@@ -1067,7 +848,7 @@
       },
       "verification_engine": "verification.v1",
       "verification_status": "OBSERVED",
-      "verification_receipt_id": "pmr_1c74dc745b25c240",
+      "verification_receipt_id": "pmr_e28566d04ce93c84",
       "verification_clauses": [
         {
           "clause_id": "V1_receipt",
@@ -1081,7 +862,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.004,
+          "actual": 0.005,
           "threshold": 90.0,
           "passed": true
         },
@@ -1094,15 +875,15 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-15T16:31:23.663982+00:00",
-      "quoted_at": "2026-12-15T16:31:23.671187+00:00"
+      "verification_checked_at": "2026-12-15T16:46:31.056176+00:00",
+      "quoted_at": "2026-12-15T16:46:31.061552+00:00"
     },
     {
-      "quote_id": "pm_4ce4521ce52f9c2c",
+      "quote_id": "pm_4b9bd80dcdd0cf07",
       "provider_quote_id": "7827861",
-      "receipt_id": "pm_4ce4521ce52f9c2c",
+      "receipt_id": "pm_4b9bd80dcdd0cf07",
       "source_url": "https://polymarket.com/market/nfl-sf-lac-2026-12-18-recyd-george-kittle-39pt5",
-      "content_hash": "4ce4521ce52f9c2c1e07e7ace26a38f836fa16d130a0084762794cee02ac1205",
+      "content_hash": "4b9bd80dcdd0cf073c1bce7ddbd8e0f88a10a01d4eb359f107efa199cd12ae2d",
       "book": "Polymarket",
       "player_id": "00-0033288",
       "player_name": "George Kittle",
@@ -1113,16 +894,16 @@
       "market": "receiving_yards",
       "line": 39.5,
       "fair_line": 45.0,
-      "over_odds": -223,
+      "over_odds": -213,
       "under_odds": 127,
-      "observed_at": "2026-12-15T16:31:23.671188+00:00",
+      "observed_at": "2026-12-15T16:46:31.061553+00:00",
       "source": "https://clob.polymarket.com",
-      "liquidity_usd": 19.32,
+      "liquidity_usd": 3.4,
       "over_token_id": "695514842115963330665655089437401311864127801325139809635887442575518334976",
       "under_token_id": "695514842115963330665655089437401311864127801325139809635887442575518334977",
-      "over_ask_price": 0.69,
+      "over_ask_price": 0.68,
       "under_ask_price": 0.44,
-      "over_ask_depth_usd": 19.32,
+      "over_ask_depth_usd": 3.4,
       "under_ask_depth_usd": 26.4,
       "event_title": "49ers vs. Chargers - Player Props",
       "end_date": "2026-12-18T01:15:00Z",
@@ -1130,9 +911,9 @@
         "is_qualified": false,
         "status": "OBSERVED",
         "best_side": "OVER",
-        "prob_edge": 0.0382,
-        "break_even_adv": 0.0378,
-        "expected_return": 0.0548,
+        "prob_edge": 0.0482,
+        "break_even_adv": 0.0477,
+        "expected_return": 0.0701,
         "actionable_stake": 0.0,
         "catalyst": "none",
         "injury_context": "",
@@ -1140,7 +921,7 @@
       },
       "verification_engine": "verification.v1",
       "verification_status": "OBSERVED",
-      "verification_receipt_id": "pmr_0c02b1f4337c0de6",
+      "verification_receipt_id": "pmr_cb3e284e64922696",
       "verification_clauses": [
         {
           "clause_id": "V1_receipt",
@@ -1154,7 +935,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.004,
+          "actual": 0.005,
           "threshold": 90.0,
           "passed": true
         },
@@ -1167,88 +948,15 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-15T16:31:23.663982+00:00",
-      "quoted_at": "2026-12-15T16:31:23.671188+00:00"
+      "verification_checked_at": "2026-12-15T16:46:31.056176+00:00",
+      "quoted_at": "2026-12-15T16:46:31.061553+00:00"
     },
     {
-      "quote_id": "pm_42a3c30b35446bb3",
-      "provider_quote_id": "7827869",
-      "receipt_id": "pm_42a3c30b35446bb3",
-      "source_url": "https://polymarket.com/market/nfl-sf-lac-2026-12-18-recyd-keenan-allen-29pt5",
-      "content_hash": "42a3c30b35446bb3fc9d98b42dcfa401af5338e62863ca121a9af233bbdde2b8",
-      "book": "Polymarket",
-      "player_id": "00-0030279",
-      "player_name": "Keenan Allen",
-      "team": "SF",
-      "opponent": "NYG",
-      "game_id": "2026_13_SF_NYG",
-      "position": "WR",
-      "market": "receiving_yards",
-      "line": 29.5,
-      "fair_line": 38.0,
-      "over_odds": -113,
-      "under_odds": -133,
-      "observed_at": "2026-12-15T16:31:23.671189+00:00",
-      "source": "https://clob.polymarket.com",
-      "liquidity_usd": 2.65,
-      "over_token_id": "621656389183973753069998275509638814280900455751103318129034382166634528768",
-      "under_token_id": "621656389183973753069998275509638814280900455751103318129034382166634528769",
-      "over_ask_price": 0.53,
-      "under_ask_price": 0.57,
-      "over_ask_depth_usd": 2.65,
-      "under_ask_depth_usd": 41.04,
-      "event_title": "49ers vs. Chargers - Player Props",
-      "end_date": "2026-12-18T01:15:00Z",
-      "evaluation": {
-        "is_qualified": true,
-        "status": "OBSERVED",
-        "best_side": "OVER",
-        "prob_edge": 0.2768,
-        "break_even_adv": 0.2763,
-        "expected_return": 0.5208,
-        "actionable_stake": 0.0,
-        "catalyst": "none",
-        "injury_context": "",
-        "method": "normal-approximation (see viewer line simulator)"
-      },
-      "verification_engine": "verification.v1",
-      "verification_status": "OBSERVED",
-      "verification_receipt_id": "pmr_1d04ee98a38a2ffe",
-      "verification_clauses": [
-        {
-          "clause_id": "V1_receipt",
-          "description": "receipt log match for (market, book, payload hash)",
-          "operator": "==",
-          "actual": "receipt_found",
-          "threshold": "receipt_found",
-          "passed": true
-        },
-        {
-          "clause_id": "V2_staleness",
-          "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
-          "operator": "<=",
-          "actual": 0.004,
-          "threshold": 90.0,
-          "passed": true
-        },
-        {
-          "clause_id": "V3_conflict",
-          "description": "sharp-book no-vig divergence (percentage points); None = uncheckable (fewer sharp quotes than min_sharp_books)",
-          "operator": "<=",
-          "actual": null,
-          "threshold": 5.0,
-          "passed": false
-        }
-      ],
-      "verification_checked_at": "2026-12-15T16:31:23.663982+00:00",
-      "quoted_at": "2026-12-15T16:31:23.671189+00:00"
-    },
-    {
-      "quote_id": "pm_42ac192527259e63",
+      "quote_id": "pm_38df5ba3d01098fd",
       "provider_quote_id": "7827870",
-      "receipt_id": "pm_42ac192527259e63",
+      "receipt_id": "pm_38df5ba3d01098fd",
       "source_url": "https://polymarket.com/market/nfl-sf-lac-2026-12-18-recyd-keenan-allen-39pt5",
-      "content_hash": "42ac192527259e6350d975f68c1c7a6ec944717cddedcf96dff96abe9d041acb",
+      "content_hash": "38df5ba3d01098fdc3e9eb967d40aa79d7ed3474c7512bc3a931e6215403bbb2",
       "book": "Polymarket",
       "player_id": "00-0030279",
       "player_name": "Keenan Allen",
@@ -1261,7 +969,7 @@
       "fair_line": 38.0,
       "over_odds": 156,
       "under_odds": -245,
-      "observed_at": "2026-12-15T16:31:23.671190+00:00",
+      "observed_at": "2026-12-15T16:46:31.061554+00:00",
       "source": "https://clob.polymarket.com",
       "liquidity_usd": 1.95,
       "over_token_id": "533584041046589645676259606270866682450773782514354534529378415896606801920",
@@ -1269,7 +977,7 @@
       "over_ask_price": 0.39,
       "under_ask_price": 0.71,
       "over_ask_depth_usd": 1.95,
-      "under_ask_depth_usd": 41.89,
+      "under_ask_depth_usd": 40.47,
       "event_title": "49ers vs. Chargers - Player Props",
       "end_date": "2026-12-18T01:15:00Z",
       "evaluation": {
@@ -1286,7 +994,7 @@
       },
       "verification_engine": "verification.v1",
       "verification_status": "OBSERVED",
-      "verification_receipt_id": "pmr_2f443c90775c89d1",
+      "verification_receipt_id": "pmr_216291f6f75a35e1",
       "verification_clauses": [
         {
           "clause_id": "V1_receipt",
@@ -1300,7 +1008,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.004,
+          "actual": 0.005,
           "threshold": 90.0,
           "passed": true
         },
@@ -1313,15 +1021,15 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-15T16:31:23.663982+00:00",
-      "quoted_at": "2026-12-15T16:31:23.671190+00:00"
+      "verification_checked_at": "2026-12-15T16:46:31.056176+00:00",
+      "quoted_at": "2026-12-15T16:46:31.061554+00:00"
     },
     {
-      "quote_id": "pm_d2e1372cd5fdd6e6",
+      "quote_id": "pm_a3ef5512fc59bc09",
       "provider_quote_id": "7827876",
-      "receipt_id": "pm_d2e1372cd5fdd6e6",
+      "receipt_id": "pm_a3ef5512fc59bc09",
       "source_url": "https://polymarket.com/market/nfl-sf-lac-2026-12-18-recyd-ladd-mcconkey-39pt5",
-      "content_hash": "d2e1372cd5fdd6e678ddd6881409861c64f1eb376316b84a1e5c41dd743685ac",
+      "content_hash": "a3ef5512fc59bc09a1023fba2624889b2d3269d9a9faadf4c8a967bd7ecc2013",
       "book": "Polymarket",
       "player_id": "00-0039915",
       "player_name": "Ladd McConkey",
@@ -1332,16 +1040,16 @@
       "market": "receiving_yards",
       "line": 39.5,
       "fair_line": 36.5,
-      "over_odds": -285,
+      "over_odds": -335,
       "under_odds": 150,
-      "observed_at": "2026-12-15T16:31:23.671191+00:00",
+      "observed_at": "2026-12-15T16:46:31.061555+00:00",
       "source": "https://clob.polymarket.com",
-      "liquidity_usd": 3.7,
+      "liquidity_usd": 48.4,
       "over_token_id": "817194428016659874188203441195784090681752269474161593418256351148583682048",
       "under_token_id": "817194428016659874188203441195784090681752269474161593418256351148583682049",
-      "over_ask_price": 0.74,
+      "over_ask_price": 0.77,
       "under_ask_price": 0.4,
-      "over_ask_depth_usd": 3.7,
+      "over_ask_depth_usd": 125.51,
       "under_ask_depth_usd": 48.4,
       "event_title": "49ers vs. Chargers - Player Props",
       "end_date": "2026-12-18T01:15:00Z",
@@ -1349,7 +1057,7 @@
         "is_qualified": true,
         "status": "OBSERVED",
         "best_side": "UNDER",
-        "prob_edge": -0.1595,
+        "prob_edge": -0.1895,
         "break_even_adv": 0.0195,
         "expected_return": 0.0488,
         "actionable_stake": 0.0,
@@ -1359,7 +1067,7 @@
       },
       "verification_engine": "verification.v1",
       "verification_status": "OBSERVED",
-      "verification_receipt_id": "pmr_353375819c8d2796",
+      "verification_receipt_id": "pmr_88b6b0b2089b95de",
       "verification_clauses": [
         {
           "clause_id": "V1_receipt",
@@ -1373,7 +1081,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.004,
+          "actual": 0.005,
           "threshold": 90.0,
           "passed": true
         },
@@ -1386,15 +1094,15 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-15T16:31:23.663982+00:00",
-      "quoted_at": "2026-12-15T16:31:23.671191+00:00"
+      "verification_checked_at": "2026-12-15T16:46:31.056176+00:00",
+      "quoted_at": "2026-12-15T16:46:31.061555+00:00"
     },
     {
-      "quote_id": "pm_cac274793bae4e8d",
+      "quote_id": "pm_28191187baa0e872",
       "provider_quote_id": "7827877",
-      "receipt_id": "pm_cac274793bae4e8d",
+      "receipt_id": "pm_28191187baa0e872",
       "source_url": "https://polymarket.com/market/nfl-sf-lac-2026-12-18-recyd-ladd-mcconkey-49pt5",
-      "content_hash": "cac274793bae4e8dffa31a49f1391b855171f1fc2dc074c6a52486314794387f",
+      "content_hash": "28191187baa0e87205e2191f0b1af1220756be8d20fbdebfd265a7553e5a24ff",
       "book": "Polymarket",
       "player_id": "00-0039915",
       "player_name": "Ladd McConkey",
@@ -1405,16 +1113,16 @@
       "market": "receiving_yards",
       "line": 49.5,
       "fair_line": 36.5,
-      "over_odds": -156,
+      "over_odds": -194,
       "under_odds": 104,
-      "observed_at": "2026-12-15T16:31:23.671192+00:00",
+      "observed_at": "2026-12-15T16:46:31.061556+00:00",
       "source": "https://clob.polymarket.com",
-      "liquidity_usd": 3.05,
+      "liquidity_usd": 34.79,
       "over_token_id": "498734948675593784482408891124510731005471272024664622827141275931211988992",
       "under_token_id": "498734948675593784482408891124510731005471272024664622827141275931211988993",
-      "over_ask_price": 0.61,
+      "over_ask_price": 0.66,
       "under_ask_price": 0.49,
-      "over_ask_depth_usd": 3.05,
+      "over_ask_depth_usd": 81.84,
       "under_ask_depth_usd": 34.79,
       "event_title": "49ers vs. Chargers - Player Props",
       "end_date": "2026-12-18T01:15:00Z",
@@ -1422,7 +1130,7 @@
         "is_qualified": true,
         "status": "OBSERVED",
         "best_side": "UNDER",
-        "prob_edge": -0.2625,
+        "prob_edge": -0.3125,
         "break_even_adv": 0.1623,
         "expected_return": 0.3312,
         "actionable_stake": 0.0,
@@ -1432,7 +1140,7 @@
       },
       "verification_engine": "verification.v1",
       "verification_status": "OBSERVED",
-      "verification_receipt_id": "pmr_d66b5d800f8f798e",
+      "verification_receipt_id": "pmr_a20061573ef730e5",
       "verification_clauses": [
         {
           "clause_id": "V1_receipt",
@@ -1446,7 +1154,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.004,
+          "actual": 0.005,
           "threshold": 90.0,
           "passed": true
         },
@@ -1459,8 +1167,8 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-15T16:31:23.663982+00:00",
-      "quoted_at": "2026-12-15T16:31:23.671192+00:00"
+      "verification_checked_at": "2026-12-15T16:46:31.056176+00:00",
+      "quoted_at": "2026-12-15T16:46:31.061556+00:00"
     },
     {
       "quote_id": "pm_ebfabd8a843f5a44",
@@ -1480,7 +1188,7 @@
       "fair_line": 3.5,
       "over_odds": -525,
       "under_odds": 203,
-      "observed_at": "2026-12-15T16:31:23.671193+00:00",
+      "observed_at": "2026-12-15T16:46:31.061557+00:00",
       "source": "https://clob.polymarket.com",
       "liquidity_usd": 4.29,
       "over_token_id": "516674469334931922759724458445248856530920790720505053367950618491915075584",
@@ -1519,7 +1227,7 @@
           "clause_id": "V2_staleness",
           "description": "quote age vs time-to-kickoff-aware staleness limit (minutes)",
           "operator": "<=",
-          "actual": 0.004,
+          "actual": 0.005,
           "threshold": 90.0,
           "passed": true
         },
@@ -1532,15 +1240,15 @@
           "passed": false
         }
       ],
-      "verification_checked_at": "2026-12-15T16:31:23.663982+00:00",
-      "quoted_at": "2026-12-15T16:31:23.671193+00:00"
+      "verification_checked_at": "2026-12-15T16:46:31.056176+00:00",
+      "quoted_at": "2026-12-15T16:46:31.061557+00:00"
     }
   ],
-  "total_quotes": 21,
-  "polymarket_quotes_count": 21,
+  "total_quotes": 17,
+  "polymarket_quotes_count": 17,
   "verified_books_count": 0,
   "verified_quotes_count": 0,
-  "receipt_matched_quotes_count": 21,
+  "receipt_matched_quotes_count": 17,
   "slate": "2026-W13",
   "unverified_books": [
     "BetMGM",
@@ -1557,6 +1265,6 @@
     "Polymarket"
   ],
   "qualified_count": 0,
-  "polymarket_observed_at": "2026-12-15T16:31:23.671173+00:00",
+  "polymarket_observed_at": "2026-12-15T16:46:31.061541+00:00",
   "line_collisions_excluded_count": 0
 }
