@@ -2,30 +2,43 @@
   "schema_version": "feed-heartbeat.v1",
   "sports": {
     "nba": {
-      "last_success_at": "2026-12-07T13:07:53Z",
-      "last_success_quotes": 54,
+      "last_success_at": "2026-12-16T09:23:59Z",
+      "last_success_quotes": 103,
       "last_error": "empty/zero-event response: 0 Kalshi quotes",
-      "last_error_at": "2026-12-06T01:59:24Z",
-      "last_attempt_at": "2026-12-09T16:27:47Z",
+      "last_error_at": "2026-12-16T09:24:00Z",
+      "last_attempt_at": "2026-12-16T09:24:00Z",
       "schedule": {
-        "observed_at": "2026-12-09T16:27:47Z",
-        "state": "none",
-        "starts": []
+        "observed_at": "2026-12-16T09:24:00Z",
+        "state": "pending",
+        "starts": [
+          "2026-12-19T00:00:00Z",
+          "2026-12-19T00:00:00Z",
+          "2026-12-19T00:00:00Z",
+          "2026-12-19T00:30:00Z",
+          "2026-12-19T00:30:00Z",
+          "2026-12-19T00:30:00Z",
+          "2026-12-19T01:00:00Z",
+          "2026-12-19T01:00:00Z",
+          "2026-12-19T01:00:00Z",
+          "2026-12-19T01:00:00Z",
+          "2026-12-19T01:00:00Z",
+          "2026-12-19T01:00:00Z"
+        ]
       }
     },
     "nfl": {
-      "last_success_at": "2026-12-16T09:16:24Z",
-      "last_success_quotes": 70,
+      "last_success_at": "2026-12-16T09:24:07Z",
+      "last_success_quotes": 67,
       "last_error": "Remote end closed connection without response",
       "last_error_at": "2026-12-04T15:01:19Z",
-      "last_attempt_at": "2026-12-16T09:16:24Z",
+      "last_attempt_at": "2026-12-16T09:24:07Z",
       "schedule": {
         "observed_at": null,
         "state": null,
         "starts": []
       },
       "slate_state": {
-        "observed_at": "2026-12-16T09:16:24Z",
+        "observed_at": "2026-12-16T09:24:07Z",
         "state_since": "2026-12-02T01:55:20Z",
         "state": "OK",
         "detail": "slate '2026_w13' has 450 priced row(s)",
@@ -39,13 +52,13 @@
       },
       "line_collisions_excluded": 0,
       "fetch_counters": {
-        "observed_at": "2026-12-16T09:16:24Z",
+        "observed_at": "2026-12-16T09:24:07Z",
         "events": 15,
-        "matched": 70,
+        "matched": 67,
         "skipped_low_liquidity": 0,
         "skipped_off_slate": 130,
         "skipped_unparsed": 0,
-        "skipped_no_book": 587,
+        "skipped_no_book": 590,
         "unparsed_market_ids": [],
         "line_collisions_excluded": 0
       }
