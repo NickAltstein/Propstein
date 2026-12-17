@@ -3,9 +3,9 @@
     "ACTIVE": 511,
     "DOUBTFUL": 6,
     "INACTIVE": 9,
-    "IR": 397,
+    "IR": 398,
     "OUT": 15,
-    "QUESTIONABLE": 145
+    "QUESTIONABLE": 159
   },
   "crosswalk_stats": {
     "espn_matched": 798,
@@ -13,6 +13,19 @@
     "match_rate": 0.9975
   },
   "disagreements": [
+    {
+      "player_id": "00-0031136",
+      "sources": [
+        {
+          "category": "QUESTIONABLE",
+          "source": "espn_injuries"
+        },
+        {
+          "category": "ACTIVE",
+          "source": "nflverse_roster"
+        }
+      ]
+    },
     {
       "player_id": "00-0031408",
       "sources": [
@@ -53,19 +66,6 @@
       ]
     },
     {
-      "player_id": "00-0031763",
-      "sources": [
-        {
-          "category": "QUESTIONABLE",
-          "source": "espn_injuries"
-        },
-        {
-          "category": "ACTIVE",
-          "source": "nflverse_roster"
-        }
-      ]
-    },
-    {
       "player_id": "00-0032071",
       "sources": [
         {
@@ -79,7 +79,7 @@
       ]
     },
     {
-      "player_id": "00-0032387",
+      "player_id": "00-0032580",
       "sources": [
         {
           "category": "QUESTIONABLE",
@@ -92,7 +92,7 @@
       ]
     },
     {
-      "player_id": "00-0032580",
+      "player_id": "00-0033082",
       "sources": [
         {
           "category": "QUESTIONABLE",
@@ -209,7 +209,20 @@
       ]
     },
     {
-      "player_id": "00-0034391",
+      "player_id": "00-0034473",
+      "sources": [
+        {
+          "category": "QUESTIONABLE",
+          "source": "espn_injuries"
+        },
+        {
+          "category": "ACTIVE",
+          "source": "nflverse_roster"
+        }
+      ]
+    },
+    {
+      "player_id": "00-0034782",
       "sources": [
         {
           "category": "QUESTIONABLE",
@@ -313,19 +326,6 @@
       ]
     },
     {
-      "player_id": "00-0035039",
-      "sources": [
-        {
-          "category": "IR",
-          "source": "espn_injuries"
-        },
-        {
-          "category": "ACTIVE",
-          "source": "nflverse_roster"
-        }
-      ]
-    },
-    {
       "player_id": "00-0035229",
       "sources": [
         {
@@ -365,7 +365,7 @@
       ]
     },
     {
-      "player_id": "00-0035261",
+      "player_id": "00-0035254",
       "sources": [
         {
           "category": "QUESTIONABLE",
@@ -378,10 +378,10 @@
       ]
     },
     {
-      "player_id": "00-0035272",
+      "player_id": "00-0035261",
       "sources": [
         {
-          "category": "IR",
+          "category": "QUESTIONABLE",
           "source": "espn_injuries"
         },
         {
@@ -417,6 +417,19 @@
       ]
     },
     {
+      "player_id": "00-0035316",
+      "sources": [
+        {
+          "category": "QUESTIONABLE",
+          "source": "espn_injuries"
+        },
+        {
+          "category": "ACTIVE",
+          "source": "nflverse_roster"
+        }
+      ]
+    },
+    {
       "player_id": "00-0035357",
       "sources": [
         {
@@ -430,49 +443,10 @@
       ]
     },
     {
-      "player_id": "00-0035413",
-      "sources": [
-        {
-          "category": "QUESTIONABLE",
-          "source": "espn_injuries"
-        },
-        {
-          "category": "ACTIVE",
-          "source": "nflverse_roster"
-        }
-      ]
-    },
-    {
-      "player_id": "00-0035525",
-      "sources": [
-        {
-          "category": "IR",
-          "source": "espn_injuries"
-        },
-        {
-          "category": "ACTIVE",
-          "source": "nflverse_roster"
-        }
-      ]
-    },
-    {
       "player_id": "00-0035526",
       "sources": [
         {
           "category": "QUESTIONABLE",
-          "source": "espn_injuries"
-        },
-        {
-          "category": "ACTIVE",
-          "source": "nflverse_roster"
-        }
-      ]
-    },
-    {
-      "player_id": "00-0035594",
-      "sources": [
-        {
-          "category": "IR",
           "source": "espn_injuries"
         },
         {
@@ -573,7 +547,7 @@
       ]
     },
     {
-      "player_id": "00-0036222",
+      "player_id": "00-0036281",
       "sources": [
         {
           "category": "QUESTIONABLE",
@@ -586,20 +560,7 @@
       ]
     },
     {
-      "player_id": "00-0036224",
-      "sources": [
-        {
-          "category": "IR",
-          "source": "espn_injuries"
-        },
-        {
-          "category": "ACTIVE",
-          "source": "nflverse_roster"
-        }
-      ]
-    },
-    {
-      "player_id": "00-0036281",
+      "player_id": "00-0036286",
       "sources": [
         {
           "category": "QUESTIONABLE",
@@ -625,7 +586,7 @@
       ]
     },
     {
-      "player_id": "00-0036358",
+      "player_id": "00-0036375",
       "sources": [
         {
           "category": "QUESTIONABLE",
@@ -664,33 +625,7 @@
       ]
     },
     {
-      "player_id": "00-0036501",
-      "sources": [
-        {
-          "category": "QUESTIONABLE",
-          "source": "espn_injuries"
-        },
-        {
-          "category": "ACTIVE",
-          "source": "nflverse_roster"
-        }
-      ]
-    },
-    {
       "player_id": "00-0036504",
-      "sources": [
-        {
-          "category": "QUESTIONABLE",
-          "source": "espn_injuries"
-        },
-        {
-          "category": "ACTIVE",
-          "source": "nflverse_roster"
-        }
-      ]
-    },
-    {
-      "player_id": "00-0036550",
       "sources": [
         {
           "category": "QUESTIONABLE",
@@ -719,7 +654,7 @@
       "player_id": "00-0036563",
       "sources": [
         {
-          "category": "QUESTIONABLE",
+          "category": "OUT",
           "source": "espn_injuries"
         },
         {
@@ -768,7 +703,7 @@
       ]
     },
     {
-      "player_id": "00-0036825",
+      "player_id": "00-0036683",
       "sources": [
         {
           "category": "QUESTIONABLE",
@@ -781,7 +716,20 @@
       ]
     },
     {
-      "player_id": "00-0036844",
+      "player_id": "00-0036695",
+      "sources": [
+        {
+          "category": "QUESTIONABLE",
+          "source": "espn_injuries"
+        },
+        {
+          "category": "ACTIVE",
+          "source": "nflverse_roster"
+        }
+      ]
+    },
+    {
+      "player_id": "00-0036825",
       "sources": [
         {
           "category": "QUESTIONABLE",
@@ -833,6 +781,19 @@
       ]
     },
     {
+      "player_id": "00-0036932",
+      "sources": [
+        {
+          "category": "QUESTIONABLE",
+          "source": "espn_injuries"
+        },
+        {
+          "category": "ACTIVE",
+          "source": "nflverse_roster"
+        }
+      ]
+    },
+    {
       "player_id": "00-0036952",
       "sources": [
         {
@@ -872,19 +833,6 @@
       ]
     },
     {
-      "player_id": "00-0036972",
-      "sources": [
-        {
-          "category": "QUESTIONABLE",
-          "source": "espn_injuries"
-        },
-        {
-          "category": "ACTIVE",
-          "source": "nflverse_roster"
-        }
-      ]
-    },
-    {
       "player_id": "00-0036998",
       "sources": [
         {
@@ -911,10 +859,10 @@
       ]
     },
     {
-      "player_id": "00-0037034",
+      "player_id": "00-0037079",
       "sources": [
         {
-          "category": "IR",
+          "category": "QUESTIONABLE",
           "source": "espn_injuries"
         },
         {
@@ -924,7 +872,7 @@
       ]
     },
     {
-      "player_id": "00-0037079",
+      "player_id": "00-0037130",
       "sources": [
         {
           "category": "QUESTIONABLE",
@@ -976,10 +924,10 @@
       ]
     },
     {
-      "player_id": "00-0037190",
+      "player_id": "00-0037191",
       "sources": [
         {
-          "category": "IR",
+          "category": "QUESTIONABLE",
           "source": "espn_injuries"
         },
         {
@@ -1054,7 +1002,7 @@
       ]
     },
     {
-      "player_id": "00-0037270",
+      "player_id": "00-0037291",
       "sources": [
         {
           "category": "QUESTIONABLE",
@@ -1106,33 +1054,7 @@
       ]
     },
     {
-      "player_id": "00-0037545",
-      "sources": [
-        {
-          "category": "QUESTIONABLE",
-          "source": "espn_injuries"
-        },
-        {
-          "category": "ACTIVE",
-          "source": "nflverse_roster"
-        }
-      ]
-    },
-    {
       "player_id": "00-0037801",
-      "sources": [
-        {
-          "category": "QUESTIONABLE",
-          "source": "espn_injuries"
-        },
-        {
-          "category": "ACTIVE",
-          "source": "nflverse_roster"
-        }
-      ]
-    },
-    {
-      "player_id": "00-0037812",
       "sources": [
         {
           "category": "QUESTIONABLE",
@@ -1185,6 +1107,19 @@
     },
     {
       "player_id": "00-0038090",
+      "sources": [
+        {
+          "category": "QUESTIONABLE",
+          "source": "espn_injuries"
+        },
+        {
+          "category": "ACTIVE",
+          "source": "nflverse_roster"
+        }
+      ]
+    },
+    {
+      "player_id": "00-0038127",
       "sources": [
         {
           "category": "QUESTIONABLE",
@@ -1250,6 +1185,19 @@
     },
     {
       "player_id": "00-0038476",
+      "sources": [
+        {
+          "category": "QUESTIONABLE",
+          "source": "espn_injuries"
+        },
+        {
+          "category": "ACTIVE",
+          "source": "nflverse_roster"
+        }
+      ]
+    },
+    {
+      "player_id": "00-0038496",
       "sources": [
         {
           "category": "QUESTIONABLE",
@@ -1340,6 +1288,19 @@
       ]
     },
     {
+      "player_id": "00-0038596",
+      "sources": [
+        {
+          "category": "QUESTIONABLE",
+          "source": "espn_injuries"
+        },
+        {
+          "category": "ACTIVE",
+          "source": "nflverse_roster"
+        }
+      ]
+    },
+    {
       "player_id": "00-0038606",
       "sources": [
         {
@@ -1353,7 +1314,7 @@
       ]
     },
     {
-      "player_id": "00-0038608",
+      "player_id": "00-0038618",
       "sources": [
         {
           "category": "QUESTIONABLE",
@@ -1405,10 +1366,10 @@
       ]
     },
     {
-      "player_id": "00-0038996",
+      "player_id": "00-0038977",
       "sources": [
         {
-          "category": "IR",
+          "category": "QUESTIONABLE",
           "source": "espn_injuries"
         },
         {
@@ -1419,6 +1380,19 @@
     },
     {
       "player_id": "00-0039062",
+      "sources": [
+        {
+          "category": "QUESTIONABLE",
+          "source": "espn_injuries"
+        },
+        {
+          "category": "ACTIVE",
+          "source": "nflverse_roster"
+        }
+      ]
+    },
+    {
+      "player_id": "00-0039064",
       "sources": [
         {
           "category": "QUESTIONABLE",
@@ -1444,10 +1418,10 @@
       ]
     },
     {
-      "player_id": "00-0039077",
+      "player_id": "00-0039112",
       "sources": [
         {
-          "category": "OUT",
+          "category": "QUESTIONABLE",
           "source": "espn_injuries"
         },
         {
@@ -1483,10 +1457,10 @@
       ]
     },
     {
-      "player_id": "00-0039158",
+      "player_id": "00-0039229",
       "sources": [
         {
-          "category": "IR",
+          "category": "QUESTIONABLE",
           "source": "espn_injuries"
         },
         {
@@ -1497,6 +1471,19 @@
     },
     {
       "player_id": "00-0039232",
+      "sources": [
+        {
+          "category": "QUESTIONABLE",
+          "source": "espn_injuries"
+        },
+        {
+          "category": "ACTIVE",
+          "source": "nflverse_roster"
+        }
+      ]
+    },
+    {
+      "player_id": "00-0039338",
       "sources": [
         {
           "category": "QUESTIONABLE",
@@ -1535,7 +1522,33 @@
       ]
     },
     {
+      "player_id": "00-0039362",
+      "sources": [
+        {
+          "category": "OUT",
+          "source": "espn_injuries"
+        },
+        {
+          "category": "IR",
+          "source": "nflverse_roster"
+        }
+      ]
+    },
+    {
       "player_id": "00-0039364",
+      "sources": [
+        {
+          "category": "QUESTIONABLE",
+          "source": "espn_injuries"
+        },
+        {
+          "category": "ACTIVE",
+          "source": "nflverse_roster"
+        }
+      ]
+    },
+    {
+      "player_id": "00-0039368",
       "sources": [
         {
           "category": "QUESTIONABLE",
@@ -1587,7 +1600,7 @@
       ]
     },
     {
-      "player_id": "00-0039731",
+      "player_id": "00-0039622",
       "sources": [
         {
           "category": "QUESTIONABLE",
@@ -1600,10 +1613,23 @@
       ]
     },
     {
-      "player_id": "00-0039740",
+      "player_id": "00-0039686",
       "sources": [
         {
-          "category": "IR",
+          "category": "QUESTIONABLE",
+          "source": "espn_injuries"
+        },
+        {
+          "category": "ACTIVE",
+          "source": "nflverse_roster"
+        }
+      ]
+    },
+    {
+      "player_id": "00-0039731",
+      "sources": [
+        {
+          "category": "QUESTIONABLE",
           "source": "espn_injuries"
         },
         {
@@ -1730,19 +1756,6 @@
       ]
     },
     {
-      "player_id": "00-0039857",
-      "sources": [
-        {
-          "category": "IR",
-          "source": "espn_injuries"
-        },
-        {
-          "category": "ACTIVE",
-          "source": "nflverse_roster"
-        }
-      ]
-    },
-    {
       "player_id": "00-0039859",
       "sources": [
         {
@@ -1757,6 +1770,19 @@
     },
     {
       "player_id": "00-0039862",
+      "sources": [
+        {
+          "category": "QUESTIONABLE",
+          "source": "espn_injuries"
+        },
+        {
+          "category": "ACTIVE",
+          "source": "nflverse_roster"
+        }
+      ]
+    },
+    {
+      "player_id": "00-0039890",
       "sources": [
         {
           "category": "QUESTIONABLE",
@@ -1808,10 +1834,10 @@
       ]
     },
     {
-      "player_id": "00-0040093",
+      "player_id": "00-0040125",
       "sources": [
         {
-          "category": "IR",
+          "category": "QUESTIONABLE",
           "source": "espn_injuries"
         },
         {
@@ -1825,19 +1851,6 @@
       "sources": [
         {
           "category": "OUT",
-          "source": "espn_injuries"
-        },
-        {
-          "category": "ACTIVE",
-          "source": "nflverse_roster"
-        }
-      ]
-    },
-    {
-      "player_id": "00-0040152",
-      "sources": [
-        {
-          "category": "QUESTIONABLE",
           "source": "espn_injuries"
         },
         {
@@ -1873,6 +1886,19 @@
       ]
     },
     {
+      "player_id": "00-0040166",
+      "sources": [
+        {
+          "category": "QUESTIONABLE",
+          "source": "espn_injuries"
+        },
+        {
+          "category": "ACTIVE",
+          "source": "nflverse_roster"
+        }
+      ]
+    },
+    {
       "player_id": "00-0040182",
       "sources": [
         {
@@ -1881,6 +1907,19 @@
         },
         {
           "category": "ACTIVE",
+          "source": "nflverse_roster"
+        }
+      ]
+    },
+    {
+      "player_id": "00-0040196",
+      "sources": [
+        {
+          "category": "OUT",
+          "source": "espn_injuries"
+        },
+        {
+          "category": "IR",
           "source": "nflverse_roster"
         }
       ]
@@ -1899,36 +1938,10 @@
       ]
     },
     {
-      "player_id": "00-0040199",
-      "sources": [
-        {
-          "category": "QUESTIONABLE",
-          "source": "espn_injuries"
-        },
-        {
-          "category": "ACTIVE",
-          "source": "nflverse_roster"
-        }
-      ]
-    },
-    {
       "player_id": "00-0040209",
       "sources": [
         {
           "category": "QUESTIONABLE",
-          "source": "espn_injuries"
-        },
-        {
-          "category": "ACTIVE",
-          "source": "nflverse_roster"
-        }
-      ]
-    },
-    {
-      "player_id": "00-0040215",
-      "sources": [
-        {
-          "category": "IR",
           "source": "espn_injuries"
         },
         {
@@ -2016,6 +2029,19 @@
       ]
     },
     {
+      "player_id": "00-0040590",
+      "sources": [
+        {
+          "category": "QUESTIONABLE",
+          "source": "espn_injuries"
+        },
+        {
+          "category": "ACTIVE",
+          "source": "nflverse_roster"
+        }
+      ]
+    },
+    {
       "player_id": "00-0040636",
       "sources": [
         {
@@ -2056,6 +2082,19 @@
     },
     {
       "player_id": "00-0040708",
+      "sources": [
+        {
+          "category": "QUESTIONABLE",
+          "source": "espn_injuries"
+        },
+        {
+          "category": "ACTIVE",
+          "source": "nflverse_roster"
+        }
+      ]
+    },
+    {
+      "player_id": "00-0040719",
       "sources": [
         {
           "category": "QUESTIONABLE",
@@ -2147,19 +2186,6 @@
     },
     {
       "player_id": "00-0040784",
-      "sources": [
-        {
-          "category": "QUESTIONABLE",
-          "source": "espn_injuries"
-        },
-        {
-          "category": "ACTIVE",
-          "source": "nflverse_roster"
-        }
-      ]
-    },
-    {
-      "player_id": "00-0040866",
       "sources": [
         {
           "category": "QUESTIONABLE",
@@ -2276,6 +2302,19 @@
       ]
     },
     {
+      "player_id": "00-0041505",
+      "sources": [
+        {
+          "category": "QUESTIONABLE",
+          "source": "espn_injuries"
+        },
+        {
+          "category": "ACTIVE",
+          "source": "nflverse_roster"
+        }
+      ]
+    },
+    {
       "player_id": "00-0041523",
       "sources": [
         {
@@ -2329,7 +2368,7 @@
     }
   ],
   "excluded_by_source": {
-    "espn_injuries": 128,
+    "espn_injuries": 129,
     "nflverse_roster": 299
   },
   "excluded_player_ids": [
@@ -2437,6 +2476,7 @@
     "00-0036480",
     "00-0036502",
     "00-0036511",
+    "00-0036563",
     "00-0036619",
     "00-0036626",
     "00-0036634",
@@ -2761,12 +2801,12 @@
     "00-0041587",
     "00-0041592"
   ],
-  "generated_at": "2026-12-16T22:14:36.603437+00:00",
+  "generated_at": "2026-12-17T08:29:25.107751+00:00",
   "last_successful_poll": {
-    "espn_injuries": "2026-12-16T22:14:36.603437+00:00",
-    "nflverse_roster": "2026-12-16T22:14:36.603437+00:00"
+    "espn_injuries": "2026-12-17T08:29:25.107751+00:00",
+    "nflverse_roster": "2026-12-17T08:29:25.107751+00:00"
   },
-  "new_events_count": 46,
+  "new_events_count": 51,
   "overrides_applied": [],
   "receipt_consumer": {
     "dirty_receipt_ids": [],
@@ -2847,6 +2887,7 @@
     "00-0034987",
     "00-0034993",
     "00-0035020",
+    "00-0035039",
     "00-0035045",
     "00-0035062",
     "00-0035112",
@@ -2858,12 +2899,15 @@
     "00-0035249",
     "00-0035251",
     "00-0035253",
+    "00-0035272",
     "00-0035276",
     "00-0035286",
     "00-0035289",
     "00-0035317",
     "00-0035378",
+    "00-0035525",
     "00-0035544",
+    "00-0035594",
     "00-0035639",
     "00-0035645",
     "00-0035659",
@@ -2891,6 +2935,7 @@
     "00-0036198",
     "00-0036215",
     "00-0036222",
+    "00-0036224",
     "00-0036239",
     "00-0036248",
     "00-0036256",
@@ -2953,6 +2998,7 @@
     "00-0037009",
     "00-0037012",
     "00-0037031",
+    "00-0037034",
     "00-0037057",
     "00-0037076",
     "00-0037078",
@@ -2963,6 +3009,7 @@
     "00-0037129",
     "00-0037141",
     "00-0037157",
+    "00-0037190",
     "00-0037195",
     "00-0037203",
     "00-0037205",
@@ -3067,6 +3114,7 @@
     "00-0038935",
     "00-0038994",
     "00-0038995",
+    "00-0038996",
     "00-0039004",
     "00-0039009",
     "00-0039018",
@@ -3083,9 +3131,11 @@
     "00-0039062",
     "00-0039074",
     "00-0039075",
+    "00-0039077",
     "00-0039144",
     "00-0039146",
     "00-0039156",
+    "00-0039158",
     "00-0039174",
     "00-0039236",
     "00-0039237",
@@ -3128,6 +3178,7 @@
     "00-0039718",
     "00-0039735",
     "00-0039737",
+    "00-0039740",
     "00-0039751",
     "00-0039764",
     "00-0039800",
@@ -3142,6 +3193,7 @@
     "00-0039842",
     "00-0039850",
     "00-0039851",
+    "00-0039857",
     "00-0039862",
     "00-0039877",
     "00-0039878",
@@ -3160,6 +3212,7 @@
     "00-0040073",
     "00-0040074",
     "00-0040078",
+    "00-0040093",
     "00-0040106",
     "00-0040116",
     "00-0040120",
@@ -3188,6 +3241,7 @@
     "00-0040199",
     "00-0040211",
     "00-0040212",
+    "00-0040215",
     "00-0040218",
     "00-0040232",
     "00-0040240",
@@ -3314,2758 +3368,2758 @@
   "stale_context": false,
   "stale_exclusions_for_review": [
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0028292",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0030035",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0031237",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0031381",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0031595",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0031921",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 12.01,
+      "age_days": 12.44,
       "category": "IR",
       "first_excluded_at": "2026-12-04T22:00:49.808306+00:00",
       "player_id": "00-0032065",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0032265",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0032380",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0032667",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0032918",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0033038",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 17.02,
+      "age_days": 17.45,
       "category": "INACTIVE",
       "first_excluded_at": "2026-11-29T21:46:13.342753+00:00",
       "player_id": "00-0033066",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0033109",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0033217",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0033284",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0033307",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 15.41,
+      "age_days": 15.84,
       "category": "IR",
       "first_excluded_at": "2026-12-01T12:20:08.496972+00:00",
       "player_id": "00-0033537",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0033553",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0033752",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0033783",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0033872",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0033901",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0033902",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0033955",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0034234",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 13.07,
+      "age_days": 13.5,
       "category": "IR",
       "first_excluded_at": "2026-12-03T20:34:14.977963+00:00",
       "player_id": "00-0034277",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0034285",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0034320",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0034333",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0034371",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0034377",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0034407",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0034419",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0034613",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 8.57,
+      "age_days": 8.99,
       "category": "IR",
       "first_excluded_at": "2026-12-08T08:40:09.760556+00:00",
       "player_id": "00-0034657",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0034673",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 20.96,
+      "age_days": 21.39,
       "category": "IR",
       "first_excluded_at": "2026-11-25T23:06:10.182169+00:00",
       "player_id": "00-0034754",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0034775",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 14.26,
+      "age_days": 14.68,
       "category": "IR",
       "first_excluded_at": "2026-12-02T16:06:58.665347+00:00",
       "player_id": "00-0034779",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0034790",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0034796",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0034798",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0034810",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0034828",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0034987",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0035020",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0035045",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0035062",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0035125",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0035166",
       "source": "espn_injuries"
     },
     {
-      "age_days": 17.02,
+      "age_days": 17.45,
       "category": "INACTIVE",
       "first_excluded_at": "2026-11-29T21:46:13.342753+00:00",
       "player_id": "00-0035189",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0035235",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0035249",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0035251",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0035253",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 7.9,
+      "age_days": 8.32,
       "category": "IR",
       "first_excluded_at": "2026-12-09T00:43:34.815650+00:00",
       "player_id": "00-0035272",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0035289",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0035317",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0035378",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0035544",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0035639",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0035645",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0035659",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 20.96,
+      "age_days": 21.39,
       "category": "IR",
       "first_excluded_at": "2026-11-25T23:06:10.182169+00:00",
       "player_id": "00-0035676",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0035686",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 14.26,
+      "age_days": 14.68,
       "category": "IR",
       "first_excluded_at": "2026-12-02T16:06:58.665347+00:00",
       "player_id": "00-0035704",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0035713",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0035743",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0035889",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0035992",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0035993",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 18.82,
+      "age_days": 19.24,
       "category": "IR",
       "first_excluded_at": "2026-11-28T02:40:49.321672+00:00",
       "player_id": "00-0036093",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0036166",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0036198",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0036215",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0036239",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 20.96,
+      "age_days": 21.39,
       "category": "IR",
       "first_excluded_at": "2026-11-25T23:06:10.182169+00:00",
       "player_id": "00-0036256",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0036260",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0036262",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0036272",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 10.01,
+      "age_days": 10.44,
       "category": "INACTIVE",
       "first_excluded_at": "2026-12-06T21:53:16.665102+00:00",
       "player_id": "00-0036284",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0036290",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0036295",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0036298",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0036310",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 20.96,
+      "age_days": 21.39,
       "category": "IR",
       "first_excluded_at": "2026-11-25T23:06:10.182169+00:00",
       "player_id": "00-0036356",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0036374",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0036376",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0036389",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0036396",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 20.96,
+      "age_days": 21.39,
       "category": "IR",
       "first_excluded_at": "2026-11-25T23:06:10.182169+00:00",
       "player_id": "00-0036418",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0036480",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 17.02,
+      "age_days": 17.45,
       "category": "INACTIVE",
       "first_excluded_at": "2026-11-29T21:46:13.342753+00:00",
       "player_id": "00-0036502",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0036511",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0036619",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0036634",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0036638",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 19.97,
+      "age_days": 20.4,
       "category": "IR",
       "first_excluded_at": "2026-11-26T22:59:36.262364+00:00",
       "player_id": "00-0036862",
       "source": "espn_injuries"
     },
     {
-      "age_days": 8.57,
+      "age_days": 8.99,
       "category": "IR",
       "first_excluded_at": "2026-12-08T08:40:09.760556+00:00",
       "player_id": "00-0036880",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0036885",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0036896",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0036915",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0036917",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 13.07,
+      "age_days": 13.5,
       "category": "IR",
       "first_excluded_at": "2026-12-03T20:34:14.977963+00:00",
       "player_id": "00-0036919",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0036926",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0036944",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0036953",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0036967",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0036968",
       "source": "espn_injuries"
     },
     {
-      "age_days": 15.41,
+      "age_days": 15.84,
       "category": "IR",
       "first_excluded_at": "2026-12-01T12:20:08.496972+00:00",
       "player_id": "00-0036975",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0036982",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0036984",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0036988",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 12.01,
+      "age_days": 12.44,
       "category": "IR",
       "first_excluded_at": "2026-12-04T22:00:49.808306+00:00",
       "player_id": "00-0036990",
       "source": "espn_injuries"
     },
     {
-      "age_days": 20.96,
+      "age_days": 21.39,
       "category": "IR",
       "first_excluded_at": "2026-11-25T23:06:10.182169+00:00",
       "player_id": "00-0036996",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0037009",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0037012",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0037031",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0037057",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0037078",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0037081",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0037112",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0037120",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0037141",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0037195",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0037203",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0037229",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0037236",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0037241",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0037251",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0037258",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0037260",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 17.02,
+      "age_days": 17.45,
       "category": "IR",
       "first_excluded_at": "2026-11-29T21:46:13.342753+00:00",
       "player_id": "00-0037264",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0037266",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0037275",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0037276",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0037281",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 12.01,
+      "age_days": 12.44,
       "category": "IR",
       "first_excluded_at": "2026-12-04T22:00:49.808306+00:00",
       "player_id": "00-0037289",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0037297",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0037303",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0037307",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 19.97,
+      "age_days": 20.4,
       "category": "IR",
       "first_excluded_at": "2026-11-26T22:59:36.262364+00:00",
       "player_id": "00-0037320",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0037324",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0037327",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0037329",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0037395",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0037431",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0037526",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0037544",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0037563",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0037602",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 11.77,
+      "age_days": 12.2,
       "category": "IR",
       "first_excluded_at": "2026-12-05T03:39:47.666313+00:00",
       "player_id": "00-0037633",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0037664",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0037746",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0037808",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0037817",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0037819",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0037831",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0037832",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0037837",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "INACTIVE",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0038098",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0038101",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0038104",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0038105",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0038107",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0038114",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0038117",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0038128",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0038136",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 20.96,
+      "age_days": 21.39,
       "category": "IR",
       "first_excluded_at": "2026-11-25T23:06:10.182169+00:00",
       "player_id": "00-0038393",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0038401",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0038440",
       "source": "espn_injuries"
     },
     {
-      "age_days": 20.96,
+      "age_days": 21.39,
       "category": "IR",
       "first_excluded_at": "2026-11-25T23:06:10.182169+00:00",
       "player_id": "00-0038489",
       "source": "espn_injuries"
     },
     {
-      "age_days": 27.85,
+      "age_days": 28.28,
       "category": "OUT",
       "first_excluded_at": "2026-11-19T01:53:08.160039+00:00",
       "player_id": "00-0038493",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0038505",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0038540",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0038559",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0038566",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0038585",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0038589",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0038629",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0038640",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0038703",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 17.02,
+      "age_days": 17.45,
       "category": "INACTIVE",
       "first_excluded_at": "2026-11-29T21:46:13.342753+00:00",
       "player_id": "00-0038711",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0038720",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0038724",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 15.41,
+      "age_days": 15.84,
       "category": "IR",
       "first_excluded_at": "2026-12-01T12:20:08.496972+00:00",
       "player_id": "00-0038731",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0038735",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0038752",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 13.07,
+      "age_days": 13.5,
       "category": "IR",
       "first_excluded_at": "2026-12-03T20:34:14.977963+00:00",
       "player_id": "00-0038769",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0038781",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 10.01,
+      "age_days": 10.44,
       "category": "INACTIVE",
       "first_excluded_at": "2026-12-06T21:53:16.665102+00:00",
       "player_id": "00-0038841",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0038865",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0038905",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0038934",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0038995",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039004",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039009",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039018",
       "source": "espn_injuries"
     },
     {
-      "age_days": 11.01,
+      "age_days": 11.44,
       "category": "IR",
       "first_excluded_at": "2026-12-05T21:54:58.828040+00:00",
       "player_id": "00-0039020",
       "source": "espn_injuries"
     },
     {
-      "age_days": 20.96,
+      "age_days": 21.39,
       "category": "IR",
       "first_excluded_at": "2026-11-25T23:06:10.182169+00:00",
       "player_id": "00-0039032",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039034",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039040",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039042",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039051",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 8.57,
+      "age_days": 8.99,
       "category": "IR",
       "first_excluded_at": "2026-12-08T08:40:09.760556+00:00",
       "player_id": "00-0039059",
       "source": "espn_injuries"
     },
     {
-      "age_days": 19.12,
+      "age_days": 19.54,
       "category": "IR",
       "first_excluded_at": "2026-11-27T19:28:31.825196+00:00",
       "player_id": "00-0039074",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039075",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039144",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039146",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039236",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039237",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039263",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039267",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039284",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 20.96,
+      "age_days": 21.39,
       "category": "IR",
       "first_excluded_at": "2026-11-25T23:06:10.182169+00:00",
       "player_id": "00-0039299",
       "source": "espn_injuries"
     },
     {
-      "age_days": 13.07,
+      "age_days": 13.5,
       "category": "IR",
       "first_excluded_at": "2026-12-03T20:34:14.977963+00:00",
       "player_id": "00-0039342",
       "source": "espn_injuries"
     },
     {
-      "age_days": 15.41,
+      "age_days": 15.84,
       "category": "IR",
       "first_excluded_at": "2026-12-01T12:20:08.496972+00:00",
       "player_id": "00-0039353",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039358",
       "source": "espn_injuries"
     },
     {
-      "age_days": 9.97,
+      "age_days": 10.4,
       "category": "IR",
       "first_excluded_at": "2026-12-06T22:54:46.996489+00:00",
       "player_id": "00-0039360",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039362",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039363",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039370",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039377",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039389",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 15.41,
+      "age_days": 15.84,
       "category": "OUT",
       "first_excluded_at": "2026-12-01T12:20:08.496972+00:00",
       "player_id": "00-0039391",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039412",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039427",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039430",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039436",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039438",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 17.02,
+      "age_days": 17.45,
       "category": "INACTIVE",
       "first_excluded_at": "2026-11-29T21:46:13.342753+00:00",
       "player_id": "00-0039447",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039521",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039534",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039565",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039568",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039603",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039620",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039623",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039626",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039660",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039676",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039692",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039718",
       "source": "espn_injuries"
     },
     {
-      "age_days": 18.82,
+      "age_days": 19.24,
       "category": "IR",
       "first_excluded_at": "2026-11-28T02:40:49.321672+00:00",
       "player_id": "00-0039735",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039737",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039751",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039764",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 8.57,
+      "age_days": 8.99,
       "category": "DOUBTFUL",
       "first_excluded_at": "2026-12-08T08:40:09.760556+00:00",
       "player_id": "00-0039774",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039800",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039809",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039814",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039824",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039830",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039836",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039842",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039850",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "OUT",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039851",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039877",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039878",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 15.41,
+      "age_days": 15.84,
       "category": "IR",
       "first_excluded_at": "2026-12-01T12:20:08.496972+00:00",
       "player_id": "00-0039880",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039883",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039907",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039916",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 8.57,
+      "age_days": 8.99,
       "category": "IR",
       "first_excluded_at": "2026-12-08T08:40:09.760556+00:00",
       "player_id": "00-0039917",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039921",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0039936",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040012",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040016",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040033",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040073",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040074",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040078",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040106",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040116",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040120",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 19.12,
+      "age_days": 19.54,
       "category": "OUT",
       "first_excluded_at": "2026-11-27T19:28:31.825196+00:00",
       "player_id": "00-0040126",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040130",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040135",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040137",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040138",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 20.96,
+      "age_days": 21.39,
       "category": "IR",
       "first_excluded_at": "2026-11-25T23:06:10.182169+00:00",
       "player_id": "00-0040153",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040164",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040167",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040174",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040175",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040186",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040190",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040196",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040197",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040211",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040212",
       "source": "espn_injuries"
     },
     {
-      "age_days": 10.01,
+      "age_days": 10.44,
       "category": "INACTIVE",
       "first_excluded_at": "2026-12-06T21:53:16.665102+00:00",
       "player_id": "00-0040218",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040232",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040240",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040243",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040244",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040248",
       "source": "espn_injuries"
     },
     {
-      "age_days": 12.01,
+      "age_days": 12.44,
       "category": "IR",
       "first_excluded_at": "2026-12-04T22:00:49.808306+00:00",
       "player_id": "00-0040318",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040328",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040329",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040395",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040413",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040492",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040550",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040576",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040577",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 10.01,
+      "age_days": 10.44,
       "category": "IR",
       "first_excluded_at": "2026-12-06T21:53:16.665102+00:00",
       "player_id": "00-0040579",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040582",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 13.07,
+      "age_days": 13.5,
       "category": "IR",
       "first_excluded_at": "2026-12-03T20:34:14.977963+00:00",
       "player_id": "00-0040646",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040649",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040652",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040661",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 15.12,
+      "age_days": 15.55,
       "category": "IR",
       "first_excluded_at": "2026-12-01T19:16:37.993009+00:00",
       "player_id": "00-0040678",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040691",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 12.01,
+      "age_days": 12.44,
       "category": "IR",
       "first_excluded_at": "2026-12-04T22:00:49.808306+00:00",
       "player_id": "00-0040705",
       "source": "espn_injuries"
     },
     {
-      "age_days": 8.57,
+      "age_days": 8.99,
       "category": "IR",
       "first_excluded_at": "2026-12-08T08:40:09.760556+00:00",
       "player_id": "00-0040711",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040721",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040734",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040737",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040739",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 15.12,
+      "age_days": 15.55,
       "category": "OUT",
       "first_excluded_at": "2026-12-01T19:16:37.993009+00:00",
       "player_id": "00-0040743",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040746",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 18.02,
+      "age_days": 18.45,
       "category": "IR",
       "first_excluded_at": "2026-11-28T21:44:30.397994+00:00",
       "player_id": "00-0040747",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040751",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040786",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040853",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040873",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 10.79,
+      "age_days": 11.22,
       "category": "IR",
       "first_excluded_at": "2026-12-06T03:16:05.705266+00:00",
       "player_id": "00-0040880",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040901",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040929",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040933",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040937",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040953",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040955",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0040988",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0041003",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0041004",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0041027",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0041035",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0041047",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0041087",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0041091",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0041097",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 8.57,
+      "age_days": 8.99,
       "category": "OUT",
       "first_excluded_at": "2026-12-08T08:40:09.760556+00:00",
       "player_id": "00-0041099",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0041104",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 20.96,
+      "age_days": 21.39,
       "category": "IR",
       "first_excluded_at": "2026-11-25T23:06:10.182169+00:00",
       "player_id": "00-0041111",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0041122",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0041127",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0041128",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0041136",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0041142",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 8.57,
+      "age_days": 8.99,
       "category": "IR",
       "first_excluded_at": "2026-12-08T08:40:09.760556+00:00",
       "player_id": "00-0041159",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0041161",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 13.07,
+      "age_days": 13.5,
       "category": "OUT",
       "first_excluded_at": "2026-12-03T20:34:14.977963+00:00",
       "player_id": "00-0041164",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0041170",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0041181",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0041206",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0041208",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0041219",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0041239",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0041265",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0041303",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0041321",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0041323",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0041360",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0041374",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 20.96,
+      "age_days": 21.39,
       "category": "IR",
       "first_excluded_at": "2026-11-25T23:06:10.182169+00:00",
       "player_id": "00-0041381",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0041387",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0041390",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0041402",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0041414",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0041415",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0041429",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0041442",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0041446",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 20.96,
+      "age_days": 21.39,
       "category": "IR",
       "first_excluded_at": "2026-11-25T23:06:10.182169+00:00",
       "player_id": "00-0041447",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0041463",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0041468",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0041484",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 11.01,
+      "age_days": 11.44,
       "category": "IR",
       "first_excluded_at": "2026-12-05T21:54:58.828040+00:00",
       "player_id": "00-0041512",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0041526",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 7.9,
+      "age_days": 8.32,
       "category": "IR",
       "first_excluded_at": "2026-12-09T00:43:34.815650+00:00",
       "player_id": "00-0041533",
       "source": "espn_injuries"
     },
     {
-      "age_days": 18.82,
+      "age_days": 19.24,
       "category": "IR",
       "first_excluded_at": "2026-11-28T02:40:49.321672+00:00",
       "player_id": "00-0041534",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0041546",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 12.01,
+      "age_days": 12.44,
       "category": "IR",
       "first_excluded_at": "2026-12-04T22:00:49.808306+00:00",
       "player_id": "00-0041550",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0041553",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0041555",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0041557",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0041577",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 8.57,
+      "age_days": 8.99,
       "category": "IR",
       "first_excluded_at": "2026-12-08T08:40:09.760556+00:00",
       "player_id": "00-0041579",
       "source": "espn_injuries"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0041587",
       "source": "nflverse_roster"
     },
     {
-      "age_days": 28.1,
+      "age_days": 28.52,
       "category": "IR",
       "first_excluded_at": "2026-11-18T19:57:36.637680+00:00",
       "player_id": "00-0041592",
@@ -6073,8 +6127,8 @@
     }
   ],
   "stale_reasons": [],
-  "sticky_excluded_count": 427,
-  "total_events_count": 2984,
+  "sticky_excluded_count": 428,
+  "total_events_count": 3035,
   "unmatched": [
     {
       "espn_id": "4691889",
