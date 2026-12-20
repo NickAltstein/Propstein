@@ -2,30 +2,34 @@
   "schema_version": "feed-heartbeat.v1",
   "sports": {
     "nba": {
-      "last_success_at": "2026-12-07T13:07:53Z",
-      "last_success_quotes": 54,
+      "last_success_at": "2026-12-20T15:59:02Z",
+      "last_success_quotes": 119,
       "last_error": "empty/zero-event response: 0 Kalshi quotes",
-      "last_error_at": "2026-12-06T01:59:24Z",
-      "last_attempt_at": "2026-12-09T16:27:47Z",
+      "last_error_at": "2026-12-20T15:59:02Z",
+      "last_attempt_at": "2026-12-20T15:59:02Z",
       "schedule": {
-        "observed_at": "2026-12-09T16:27:47Z",
-        "state": "none",
-        "starts": []
+        "observed_at": "2026-12-20T15:59:02Z",
+        "state": "pending",
+        "starts": [
+          "2026-12-23T00:00:00Z",
+          "2026-12-23T01:00:00Z",
+          "2026-12-23T03:30:00Z"
+        ]
       }
     },
     "nfl": {
-      "last_success_at": "2026-12-20T14:39:35Z",
-      "last_success_quotes": 408,
+      "last_success_at": "2026-12-20T15:59:10Z",
+      "last_success_quotes": 414,
       "last_error": "Remote end closed connection without response",
       "last_error_at": "2026-12-04T15:01:19Z",
-      "last_attempt_at": "2026-12-20T14:39:35Z",
+      "last_attempt_at": "2026-12-20T15:59:10Z",
       "schedule": {
         "observed_at": null,
         "state": null,
         "starts": []
       },
       "slate_state": {
-        "observed_at": "2026-12-20T14:39:35Z",
+        "observed_at": "2026-12-20T15:59:10Z",
         "state_since": "2026-12-02T01:55:20Z",
         "state": "OK",
         "detail": "slate '2026_w13' has 450 priced row(s)",
@@ -39,11 +43,11 @@
       },
       "line_collisions_excluded": 0,
       "fetch_counters": {
-        "observed_at": "2026-12-20T14:39:35Z",
+        "observed_at": "2026-12-20T15:59:10Z",
         "events": 13,
-        "matched": 408,
+        "matched": 414,
         "skipped_low_liquidity": 0,
-        "skipped_off_slate": 367,
+        "skipped_off_slate": 368,
         "skipped_unparsed": 0,
         "skipped_no_book": 463,
         "unparsed_market_ids": [],
