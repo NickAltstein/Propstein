@@ -1,48 +1,50 @@
 {
   "schema_version": "feed-status.v1",
-  "generated_at": "2026-12-22T01:54:34Z",
+  "generated_at": "2026-12-22T09:07:49Z",
   "sports": {
     "nba": {
-      "level": "critical",
-      "fail_closed": true,
-      "show_edges": false,
-      "stale_since": "2026-12-07T13:07:53Z",
-      "age_hours": 348.78,
-      "last_error": "empty/zero-event response: 0 Kalshi quotes",
-      "quotes": 54,
-      "slate": "pending"
-    },
-    "nfl": {
       "level": "degraded",
       "fail_closed": false,
       "show_edges": true,
-      "stale_since": "2026-12-21T23:38:09Z",
-      "age_hours": 2.27,
-      "last_error": "Remote end closed connection without response",
-      "quotes": 253,
-      "slate": "pending",
+      "stale_since": "2026-12-22T02:29:17Z",
+      "age_hours": 6.64,
+      "last_error": "empty/zero-event response: 0 Kalshi quotes",
+      "quotes": 97,
+      "slate": "pending"
+    },
+    "nfl": {
+      "level": "suppressed",
+      "fail_closed": false,
+      "show_edges": true,
+      "stale_since": "2026-12-22T02:29:24Z",
+      "age_hours": 6.64,
+      "last_error": "SLATE_BLOCKED: slate '2026_w15' locked by the context gate (modelContextStatus=BLOCKED_UNTIMESTAMPED, actionLocked)",
+      "quotes": 284,
+      "slate": "none",
       "slate_state": {
-        "state": "OK",
-        "detail": "slate '2026_w13' has 450 priced row(s)",
-        "slate_key": "2026_w13",
+        "state": "SLATE_BLOCKED",
+        "detail": "slate '2026_w15' locked by the context gate (modelContextStatus=BLOCKED_UNTIMESTAMPED, actionLocked)",
+        "slate_key": "2026_w15",
         "since": null,
         "alarm_after": null,
         "overdue": false,
-        "exclusions": [],
-        "priced_rows": 450
+        "exclusions": [
+          {
+            "game_id": "*",
+            "matchup": "whole slate",
+            "reason": "Model refresh blocked: untimestamped game context"
+          }
+        ],
+        "priced_rows": 0,
+        "blocked_since": "2026-12-22T04:21:08Z",
+        "blocked_since_source": "poller heartbeat",
+        "blocked_hours": 4.8,
+        "blocked_limit_hours": 12.0,
+        "blocked_next_kickoff": null,
+        "blocked_overdue": false,
+        "blocked_reasons": []
       },
-      "line_collisions_excluded": 0,
-      "fetch_counters": {
-        "observed_at": "2026-12-21T23:38:09Z",
-        "events": 4,
-        "matched": 253,
-        "skipped_low_liquidity": 0,
-        "skipped_off_slate": 142,
-        "skipped_unparsed": 0,
-        "skipped_no_book": 65,
-        "unparsed_market_ids": [],
-        "line_collisions_excluded": 0
-      }
+      "line_collisions_excluded": 0
     }
   }
 }
