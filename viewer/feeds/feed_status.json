@@ -1,13 +1,13 @@
 {
   "schema_version": "feed-status.v1",
-  "generated_at": "2026-12-22T09:07:49Z",
+  "generated_at": "2026-12-22T16:56:40Z",
   "sports": {
     "nba": {
-      "level": "degraded",
-      "fail_closed": false,
-      "show_edges": true,
+      "level": "critical",
+      "fail_closed": true,
+      "show_edges": false,
       "stale_since": "2026-12-22T02:29:17Z",
-      "age_hours": 6.64,
+      "age_hours": 14.46,
       "last_error": "empty/zero-event response: 0 Kalshi quotes",
       "quotes": 97,
       "slate": "pending"
@@ -17,7 +17,7 @@
       "fail_closed": false,
       "show_edges": true,
       "stale_since": "2026-12-22T02:29:24Z",
-      "age_hours": 6.64,
+      "age_hours": 14.45,
       "last_error": "SLATE_BLOCKED: slate '2026_w15' locked by the context gate (modelContextStatus=BLOCKED_UNTIMESTAMPED, actionLocked)",
       "quotes": 284,
       "slate": "none",
@@ -38,13 +38,23 @@
         "priced_rows": 0,
         "blocked_since": "2026-12-22T04:21:08Z",
         "blocked_since_source": "poller heartbeat",
-        "blocked_hours": 4.8,
+        "blocked_hours": 12.6,
         "blocked_limit_hours": 12.0,
         "blocked_next_kickoff": null,
-        "blocked_overdue": false,
-        "blocked_reasons": []
+        "blocked_overdue": true,
+        "blocked_reasons": [
+          "duration"
+        ]
       },
-      "line_collisions_excluded": 0
+      "line_collisions_excluded": 0,
+      "blocked_page": {
+        "last_paged_at": "2026-12-22T16:56:40Z",
+        "reasons": [
+          "duration"
+        ],
+        "slate_key": "2026_w15",
+        "decision": "first page"
+      }
     }
   }
 }
