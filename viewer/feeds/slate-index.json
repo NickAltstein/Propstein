@@ -1,10 +1,10 @@
 {
   "schema_version": "slate-index.v1",
-  "generated_at": "2026-12-22T02:29:12Z",
+  "generated_at": "2026-12-23T22:02:27Z",
   "source": "scripts/autopilot.py",
   "sports": {
     "nfl": {
-      "default_slate": "2026_w15",
+      "default_slate": null,
       "slates": {
         "2026_w1": {
           "season": 2026,
@@ -89,18 +89,18 @@
         "2026_w15": {
           "season": 2026,
           "week": 15,
-          "shortLabel": "W15 Research",
-          "state": "Model refresh blocked: untimestamped game context",
+          "shortLabel": "W15 Audit",
+          "state": "Historical audit \u00b7 Dec 17-21",
           "slate": "slate_2026_w15.json",
           "games": "games_2026_w15.json",
-          "picks": null,
+          "picks": "current_picks_2026_w15.json",
           "livePicks": null,
-          "injuries": "injuries_2026_w15.json",
+          "injuries": null,
           "odds": null,
           "snapshots": "snapshots_2026_w15.json",
-          "historical": false,
-          "modelContextStatus": "BLOCKED_UNTIMESTAMPED",
-          "actionLocked": true
+          "historical": true,
+          "modelContextStatus": "AVAILABLE",
+          "actionLocked": false
         },
         "2026_w7": {
           "season": 2026,
@@ -153,7 +153,7 @@
       }
     },
     "nba": {
-      "default_slate": null,
+      "default_slate": "2026-12-23",
       "slates": {
         "2026-10-22": {
           "season": 2026,
@@ -679,6 +679,22 @@
           "odds": "nba_odds_2026-12-07.json",
           "snapshots": null,
           "historical": true,
+          "timezone": "America/New_York",
+          "marketOnly": true,
+          "fixture": false
+        },
+        "2026-12-23": {
+          "season": 2026,
+          "date": "2026-12-23",
+          "shortLabel": "Dec 23 Slate",
+          "state": "Slate \u00b7 2026-12-23",
+          "slate": "nba_slate_2026-12-23.json",
+          "games": "nba_games_2026-12-23.json",
+          "picks": null,
+          "injuries": "nba_injuries_2026-12-23.json",
+          "odds": "nba_odds_2026-12-23.json",
+          "snapshots": null,
+          "historical": false,
           "timezone": "America/New_York",
           "marketOnly": true,
           "fixture": false
