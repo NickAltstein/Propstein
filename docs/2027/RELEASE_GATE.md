@@ -8,9 +8,10 @@
 | Phase 2 | Canonical sports data identity & quarantine | IMPLEMENTED AND VERIFIED |
 | Phase 3 | Single authoritative qualification service | IMPLEMENTED AND VERIFIED |
 | Phase 3.5 | Independent engineering closure (260-fixture benchmark, E2E browser receipt proof, full test matrix) | IMPLEMENTED AND VERIFIED |
-| Phase 4 | Modular design system | IN PROGRESS |
-| Phase 5 | Primary research workflow redesign | NOT STARTED |
-| Phase 6 | Interactive Line Lab | NOT STARTED |
+| Phase 4 | Modular design system | IMPLEMENTED AND VERIFIED |
+| Phase 5 | Primary research workflow redesign | IMPLEMENTED AND VERIFIED |
+| Phase 6 | Interactive Line Lab | IMPLEMENTED AND VERIFIED |
+| Phase 6.5 | Multi-viewport visual quality & performance gate | IMPLEMENTED AND VERIFIED |
 | Phase 7 | Decision Replay | NOT STARTED |
 | Phase 8 | Public Model Report Card | NOT STARTED |
 | Phase 9 | Retention ("What Changed?" inbox) | NOT STARTED |

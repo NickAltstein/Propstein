@@ -50,13 +50,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/tokens.css?v=2026_v1">
+  <link rel="stylesheet" href="/tokens.css?v=2026_v307">
   <link rel="stylesheet" href="/ufc.css?v=2026_v203">
   <link rel="stylesheet" href="/style.css?v=2026_v267">
   <link rel="stylesheet" href="/feed-status.css?v=2026_v260">
   <link rel="stylesheet" href="/refresh-2026.css?v=2026_r19">
   <link rel="stylesheet" href="/design-system.css?v=2026_v231">
-  <link rel="stylesheet" href="/terminal-ui.css?v=2026_v284">
+  <link rel="stylesheet" href="/terminal-ui.css?v=2026_v307">
   <script src="/js/sports/registry.js?v=2026_v179" defer></script>
   <script src="/js/sports/nfl.js?v=2026_v181" defer></script>
   <script src="/js/sports/nba.js?v=2026_v221" defer></script>
@@ -68,7 +68,8 @@
   <script src="/js/instrument-panel.js?v=2026_v1" defer></script>
   <script src="/js/sports/ufc.js?v=2026_v200" defer></script>
   <script src="/js/today-schedule.js?v=2026_v276" defer></script>
-  <script src="/js/front-page.js?v=2026_v255" defer></script>
+  <script src="/js/front-page.js?v=2026_v307" defer></script>
+  <script src="/js/line-lab.js?v=2026_v307" defer></script>
   <script src="/js/refresh-2026.js?v=2026_r2" defer></script>
 </head>
 <body class="terminal-ui">
@@ -191,11 +192,13 @@
         <!-- Hidden compatibility mobile elements -->
         <button type="button" id="mobileMenuBtn" class="pw-mobile-menu-btn" aria-label="Open Settings" style="display:none;" hidden></button>
         <button type="button" id="themeToggle" class="rf-theme-toggle" aria-pressed="false" aria-label="Dark theme on. Switch to light theme"><span data-theme-opt="dark" class="on">Dark</span><span data-theme-opt="light">Light</span></button>
-        <nav class="terminal-desktop-nav" aria-label="Board navigation">
-          <button type="button" data-terminal-nav="slate">Slate</button>
-          <button type="button" data-terminal-nav="saved">Saved</button>
-          <button type="button" data-terminal-nav="record">Record</button>
-          <button type="button" data-terminal-nav="audit">Audit</button>
+        <nav class="terminal-desktop-nav" aria-label="Primary navigation">
+          <button type="button" data-terminal-nav="slate">Explorer</button>
+          <button type="button" data-terminal-nav="linelab">Line Lab</button>
+          <button type="button" data-terminal-nav="radar">Radar</button>
+          <button type="button" data-terminal-nav="saved">Watchlist</button>
+          <button type="button" data-terminal-nav="record">Journal</button>
+          <a class="terminal-nav-link" href="/performance/">Performance</a>
         </nav>
         <button type="button" id="frontMenuBtn" class="front-menu-btn" aria-haspopup="dialog" aria-controls="frontMenuDialog" aria-label="Open menu">☰</button>
       </div>
@@ -334,7 +337,7 @@
     <section class="home-edge-preview" id="homeEdgePreview" aria-labelledby="homeEdgeTitle" aria-live="polite">
       <div id="marketStateBanner" class="market-state-banner" hidden></div>
       <div class="home-edge-heading">
-        <div><p class="today-schedule-eyebrow" id="homeEdgeEyebrow">NFL receiving props</p><h1 id="homeEdgeTitle">Fair lines you can compare with the live quote.</h1><p class="product-line" id="productLine">Pick a game, a player, and a line. The model shows the probability of over and under against a DFS break-even.</p></div>
+        <div><p class="today-schedule-eyebrow" id="homeEdgeEyebrow">PROPSTEIN QUANTITATIVE RESEARCH</p><h1 id="homeEdgeTitle">Know what a line is worth.</h1><p class="product-line" id="productLine">Compare calibrated Negative Binomial &amp; Gamma fair lines against live quotes, test assumptions in Line Lab, and inspect independent SHA-256 receipts.</p></div>
         <div class="home-edge-actions">
           <button type="button" id="homePriceLineBtn">Price a line</button>
           <button type="button" id="homeEdgeOpenBoard">View player board</button>
@@ -501,8 +504,8 @@
 
     <section class="pick-flow" id="pickFlow" tabindex="-1" aria-labelledby="pickFlowTitle">
       <div class="pick-flow-head">
-        <p class="pick-kicker">Price a line</p>
-        <h2 id="pickFlowTitle">Game, player, then market.</h2>
+        <p class="pick-kicker">Interactive Line Lab · Calibrated NegBin/Gamma Engine</p>
+        <h2 id="pickFlowTitle">Test assumptions without altering published models.</h2>
       </div>
       <div class="pick-flow-grid">
         <label>Game <select id="pickGame" aria-label="Game"></select></label>
@@ -519,11 +522,43 @@
             <option value="0.542">PrizePicks 5-Flex 54.2%</option>
             <option value="0.577">PrizePicks 2-Power 57.7%</option>
             <option value="0.550">Underdog 3-pick 55.0%</option>
+            <option value="0.524">Sportsbook -110 52.4%</option>
           </select>
         </label>
       </div>
       <div class="pick-result" id="pickResult" aria-live="polite"></div>
-      <p class="pick-caveat">Use the <a href="/widget/line-pricer/">free embeddable Line Pricer</a> on another site.</p>
+
+      <!-- Interactive Scenario Controls & Side-by-Side Comparison -->
+      <div class="line-lab-shell" id="lineLabShell" aria-label="Interactive Line Lab Scenario Engine">
+        <div class="line-lab-controls-grid">
+          <label class="line-lab-slider-field">
+            <span class="line-lab-slider-head"><span>Expected Receptions (μ<sub>rec</sub>)</span><strong id="labRecVal">—</strong></span>
+            <input id="labRecSlider" type="range" min="1" max="14" step="0.1" value="5.5" aria-label="Expected receptions">
+          </label>
+          <label class="line-lab-slider-field" id="labYprWrap">
+            <span class="line-lab-slider-head"><span>Yards / Reception (μ<sub>ypr</sub>)</span><strong id="labYprVal">—</strong></span>
+            <input id="labYprSlider" type="range" min="4" max="22" step="0.1" value="11.5" aria-label="Yards per reception">
+          </label>
+          <label class="line-lab-slider-field">
+            <span class="line-lab-slider-head"><span>Target Share / Volume Mult</span><strong id="labShareVal">1.00×</strong></span>
+            <input id="labShareSlider" type="range" min="0.70" max="1.40" step="0.02" value="1.00" aria-label="Target share multiplier">
+          </label>
+        </div>
+
+        <div class="line-lab-compare-grid" id="lineLabCompare"></div>
+        <div class="line-lab-dist-wrap" id="lineLabDist"></div>
+        <div class="line-lab-sens-wrap" id="lineLabSensitivity"></div>
+
+        <div class="line-lab-actions">
+          <button type="button" class="line-lab-btn is-primary" id="labSaveScenarioBtn">Save Scenario</button>
+          <button type="button" class="line-lab-btn" id="labResetBtn">Reset to Published</button>
+          <button type="button" class="line-lab-btn" id="labCopyBtn">Copy Summary</button>
+          <button type="button" class="line-lab-btn" id="labShareBtn">Share URL</button>
+        </div>
+        <div class="line-lab-saved-list" id="labSavedList" aria-label="Saved user scenarios"></div>
+      </div>
+
+      <p class="pick-caveat">Published model records are immutable; custom adjustments stay labeled <strong>USER SCENARIO</strong>. Use the <a href="/widget/line-pricer/">free embeddable Line Pricer</a> on another site.</p>
     </section>
 
     <section class="data-board" id="fullPlayerBoard" aria-label="Player slate">
@@ -865,25 +900,29 @@
     </form>
   </dialog>
 
-  <!-- Fixed 4-Tab Mobile Bottom Navigation (44px+ touch targets, iOS Safe Area aware) -->
+  <!-- Fixed 5-Tab Mobile Bottom Navigation (44px+ touch targets, iOS Safe Area aware) -->
   <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
-    <button type="button" class="bottom-nav-item active" id="bottomNavSlate" aria-label="View Player Slate">
+    <button type="button" class="bottom-nav-item active" id="bottomNavSlate" aria-label="Explore Player Slate">
       <svg class="prop-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>
-      <span>Slate</span>
+      <span>Explore</span>
+    </button>
+    <button type="button" class="bottom-nav-item" id="bottomNavPrice" aria-label="Open Interactive Line Lab">
+      <svg class="prop-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12.5h12M3.5 9.5l3-3 2.5 2 3.5-4.5"/></svg>
+      <span>Price</span>
     </button>
     <button type="button" class="bottom-nav-item" id="bottomNavWatchlist" aria-label="View Saved Watchlist">
       <svg class="prop-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 2.5h9a1 1 0 011 1v11l-5.5-3.5L2.5 14.5v-11a1 1 0 011-1z"/></svg>
-      <span>Saved</span>
+      <span>Watchlist</span>
       <span class="bottom-nav-badge" id="bottomNavWatchlistBadge" hidden>0</span>
     </button>
-    <button type="button" class="bottom-nav-item" id="bottomNavLedger" aria-label="Open CLV Record Ledger">
+    <button type="button" class="bottom-nav-item" id="bottomNavLedger" aria-label="Open CLV Journal">
       <svg class="prop-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.5h11a1 1 0 011 1v8a1 1 0 01-1 1h-11a1 1 0 01-1-1v-8a1 1 0 011-1z"/><path d="M5.5 3.5v-1a1 1 0 011-1h4a1 1 0 011 1v1M8 7v4M6 9h4"/></svg>
-      <span>Record</span>
+      <span>Journal</span>
       <span class="bottom-nav-badge" id="bottomNavBadge" hidden>0</span>
     </button>
-    <button type="button" class="bottom-nav-item" id="bottomNavAudit" aria-label="Open Public CLV Validation Report">
-      <svg class="prop-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 1.5H3.5a1 1 0 00-1 1v11a1 1 0 001 1h9a1 1 0 001-1V6L9 1.5z"/><path d="M9 1.5V6h4.5M5 10h6M5 7.5h2M5 12.5h6"/></svg>
-      <span>Audit</span>
+    <button type="button" class="bottom-nav-item" id="bottomNavAudit" aria-label="More tools and public audit">
+      <svg class="prop-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="4" cy="8" r="1.2"/><circle cx="8" cy="8" r="1.2"/><circle cx="12" cy="8" r="1.2"/></svg>
+      <span>More</span>
     </button>
   </nav>
 

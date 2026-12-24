@@ -30,17 +30,20 @@
   --sp-10: 40px;
   --sp-12: 48px;
 
-  /* Colour: graphite surfaces at 3 luminance steps, one accent, muted metadata. */
-  --c-surface-0: #0c0f14;   /* page */
-  --c-surface-1: #151a22;   /* card */
-  --c-surface-2: #1c232e;   /* raised / input */
-  --c-text: #f4f6f8;
-  --c-text-muted: #b7c0cc;  /* metadata (AA on surface-0..2) */
+  /* Colour: institutional dark graphite surfaces (2027 design system). */
+  --c-surface-0: #090a0f;   /* canvas */
+  --c-surface-1: #12141c;   /* surface / card */
+  --c-surface-2: #181b26;   /* elevated / input */
+  --c-border: #272b38;      /* hairline border */
+  --c-text: #f4f4f5;        /* primary text */
+  --c-text-muted: #a1a1aa;  /* secondary metadata (AA on surface-0..2) */
   --c-text-faint: #8b95a3;  /* tertiary metadata (AA on surface-0/1 at >=11px) */
-  --c-accent: #8ee0bf;      /* actionable or quoted state — the only accent */
+  --c-action: #2563eb;      /* primary action */
+  --c-research: #0ea5e9;    /* research / analytical highlight */
+  --c-accent: #10b981;      /* positive / verified state */
   --c-accent-ink: #06281c;
-  --c-warn: #f3d48a;
-  --c-danger: #f3b4b8;
+  --c-warn: #f59e0b;        /* caution / stale */
+  --c-danger: #ef4444;      /* negative / tampered */
 
   /* Hairlines: for new components only. Existing borders keep their original
      alpha (0.035-0.08); collapsing them onto this token would change colour. */

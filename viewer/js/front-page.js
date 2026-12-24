@@ -70,7 +70,14 @@
   });
   document.getElementById('headerSearchTrigger')?.addEventListener('click', openSearch);
   document.getElementById('bottomNavSlate')?.addEventListener('click', () => setBoardOpen(true, true));
+  document.getElementById('bottomNavPrice')?.addEventListener('click', () => scrollToSection(document.getElementById('pickFlow')));
   document.getElementById('bottomNavWatchlist')?.addEventListener('click', () => setBoardOpen(true, true));
+  document.querySelector('[data-terminal-nav="linelab"]')?.addEventListener('click', () => scrollToSection(document.getElementById('pickFlow')));
+  document.querySelector('[data-terminal-nav="radar"]')?.addEventListener('click', () => {
+    setBoardOpen(true);
+    document.getElementById('availabilityToggle')?.click();
+    scrollToSection(document.getElementById('availabilityDetails') || document.getElementById('slateBoard'));
+  });
   document.getElementById('navMarkets')?.addEventListener('click', (e) => {
     e.preventDefault();
     setBoardOpen(true, true);

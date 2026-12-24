@@ -1,7 +1,7 @@
 // PropStein Service Worker (offline shell only; market data always fails closed)
-const CACHE_NAME = 'propstein-v306-p0-closure';
+const CACHE_NAME = 'propstein-v307-line-lab-2027';
 const STATIC_ASSETS = [
-  '/tokens.css?v=2026_v1',
+  '/tokens.css?v=2026_v307',
   '/index.html',
   '/style.css',
   '/app.js',
@@ -9,7 +9,7 @@ const STATIC_ASSETS = [
   '/feed-status.css?v=2026_v260',
   '/app.js?v=2026_v306',
   '/design-system.css?v=2026_v231',
-  '/terminal-ui.css?v=2026_v284',
+  '/terminal-ui.css?v=2026_v307',
   '/js/market-status.js?v=2026_v5',
   '/js/price-state.js?v=2026_v2',
   '/js/instrument-panel.js?v=2026_v1',
@@ -23,7 +23,8 @@ const STATIC_ASSETS = [
   '/js/sports/ufc.js?v=2026_v200',
   '/ufc.css?v=2026_v203',
   '/js/ufc-fighter.js?v=2026_v199',
-  '/js/front-page.js?v=2026_v255',
+  '/js/front-page.js?v=2026_v307',
+  '/js/line-lab.js?v=2026_v307',
   '/r/receipt.css?v=2026_v282',
   '/r/receipt.js?v=2026_v282',
   '/r/tailcheck.js?v=2026_v284',

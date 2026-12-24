@@ -85,3 +85,14 @@ Reproduce reference audit findings A–D against `HEAD` (`52edf769`) and record 
   - Full `pytest` suite requires a Python environment with `pydantic` / `fastapi` (`requirements.lock`) installed.
   - Full Playwright browser matrix requires `npm install` (`playwright-core`) and `extensions/node_modules`.
   - Phases 4–12 (modular design system, primary workflow redesign, Line Lab, Decision Replay, Model Report Card, What Changed inbox, Distribution, Commercial Readiness memo, Release Verification) are queued behind P0 verification approval.
+
+
+---
+
+## Phases 3.5, 4, 5, 6 & 6.5 — Closure & Product Transformation (2026-12-23)
+
+- **Phase 3.5 (`0f02844`):** Established reproducible root + extension `npm ci` and Python 3.11 `.venv`; ran baseline (`52edf769`) vs. branch full pytest matrices; proved 260-fixture canonical identity benchmark (`120 TP, 140 TN, 0 FP, 0 FN`); centralized qualification across ingestion, actionable edges, sniper cron, monetization readiness, and frontend `viewer/app.js`; resolved `/verify/` vs `/precommit/` static directory shadowing; verified real browser E2E receipt states (`EMPTY`, `VERIFIED+LOST`, `VERIFIED+0.0%+PENDING`, `TAMPERED`, `NOT_FOUND`, `UNAVAILABLE`, `INVALID`) in headless Chrome; authored `docs/2027/P0_CLOSURE_REPORT.md`.
+- **Phase 4:** Upgraded `viewer/tokens.css` and `viewer/terminal-ui.css` to the 2027 dark institutional graphite palette (`#090a0f`, `#12141c`, `#181b26`, `#272b38`, `#f4f4f5`, `#a1a1aa`, `#2563eb`, `#0ea5e9`, `#10b981`, `#f59e0b`, `#ef4444`) with zero new stylesheets and 100% `colour_guard.py` compliance.
+- **Phase 5:** Upgraded `viewer/index.html` and `viewer/js/front-page.js` with 6 functioning desktop nav destinations (`Explorer`, `Line Lab`, `Radar`, `Watchlist`, `Journal`, `Performance`) and 5-item mobile bottom navigation (`Explore`, `Price`, `Watchlist`, `Journal`, `More`) with 44px+ touch targets.
+- **Phase 6:** Built Flagship Interactive Line Lab (`viewer/js/line-lab.js` + `#pickFlow`) wired directly to frozen `window.PropSteinMath.createQuantMath({ alpha: 0.1097, k: 1.555 })` with side-by-side `PUBLISHED MODEL · IMMUTABLE` vs. `USER SCENARIO`, P10–P90 quantile distribution bar, push probability on integer reception lines, sensitivity sweep table, localStorage scenario save/compare, copy summary, and shareable URL; verified mathematical parity via `test/line-lab-math-parity.test.mjs`.
+- **Phase 6.5:** Ran `scripts/visual/audit_phase65.mjs` across `375x812`, `390x844`, `430x932`, `768x1024`, `1440x900`, `1920x1080`; visually inspected rendered PNGs; fixed slider track height and mobile KPI text wrapping; re-verified `0` defects, `0` horizontal overflows, `282–338ms` page load, and `13ms` Line Lab recalculation latency.
