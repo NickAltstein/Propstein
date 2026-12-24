@@ -465,7 +465,11 @@ def test_main_fails_loudly_on_a_live_slate_with_no_rows(monkeypatch, capsys):
 
 
 def _event(*markets):
-    return {"title": "A vs. B - Player Props", "markets": list(markets)}
+    return {
+        "title": "Los Angeles Rams vs. Seattle Seahawks - Player Props",
+        "endDate": "2026-11-30T21:05:00Z",
+        "markets": list(markets),
+    }
 
 
 def _market(mid, question, tokens='["o-%s","u-%s"]'):
@@ -482,7 +486,13 @@ def test_collect_counts_unparsed_and_no_book_separately(monkeypatch, capsys):
     )]
     monkeypatch.setattr(pm, "fetch_events", lambda **k: events)
     monkeypatch.setattr(pm, "load_slate", lambda: [{
-        "player_id": "00-1", "player_display_name": "Puka Nacua", "game_id": "g"}])
+        "player_id": "00-1",
+        "player_display_name": "Puka Nacua",
+        "team": "LAR",
+        "opponent_team": "SEA",
+        "game_date": "2026-11-30",
+        "game_id": "2026_13_SEA_LAR",
+    }])
     monkeypatch.setattr(pm, "fetch_token_books", lambda ids: {
         t: {"token_id": t, "ask_price": 0.5, "ask_depth_usd": 50.0} for t in ids if "nobook" not in t})
     monkeypatch.setattr(pm, "build_quote", lambda *a, **k: None)
@@ -501,7 +511,13 @@ def test_clean_fetch_raises_no_parse_alarm(monkeypatch, capsys):
     monkeypatch.setattr(pm, "fetch_events", lambda **k: [_event(
         _market("good", "Puka Nacua: Receiving Yards O/U 74.5"))])
     monkeypatch.setattr(pm, "load_slate", lambda: [{
-        "player_id": "00-1", "player_display_name": "Puka Nacua", "game_id": "g"}])
+        "player_id": "00-1",
+        "player_display_name": "Puka Nacua",
+        "team": "LAR",
+        "opponent_team": "SEA",
+        "game_date": "2026-11-30",
+        "game_id": "2026_13_SEA_LAR",
+    }])
     monkeypatch.setattr(pm, "fetch_token_books", lambda ids: {})
     stats = {}
     pm.collect_quotes(stats=stats)

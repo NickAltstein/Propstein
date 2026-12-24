@@ -154,6 +154,13 @@
     }
 
     if (lookupInput) lookupInput.value = id;
+
+    if (!/^[a-zA-Z0-9._:-]{3,128}$/.test(id)) {
+      setStatus('INVALID', 'UNKNOWN');
+      document.title = 'Invalid Receipt Identifier · PropStein';
+      return;
+    }
+
     setStatus('LOADING', 'UNKNOWN');
 
     let apiStatus = null;

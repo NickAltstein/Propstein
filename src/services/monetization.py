@@ -7,16 +7,27 @@ requirements. Both are checked on each checkout attempt.
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import os
 import re
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from src.contracts.canonical_identity import extract_provider_event_teams, parse_game_id
-
 ROOT = Path(__file__).resolve().parents[2]
+try:
+    from src.contracts.canonical_identity import extract_provider_event_teams, parse_game_id
+except Exception:
+    _ci_path = ROOT / "src" / "contracts" / "canonical_identity.py"
+    _ci_spec = importlib.util.spec_from_file_location("_propstein_canonical_identity", _ci_path)
+    assert _ci_spec and _ci_spec.loader
+    _ci_mod = importlib.util.module_from_spec(_ci_spec)
+    sys.modules[_ci_spec.name] = _ci_mod
+    _ci_spec.loader.exec_module(_ci_mod)
+    extract_provider_event_teams = _ci_mod.extract_provider_event_teams
+    parse_game_id = _ci_mod.parse_game_id
 POLICY_PATH = ROOT / "config" / "monetization.json"
 FEED_PATH = ROOT / "viewer" / "live_odds_feed.json"
 _HASH = re.compile(r"^[0-9a-fA-F]{64}$")

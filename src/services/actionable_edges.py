@@ -11,6 +11,7 @@ from datetime import datetime, timedelta, timezone
 from typing import Any
 
 from src.contracts.verification import VerificationConfig, VERIFICATION_CLAUSE_IDS
+from src.contracts.canonical_identity import extract_provider_event_teams, parse_game_id
 from src.freeze_slate import EDGE_HURDLE, QUALIFICATION_POLICY_VERSION
 
 POLICY_VERSION = QUALIFICATION_POLICY_VERSION
@@ -49,6 +50,14 @@ def american_odds(value: Any) -> int | None:
 
 def decide_quote(quote: dict[str, Any], now: datetime) -> tuple[dict[str, Any] | None, str | None]:
     """Return an actionable offer or a diagnostic reason, never a guessed field."""
+    if quote.get("quarantine_reason"):
+        return None, f"QUARANTINED:{quote['quarantine_reason']}"
+    ev_teams, _ = extract_provider_event_teams(
+        quote.get("event_title"), quote.get("source_url") or quote.get("market_slug")
+    )
+    gid_parsed = parse_game_id(quote.get("game_id"))
+    if ev_teams and gid_parsed and ev_teams != gid_parsed[2]:
+        return None, "EVENT_MISMATCH"
     if quote.get("verified") is not True or quote.get("verification_status") != "VERIFIED":
         return None, "VERIFICATION_NOT_PASSED"
     if quote.get("verification_engine") != VERIFICATION_ENGINE:

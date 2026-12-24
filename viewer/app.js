@@ -6943,9 +6943,12 @@
 
     quotes.forEach((quote) => {
       const ev = quote.evaluation || {};
-      const edge = Number(ev.prob_edge || 0);
+      const edge = Number(ev.directional_probability_edge ?? ev.prob_edge ?? 0);
       const expectedReturn = Number(ev.expected_return || 0);
-      const qualified = !gateMetOnly || (ev.is_qualified && expectedReturn > 0);
+      const verificationStatus = String(quote.verification_status || ev.status || '').toUpperCase();
+      const isVerified = verificationStatus === 'VERIFIED';
+      const canonicalQualified = Boolean(ev.is_qualified) && isVerified && edge >= 0.10 && expectedReturn > 0;
+      const qualified = !gateMetOnly || canonicalQualified;
 
       if (edge >= minHurdleDelta && qualified) {
         // Volatility Circuit Breaker: Halt alerts on extreme line drift (> 1.5σ)

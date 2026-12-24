@@ -3,20 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#18181b">
+  <meta name="theme-color" content="#090A0F">
   <meta name="build-hash" content="2026-w15-v34">
-  <title>Verified receipt · PropStein</title>
-  <meta name="description" content="Public cryptographic CLV attestation with SHA-256 hash lock. No LLM in decision path — pure distributional Bayesian prop pricing.">
+  <title>Receipt Verification · PropStein</title>
+  <meta name="description" content="Fail-closed public receipt verification for PropStein snapshots and alerts. Separates cryptographic digest verification from settlement status.">
   <link rel="canonical" href="https://propstein.com/verify">
-  
-  <!-- Twitter & OpenGraph Sharing Metadata -->
+
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@PropSteinApp">
-  <meta name="twitter:title" id="ogMetaTitle" content="Verified receipt | PropStein">
-  <meta name="twitter:description" id="ogMetaDesc" content="No LLM in Decision Path · Cryptographically Verified SHA-256 Receipt · Model ECE < 1.2%">
+  <meta name="twitter:title" id="ogMetaTitle" content="Receipt Verification | PropStein">
+  <meta name="twitter:description" id="ogMetaDesc" content="Independent fail-closed SHA-256 receipt inspection. Unknown or missing records never render a fallback result.">
   <meta name="twitter:image" content="https://propstein.com/og-image.png?v=2026_v179">
-  <meta property="og:title" content="Verified receipt | PropStein">
-  <meta property="og:description" content="No LLM in Decision Path · Cryptographically Verified SHA-256 Receipt · Model ECE < 1.2%">
+  <meta property="og:title" content="Receipt Verification | PropStein">
+  <meta property="og:description" content="Independent fail-closed SHA-256 receipt inspection. Unknown or missing records never render a fallback result.">
   <meta property="og:image" content="https://propstein.com/og-image.png?v=2026_v179">
   <meta property="og:url" content="https://propstein.com/verify">
 
@@ -25,123 +24,136 @@
   <link rel="shortcut icon" href="/favicon-32x32.png?v=2027_icon3">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2027_icon3">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2027_icon3">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180x180.png?v=2027_icon3">
-  <link rel="apple-touch-icon-precomposed" href="/apple-touch-icon-precomposed.png?v=2027_icon3">
-  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/apple-touch-icon-180x180-precomposed.png?v=2027_icon3">
   <link rel="manifest" href="/site.webmanifest?v=2027_icon3">
   <link rel="stylesheet" href="/tokens.css?v=2026_v1">
   <link rel="stylesheet" href="/style.css?v=2026_v267">
-  
-  <link rel="stylesheet" href="/verify-landing.css?v=2026_v229">
+  <link rel="stylesheet" href="/verify-landing.css?v=2026_v306">
 </head>
 <body>
 
   <div class="verify-page-shell">
-    <!-- Top Nav -->
     <header class="verify-top-nav">
       <a href="/" class="verify-brand-group">
         <img src="/propstein-logo.webp?v=2026_v249" alt="PropStein" class="verify-logo-img pw-brand-dark-only" height="26">
         <img src="/propstein-logo-dark.webp?v=2026_v249" alt="" aria-hidden="true" class="verify-logo-img pw-brand-light-only" height="26">
         <span class="verify-brand-title">PropStein</span>
-        <span class="verify-status-badge">● PUBLIC ATTESTATION</span>
+        <span class="verify-status-badge" id="navStatePill">PUBLIC VERIFIER</span>
       </a>
-      <a href="/" class="verify-nav-cta">Open Live Terminal ↗</a>
+      <a href="/" class="verify-nav-cta">Research Terminal ↗</a>
     </header>
 
-    <!-- Hero Receipt Card -->
-    <main class="verify-hero-card" id="receiptCard">
-      <div class="verify-claim-pill">
-        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 1.5l5.5 2v4.2c0 3.5-2.3 5.8-5.5 6.8-3.2-1-5.5-3.3-5.5-6.8V3.5L8 1.5z"/><path d="M5.6 8.1l1.7 1.7 3.3-3.4"/></svg>
-        <span>No LLM in Decision Path — Verified SHA-256 Receipt</span>
+    <!-- Lookup Form -->
+    <section class="verify-lookup-bar" aria-label="Receipt lookup">
+      <form id="verifyLookupForm" class="verify-lookup-form">
+        <label for="verifyIdInput" class="verify-lookup-label">Receipt ID or Snapshot SHA-256</label>
+        <div class="verify-lookup-row">
+          <input
+            id="verifyIdInput"
+            name="id"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Enter alert ID or 6–64 char hex snapshot hash…"
+            class="verify-lookup-input"
+          >
+          <button type="submit" class="verify-btn-primary">Verify</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Fail-Closed Receipt Card (EMPTY by default — zero hardcoded winners) -->
+    <main class="verify-hero-card" id="receiptCard" data-verification-status="EMPTY" data-settlement-status="UNKNOWN">
+      <div class="verify-state-row">
+        <span class="verify-state-badge is-empty" id="verificationBadge" role="status">VERIFICATION: EMPTY</span>
+        <span class="verify-settlement-badge is-unknown" id="settlementBadge">SETTLEMENT: UNKNOWN</span>
       </div>
 
-      <div class="verify-player-title-row">
-        <div>
-          <div class="verify-player-name" id="receiptPlayer">Giannis Antetokounmpo (MIL)</div>
-          <div class="verify-prop-detail" id="receiptPropDetail">POINTS OVER 31.5 · Q2 4:12 (29 Oct, 2026)</div>
-        </div>
-        <div class="verify-clv-hero-badge" id="receiptClvBadge">+5.8% CLV BEAT</div>
-      </div>
+      <p class="verify-state-explanation" id="verificationExplanation">
+        Enter a receipt ID or committed SHA-256 snapshot hash to inspect an independent record.
+      </p>
 
-      <!-- Quantitative Grid -->
-      <div class="verify-grid">
-        <div class="verify-grid-cell">
-          <span class="verify-grid-lbl">Entry Line</span>
-          <span class="verify-grid-val" id="receiptEntryLine">31.5 (-110)</span>
+      <div id="receiptDetailSection" hidden>
+        <div class="verify-player-title-row">
+          <div>
+            <h1 class="verify-player-name" id="receiptPlayer">—</h1>
+            <div class="verify-prop-detail" id="receiptPropDetail">—</div>
+          </div>
+          <div class="verify-clv-hero-badge" id="receiptClvBadge">CLV: —</div>
         </div>
-        <div class="verify-grid-cell">
-          <span class="verify-grid-lbl">Closing Line</span>
-          <span class="verify-grid-val" id="receiptCloseLine">33.0 (-125)</span>
-        </div>
-        <div class="verify-grid-cell">
-          <span class="verify-grid-lbl">Realized CLV</span>
-          <span class="verify-grid-val is-lime" id="receiptClvVal">+5.8% (+1.5 pts)</span>
-        </div>
-        <div class="verify-grid-cell">
-          <span class="verify-grid-lbl">Model Fair Line</span>
-          <span class="verify-grid-val" id="receiptFairLine">34.9 pts</span>
-        </div>
-        <div class="verify-grid-cell">
-          <span class="verify-grid-lbl">Alert Edge</span>
-          <span class="verify-grid-val is-lime" id="receiptEdgeVal">+6.3%</span>
-        </div>
-        <div class="verify-grid-cell">
-          <span class="verify-grid-lbl">P(Fair) / P(Imp)</span>
-          <span class="verify-grid-val" id="receiptProbs">64.0% / 52.4%</span>
-        </div>
-        <div class="verify-grid-cell">
-          <span class="verify-grid-lbl">Status</span>
-          <span class="verify-grid-val" id="receiptStatus">GRADED · WON</span>
-        </div>
-      </div>
 
-      <!-- Hash Attestation Box -->
-      <div class="verify-hash-box">
-        <div><strong>Receipt Hash:</strong> <code id="receiptHash">sha256:d8a4f1082c47a98e102f6b8910e52701b2a3c4d5e6f708192a3b4c5d6e7f809</code></div>
-        <div><strong>Source Hash:</strong> <code id="sourceHash">sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</code></div>
-        <div><strong>Engine:</strong> <code id="modelVersion">propstein-dist-v2.4</code> (Compound Negative Binomial / Gamma)</div>
-        <div class="verify-verif-stamp">✓ Cryptographically verified against historical ledger snapshot.</div>
+        <div class="verify-grid">
+          <div class="verify-grid-cell">
+            <span class="verify-grid-lbl">Entry Line</span>
+            <span class="verify-grid-val" id="receiptEntryLine">—</span>
+          </div>
+          <div class="verify-grid-cell">
+            <span class="verify-grid-lbl">Closing Line</span>
+            <span class="verify-grid-val" id="receiptCloseLine">—</span>
+          </div>
+          <div class="verify-grid-cell">
+            <span class="verify-grid-lbl">Realized CLV</span>
+            <span class="verify-grid-val" id="receiptClvVal">—</span>
+          </div>
+          <div class="verify-grid-cell">
+            <span class="verify-grid-lbl">Model Fair Line</span>
+            <span class="verify-grid-val" id="receiptFairLine">—</span>
+          </div>
+          <div class="verify-grid-cell">
+            <span class="verify-grid-lbl">Edge</span>
+            <span class="verify-grid-val" id="receiptEdgeVal">—</span>
+          </div>
+          <div class="verify-grid-cell">
+            <span class="verify-grid-lbl">P(Model) / P(Mkt)</span>
+            <span class="verify-grid-val" id="receiptProbs">—</span>
+          </div>
+          <div class="verify-grid-cell">
+            <span class="verify-grid-lbl">Settlement</span>
+            <span class="verify-grid-val" id="receiptStatus">UNKNOWN</span>
+          </div>
+        </div>
+
+        <div class="verify-hash-box">
+          <div><strong>Receipt Hash:</strong> <code id="receiptHash">—</code></div>
+          <div><strong>Recomputed Digest:</strong> <code id="recomputedHash">—</code></div>
+          <div><strong>Source Hash:</strong> <code id="sourceHash">—</code></div>
+          <div><strong>Model Version:</strong> <code id="modelVersion">—</code></div>
+          <div><strong>Timestamp (UTC):</strong> <code id="receiptTimestamp">—</code></div>
+        </div>
+
+        <div class="verify-actions-row">
+          <button type="button" id="downloadReceiptBtn" class="verify-btn-free" disabled>Download Receipt JSON</button>
+          <a href="/precommit/" class="verify-btn-free">Precommit Log</a>
+          <a href="/performance/" class="verify-btn-free">Public Report Card</a>
+        </div>
       </div>
     </main>
 
-    <!-- Why PropStein Beats the Market (The Math Section) -->
-    <div class="verify-section-hdr">The Mathematical Advantage</div>
-    <div class="verify-pillars-grid">
-      <div class="verify-pillar-card">
-        <div class="verify-pillar-icon">📐</div>
-        <div class="verify-pillar-title">Deterministic Pricing Core</div>
-        <div class="verify-pillar-desc">No LLM guesses numbers. Fair values are computed from compound Negative Binomial and Gamma probability density functions with empirical calibration error ECE &lt; 1.2%.</div>
+    <!-- What Verification Establishes + Independent Instructions -->
+    <section class="verify-docs-section" aria-label="Independent verification guide">
+      <h2 class="verify-section-hdr">What Verification Establishes</h2>
+      <div class="verify-pillars-grid">
+        <div class="verify-pillar-card">
+          <div class="verify-pillar-title">1. Verified receipt &amp; Digest Consistency</div>
+          <div class="verify-pillar-desc">Recomputing SHA-256 over the sorted-key canonical JSON payload confirms the payload has not been altered since hashing. Any changed byte produces <code>TAMPERED</code>. Deterministic math only — No LLM in Decision Path.</div>
+        </div>
+        <div class="verify-pillar-card">
+          <div class="verify-pillar-title">2. Provenance vs. Publication Time</div>
+          <div class="verify-pillar-desc">Digest consistency alone does not prove when a record was published. Independent publication-time proof requires matching the digest in the append-only <a href="/precommit/">precommit log</a> or committed git snapshot history.</div>
+        </div>
+        <div class="verify-pillar-card">
+          <div class="verify-pillar-title">3. Independent CLI Check</div>
+          <div class="verify-pillar-desc">Download the receipt JSON and verify locally:<br><code>python3 -c "import json,hashlib,sys; d=json.load(open(sys.argv[1])); print(hashlib.sha256(json.dumps(d['canonical_payload'],sort_keys=True,separators=(',',':')).encode()).hexdigest())" receipt.json</code></div>
+        </div>
       </div>
-      <div class="verify-pillar-card">
-        <div class="verify-pillar-icon">⚡</div>
-        <div class="verify-pillar-title">5-Second Live PBP Spine</div>
-        <div class="verify-pillar-desc">When a player subs out with foul trouble or injury, PropStein recalculates usage redistribution immediately against cached sportsbook & Polymarket orderbooks.</div>
-      </div>
-      <div class="verify-pillar-card">
-        <div class="verify-pillar-icon">📈</div>
-        <div class="verify-pillar-title">Cross-Venue Polymarket Arb</div>
-        <div class="verify-pillar-desc">Simultaneously compares traditional books (DK/FD) against Polymarket orderbook liquidity to exploit 30-60 second mispricing windows.</div>
-      </div>
-    </div>
+    </section>
 
     <div class="verify-social-proof">
-      <p>Paid access is closed until the published evidence gate is met. Graded results, sample size, and limitations are on the <a href="/performance/">performance page</a>.</p>
+      <p>Paid access is frozen until the published evidence gate is met. Settled performance, exclusions, and limitations are public on <a href="/performance/">/performance/</a>.</p>
     </div>
   </div>
 
-  <div class="verify-sticky-cta">
-    <div class="verify-cta-inner">
-      <div class="verify-cta-text">
-        <strong>Research terminal, not a paid pick service.</strong>
-        <p>Paid signups are frozen until the published evidence gate is met.</p>
-      </div>
-      <div class="verify-cta-actions">
-        <a href="/" class="verify-btn-free">Open research terminal</a>
-        <a href="/performance/" class="verify-btn-free">Performance record</a>
-      </div>
-    </div>
-  </div>
-
-  <script src="/verify-landing.js?v=2026_v179" defer></script>
+  <script src="/lib/receipt-verifier.js?v=2026_v306" defer></script>
+  <script src="/r/tailcheck.js?v=2026_v284" defer></script>
+  <script src="/verify-landing.js?v=2026_v306" defer></script>
 </body>
 </html>

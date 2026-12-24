@@ -1,5 +1,5 @@
 // PropStein Service Worker (offline shell only; market data always fails closed)
-const CACHE_NAME = 'propstein-v305-hand-entered-record';
+const CACHE_NAME = 'propstein-v306-p0-closure';
 const STATIC_ASSETS = [
   '/tokens.css?v=2026_v1',
   '/index.html',
@@ -7,7 +7,7 @@ const STATIC_ASSETS = [
   '/app.js',
   '/style.css?v=2026_v267',
   '/feed-status.css?v=2026_v260',
-  '/app.js?v=2026_v295',
+  '/app.js?v=2026_v306',
   '/design-system.css?v=2026_v231',
   '/terminal-ui.css?v=2026_v284',
   '/js/market-status.js?v=2026_v5',
@@ -37,8 +37,9 @@ const STATIC_ASSETS = [
   // v171: public verify landing assets (externalized from a336e2f inline blocks)
   '/verify-landing.css',
   '/verify-landing.js',
-  '/verify-landing.css?v=2026_v229',
-  '/verify-landing.js?v=2026_v179',
+  '/verify-landing.css?v=2026_v306',
+  '/verify-landing.js?v=2026_v306',
+  '/lib/receipt-verifier.js?v=2026_v306',
   '/js/sports/registry.js?v=2026_v179',
   '/js/sports/nfl.js?v=2026_v181',
   '/js/sports/nba.js?v=2026_v221',

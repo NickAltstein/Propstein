@@ -45,11 +45,11 @@
   "rewrites": [
     {
       "source": "/precommit",
-      "destination": "/verify/index.html"
+      "destination": "/precommit/index.html"
     },
     {
       "source": "/precommit/",
-      "destination": "/verify/index.html"
+      "destination": "/precommit/index.html"
     },
     {
       "source": "/ledger",
@@ -58,6 +58,10 @@
     {
       "source": "/audit",
       "destination": "/index.html"
+    },
+    {
+      "source": "/verify/",
+      "destination": "/verify.html"
     },
     {
       "source": "/verify/:id*",

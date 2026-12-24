@@ -366,7 +366,7 @@ def match_quote_to_slate_row(
             row_teams = parsed_gid[2]
         else:
             t1 = normalize_team_code(row.get("team"))
-            t2 = normalize_team_code(row.get("opponent"))
+            t2 = normalize_team_code(row.get("opponent") or row.get("opponent_team"))
             if t1 and t2 and t1 != t2:
                 row_teams = frozenset({t1, t2})
         if row_teams and row_teams == provider_teams:
@@ -420,3 +420,30 @@ def match_quote_to_slate_row(
             )
 
     return matched_row, None
+
+
+SUPPORTED_NFL_MARKETS = frozenset({"receiving_yards", "receptions"})
+
+
+def validate_market_and_book(
+    *,
+    stat_type: Optional[str],
+    market_status: str = "OPEN",
+    over_ask: Optional[float] = None,
+    under_ask: Optional[float] = None,
+    min_depth_usd: Optional[float] = None,
+    supported_markets: FrozenSet[str] = SUPPORTED_NFL_MARKETS,
+) -> Optional[QuarantineReason]:
+    """Validates market type, market open status, and two-sided executable book."""
+    if not stat_type or stat_type.strip().lower() not in supported_markets:
+        return QuarantineReason.MARKET_MISMATCH
+    status = str(market_status or "UNKNOWN").strip().upper()
+    if status in {"SUSPENDED", "CLOSED", "SETTLED", "HALTED"}:
+        return QuarantineReason.INSUFFICIENT_EVIDENCE
+    if over_ask is None or under_ask is None:
+        return QuarantineReason.OUTCOME_AMBIGUOUS
+    if not (0.02 <= float(over_ask) <= 0.98 and 0.02 <= float(under_ask) <= 0.98):
+        return QuarantineReason.OUTCOME_AMBIGUOUS
+    if min_depth_usd is not None and float(min_depth_usd) <= 0.0:
+        return QuarantineReason.INSUFFICIENT_EVIDENCE
+    return None

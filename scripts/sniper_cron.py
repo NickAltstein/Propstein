@@ -196,12 +196,20 @@ def main():
             pass
 
     for quote in quotes:
+        if quote.get("quarantine_reason"):
+            continue
+        verif_status = str(quote.get("verification_status", "")).upper()
         ev = quote.get("evaluation", {})
-        edge = float(ev.get("prob_edge", 0.0))
+        raw_edge = ev.get("directional_probability_edge")
+        if raw_edge is None:
+            raw_edge = ev.get("prob_edge", 0.0)
+        edge = float(raw_edge or 0.0)
         expected_return = float(ev.get("expected_return", 0.0))
         is_qualified = bool(ev.get("is_qualified", False))
 
-        qualified = not args.gate_met_only or (is_qualified and expected_return > 0)
+        qualified = not args.gate_met_only or (
+            verif_status == "VERIFIED" and is_qualified and edge >= 0.10 and expected_return > 0
+        )
         if edge >= args.min_edge and qualified:
             pid = quote.get("player_id")
             team = quote.get("team")

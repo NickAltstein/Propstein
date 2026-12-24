@@ -7,7 +7,8 @@
 | Phase 1 | Repair public receipt verification (`/verify`, `/r/:hash`) | IMPLEMENTED AND VERIFIED |
 | Phase 2 | Canonical sports data identity & quarantine | IMPLEMENTED AND VERIFIED |
 | Phase 3 | Single authoritative qualification service | IMPLEMENTED AND VERIFIED |
-| Phase 4 | Modular design system | NOT STARTED |
+| Phase 3.5 | Independent engineering closure (260-fixture benchmark, E2E browser receipt proof, full test matrix) | IMPLEMENTED AND VERIFIED |
+| Phase 4 | Modular design system | IN PROGRESS |
 | Phase 5 | Primary research workflow redesign | NOT STARTED |
 | Phase 6 | Interactive Line Lab | NOT STARTED |
 | Phase 7 | Decision Replay | NOT STARTED |
