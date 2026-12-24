@@ -1,0 +1,23 @@
+# PropStein 2027 — Release Gate
+
+## Phase Status Register
+| Phase | Scope | Status |
+| --- | --- | --- |
+| Phase 0 | Reproduce reference audit (`52edf769`) & establish baseline | IMPLEMENTED AND VERIFIED |
+| Phase 1 | Repair public receipt verification (`/verify`, `/r/:hash`) | NOT STARTED |
+| Phase 2 | Canonical sports data identity & quarantine | NOT STARTED |
+| Phase 3 | Single authoritative qualification service | NOT STARTED |
+| Phase 4 | Modular design system | NOT STARTED |
+| Phase 5 | Primary research workflow redesign | NOT STARTED |
+| Phase 6 | Interactive Line Lab | NOT STARTED |
+| Phase 7 | Decision Replay | NOT STARTED |
+| Phase 8 | Public Model Report Card | NOT STARTED |
+| Phase 9 | Retention ("What Changed?" inbox) | NOT STARTED |
+| Phase 10 | Distribution (receipt pages, OG cards, widget) | NOT STARTED |
+| Phase 11 | Commercial readiness audit | NOT STARTED |
+| Phase 12 | Independent release verification | NOT STARTED |
+
+## Non-Negotiable Release Gates
+- All Phase 1–3 integrity tests must pass before any growth or monetization work.
+- `config/monetization.json` `checkout_enabled` stays `false`.
+- No push, merge, production deploy, or billing activation without explicit authorization.

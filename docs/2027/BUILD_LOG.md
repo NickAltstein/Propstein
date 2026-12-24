@@ -1,0 +1,50 @@
+# PropStein 2027 — Build Log
+
+- **Repository:** `NickAltstein/Propstein`
+- **Reference audit commit:** `52edf7693e2d7cdf3f15b48f9073beb5bba45ae8`
+- **Implementation branch:** `propstein-2027/p0-foundation` (branched from `main` at `52edf769`)
+- **Production deployment:** Static frontend from `viewer/` on Vercel (`outputDirectory: "viewer"`), FastAPI backend on Railway (`railway.json`, `api/main.py`). Automated git deploys disabled (`vercel.json` `"git": {"deploymentEnabled": false}`); production deploys gated by `.github/workflows/deploy_gate.yml`.
+
+---
+
+## Phase Zero — Audit Reproduction & Baseline
+
+### Objective
+Reproduce reference audit findings A–D against `HEAD` (`52edf769`) and record the exact baseline test suite status before modifying any application code.
+
+### Commands Executed & Baseline Results
+1. `git rev-parse HEAD` → `52edf7693e2d7cdf3f15b48f9073beb5bba45ae8` (zero commits after reference audit; `AGENTS.md` not present in repository).
+2. `PATH="/opt/homebrew/bin:$PATH" npm run check` → exit code `1`: **278 passed, 14 failed**. All 14 failures are `ERR_MODULE_NOT_FOUND: Cannot find package 'playwright-core'` (fresh clone without `node_modules`). All 278 unit/contract/security/math/golden Node tests pass.
+3. `PATH="/opt/homebrew/bin:$PATH" npm run test:extensions` → exit code `1`: **1 passed, 10 failed**. All 10 failures are `ERR_MODULE_NOT_FOUND` (`linkedom`, `@propstein/core`) because `extensions/node_modules` is not installed.
+4. `python3 scripts/fetch_polymarket_props.py --selftest` → 16/16 pure-Python assertions passed before `ModuleNotFoundError: No module named 'pydantic'` on system Python 3.9.6 (no virtualenv installed yet).
+
+### Reproduced Findings Register
+- **A. Public Receipt Verification (`viewer/verify.html`, `viewer/verify-landing.js`, `viewer/verify/index.html`, `vercel.json`):**
+  - **CONFIRMED:** `viewer/verify.html` hardcodes a winning `Giannis Antetokounmpo (MIL)` receipt (`POINTS OVER 31.5`, `+5.8% CLV BEAT`, `GRADED · WON`, fabricated `sha256:d8a4f108...`, and `✓ Cryptographically verified against historical ledger snapshot.`).
+  - **CONFIRMED:** `viewer/verify-landing.js` silently falls back to that hardcoded Giannis winner when no `id` is passed, when `/api/sniper/receipt/{id}` returns `404`, or on network failure.
+  - **CONFIRMED:** Missing receipt fields are replaced with fabricated positive fallbacks (`|| 24.5`, `|| 5.8`, `|| 5.0`, `|| 0.62`, `|| 0.54`, `|| 'WON'`). Legitimate `0` CLV is overwritten with `+5.8%`, and negative CLV renders as `+-2.3%`.
+  - **CONFIRMED:** `vercel.json` sets `"trailingSlash": true` while static `viewer/verify/index.html` (precommit log) collides with `/verify` rewrite to `/verify.html`.
+- **B. Published Feed Identity (`viewer/live_odds_feed.json`, `scripts/fetch_polymarket_props.py`, `viewer/feeds/slate-index.json`):**
+  - **CONFIRMED:** `viewer/live_odds_feed.json` (`updated_at: 2026-12-22T02:29:24.549328Z`) has **284 quotes**, **284 `OBSERVED`**, **0 event team-pair matches** (`284/284` mismatched — e.g. `Dalton Schultz` on `Texans vs. Eagles - Player Props` / `nfl-hou-phi-2026-12-25` joined to `game_id: 2026_13_HOU_PIT`).
+  - **CONFIRMED:** Root causes: `index_slate()` (`scripts/fetch_polymarket_props.py:380`) joins strictly on `_norm_name(player_display_name)` with no event/team/week check, and `load_slate_rows()` reads `slate_2026_w15.json` (`BLOCKED_UNTIMESTAMPED`) or historical slates.
+- **C. Qualification Inconsistency:**
+  - **CONFIRMED:** `viewer/live_odds_feed.json` has **256** `evaluation.is_qualified: true` rows, **212** of which have `expected_return < 0` (`actionable_stake > 0`: **0**).
+  - **CONFIRMED:** Conflicting definitions across codebase:
+    1. `scripts/fetch_polymarket_props.py:272` → `abs(prob_edge) >= 0.05` (undirectional, 5pp, ignores EV > 0, ignores verification status).
+    2. `src/freeze_slate.py:40,122,137` → `EDGE_HURDLE = 0.10`, directional `prob_edge >= 0.10 and ev > 0`.
+    3. `src/grade_clv.py:96,140` → `e.get("is_qualified") or (edge >= 0.10)` (trusts upstream `is_qualified: true`).
+    4. `src/services/monetization.py:74-78` → checks `is_qualified is True` and `prob_edge >= 0.10`, omits `expected_return > 0` and canonical event match, and uses signed `prob_edge` (excluding UNDER edges).
+- **D. Commercial Readiness (`config/monetization.json`, `src/services/monetization.py`, `api/main.py`):**
+  - **CONFIRMED:** `checkout_enabled: false` (frozen). `checkout_ready()` fails closed on current feed, but `readiness()` does not enforce `expected_return > 0`, canonical event identity, quarantine exclusion, or directional edge consistency.
+
+---
+
+## Phase One — Repair Public Receipt Verification (Planned)
+
+### Pre-Phase Record
+- **Objective:** Make `/verify` (`viewer/verify.html`, `viewer/verify-landing.js`) and `/r/:hash` (`viewer/r/receipt.js`) strictly fail-closed with explicit verification states (`EMPTY`, `LOADING`, `VERIFIED`, `UNVERIFIED`, `NOT_FOUND`, `INVALID`, `TAMPERED`, `INCOMPLETE`, `UNAVAILABLE`) and separate settlement states (`PENDING`, `WON`, `LOST`, `PUSH`, `VOID`, `UNKNOWN`), removing all hardcoded Giannis winner HTML and invented numeric fallbacks, adding client-side SHA-256 canonical digest recomputation, downloadable receipt JSON, and independent verification instructions.
+- **Files expected to change:** `viewer/verify.html`, `viewer/verify-landing.js`, `viewer/verify-landing.css`, `viewer/r/receipt.js`, `viewer/r/index.html`, `viewer/lib/receipt-verifier.js` (new shared deterministic verifier module), `test/verify-receipt-integrity.test.mjs` (new comprehensive acceptance tests).
+- **Dependencies:** Node `--test` (zero external npm packages required for pure-JS verifier + unit tests).
+- **Risks:** Breaking existing `test/test_cache_busters.py` or `viewer/sw.js` asset version checks if query strings aren't kept consistent.
+- **Acceptance tests:** All 10 Phase One acceptance gates in `test/verify-receipt-integrity.test.mjs` + existing 278 Node tests passing.
+- **Rollback approach:** `git revert <phase1-commit>`.
