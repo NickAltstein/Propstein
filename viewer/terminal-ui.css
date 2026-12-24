@@ -2077,3 +2077,261 @@ html[data-theme="light"] body.terminal-ui .ps-scan-value-book {
   font-family: var(--terminal-mono);
   font-size: var(--fs-1);
 }
+
+/* ==========================================================================
+   2027 INSTITUTIONAL LUXURY LAYER (Obsidian Depth, Specular Bevels, Glows)
+   Zero new colour literals outside scripts/visual/colour-guard.json.
+   ========================================================================== */
+html body.terminal-ui {
+  background:
+    radial-gradient(ellipse 85% 42% at 50% -8%, rgba(14, 165, 233, 0.12), rgba(255, 255, 255, 0) 68%),
+    radial-gradient(ellipse 55% 32% at 88% 8%, rgba(16, 185, 129, 0.1), rgba(255, 255, 255, 0) 60%),
+    linear-gradient(180deg, #0b0f19 0%, #090a0f 45%, #060910 100%) !important;
+  background-attachment: fixed !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Frosted obsidian top chrome with specular hairline */
+html body.terminal-ui .pw-terminal-chrome {
+  background: linear-gradient(180deg, #0b0f19 0%, #090a0f 100%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24), inset 0 -1px 0 rgba(255, 255, 255, 0.03) !important;
+}
+
+/* Illuminated active sport & filter pills */
+html body.terminal-ui :is(#sportSwitcher, #mobileSportSwitcher) .sport-switch-btn.active {
+  background: linear-gradient(165deg, rgba(14, 165, 233, 0.14) 0%, #141923 100%) !important;
+  border: 1px solid rgba(14, 165, 233, 0.35) !important;
+  box-shadow: 0 0 0 1px rgba(14, 165, 233, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+  color: #f4f4f5 !important;
+}
+html body.terminal-ui #mobileFilterStrip .chip-segment-group .chip-pill.active {
+  background: linear-gradient(165deg, #1c2432 0%, #141923 100%) !important;
+  border-color: rgba(14, 165, 233, 0.35) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+  color: #f4f4f5 !important;
+}
+
+/* Executive Hero Command Deck */
+html body.terminal-ui .home-edge-preview {
+  position: relative;
+  padding: 28px !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  background:
+    radial-gradient(circle at 92% 10%, rgba(14, 165, 233, 0.14), rgba(255, 255, 255, 0) 42%),
+    linear-gradient(165deg, #141923 0%, #0d111c 58%, #0b0f17 100%) !important;
+  box-shadow:
+    0 24px 48px rgba(0, 0, 0, 0.24),
+    0 4px 12px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+html body.terminal-ui #homeEdgeEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: rgba(14, 165, 233, 0.1);
+  border: 1px solid rgba(14, 165, 233, 0.25);
+  color: #38bdf8 !important;
+  font-family: var(--terminal-mono);
+  font-size: 10.5px !important;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+html body.terminal-ui #homeEdgeTitle {
+  font-size: clamp(28px, 3.6vw, 40px) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.035em !important;
+  line-height: 1.08 !important;
+  color: #f4f4f5 !important;
+  margin: 0 0 10px !important;
+}
+html body.terminal-ui #productLine {
+  font-size: 14.5px !important;
+  line-height: 1.55 !important;
+  color: #a1a1aa !important;
+  max-width: 62ch;
+}
+
+/* Tactile luxury hero CTAs */
+html body.terminal-ui #homePriceLineBtn {
+  background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(56, 189, 248, 0.13) !important;
+  border-radius: 9px !important;
+  padding: 11px 20px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em;
+  box-shadow: 0 8px 24px rgba(14, 165, 233, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+html body.terminal-ui #homePriceLineBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(14, 165, 233, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+html body.terminal-ui #homeEdgeOpenBoard {
+  background: linear-gradient(165deg, #1c2432 0%, #141923 100%) !important;
+  color: #f4f4f5 !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  border-radius: 9px !important;
+  padding: 11px 18px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), border-color 150ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+html body.terminal-ui #homeEdgeOpenBoard:hover {
+  transform: translateY(-1px);
+  border-color: rgba(14, 165, 233, 0.35) !important;
+}
+
+/* Institutional Player Cards (Depth + Specular Bevel + Hover Lift) */
+html body.terminal-ui .home-edge-card,
+html body.terminal-ui .ps-scan-card {
+  background: linear-gradient(165deg, #151c26 0%, #0f131c 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+html body.terminal-ui .home-edge-card:hover,
+html body.terminal-ui .ps-scan-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(14, 165, 233, 0.35) !important;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.24), 0 0 0 1px rgba(14, 165, 233, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Flagship Interactive Line Lab Console */
+html body.terminal-ui .pick-flow {
+  padding: 28px !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  background:
+    radial-gradient(circle at 8% 0%, rgba(14, 165, 233, 0.1), rgba(255, 255, 255, 0) 45%),
+    linear-gradient(165deg, #141923 0%, #0b0f19 100%) !important;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+html body.terminal-ui .pick-flow .pick-kicker {
+  display: inline-flex;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #10b981 !important;
+  font-family: var(--terminal-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+html body.terminal-ui .pick-flow h2 {
+  font-size: clamp(22px, 2.5vw, 28px) !important;
+  letter-spacing: -0.025em !important;
+  color: #f4f4f5 !important;
+}
+html body.terminal-ui .line-lab-shell {
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: linear-gradient(180deg, #0d111c 0%, #090a0f 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+html body.terminal-ui .line-lab-controls-grid {
+  padding: 16px;
+  border-radius: 10px;
+  background: #060910;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+html body.terminal-ui .line-lab-card {
+  padding: 16px;
+  border-radius: 10px;
+  background: linear-gradient(165deg, #141923 0%, #0d111c 100%);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+html body.terminal-ui .line-lab-card.is-scenario {
+  background:
+    radial-gradient(circle at 95% 5%, rgba(14, 165, 233, 0.12), rgba(255, 255, 255, 0) 55%),
+    linear-gradient(165deg, #141b26 0%, #0d111c 100%);
+  border-color: rgba(14, 165, 233, 0.35);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22), 0 0 0 1px rgba(14, 165, 233, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+html body.terminal-ui .line-lab-kpi {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #090d16;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+html body.terminal-ui .line-lab-dist-wrap {
+  padding: 16px;
+  border-radius: 10px;
+  background: #060910;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+html body.terminal-ui .line-lab-dist-bar {
+  height: 24px;
+  border-radius: 6px;
+  background: #0f131c;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+html body.terminal-ui .line-lab-dist-iqr {
+  background: linear-gradient(90deg, rgba(14, 165, 233, 0.25), rgba(59, 130, 246, 0.15));
+  opacity: 1;
+}
+html body.terminal-ui .line-lab-sens-table tr.is-active-line td {
+  background: rgba(14, 165, 233, 0.12);
+  color: #f4f4f5;
+}
+html body.terminal-ui .line-lab-btn {
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: linear-gradient(165deg, #1c2432 0%, #141923 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition: transform 150ms ease, border-color 150ms ease;
+}
+html body.terminal-ui .line-lab-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(14, 165, 233, 0.35);
+}
+html body.terminal-ui .line-lab-btn.is-primary {
+  background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+  border-color: rgba(56, 189, 248, 0.13);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(14, 165, 233, 0.25);
+}
+
+/* Radar & Replay Luxury Surfaces */
+html body.terminal-ui .radar-card {
+  padding: 16px;
+  border-radius: 10px;
+  background: linear-gradient(165deg, #141923 0%, #0d111c 100%);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+html body.terminal-ui .radar-badge.is-high {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.14);
+}
+html body.terminal-ui .radar-badge.is-medium {
+  background: rgba(14, 165, 233, 0.12);
+  border-color: rgba(14, 165, 233, 0.3);
+}
+html body.terminal-ui .replay-timeline li {
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: linear-gradient(165deg, #141923 0%, #0d111c 100%);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-left: 2px solid #0ea5e9;
+}
+
+@media (max-width: 768px) {
+  html body.terminal-ui .home-edge-preview,
+  html body.terminal-ui .pick-flow {
+    padding: 18px 14px !important;
+    border-radius: 12px !important;
+  }
+}
