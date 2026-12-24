@@ -106,9 +106,11 @@ app.add_middleware(
 # ---------------------------------------------------------------------------
 from api.extension_router import router as extension_api_router  # noqa: E402
 from api.ledger_router import router as ledger_api_router  # noqa: E402
+from api.mlb_routes import mlb_api_router  # noqa: E402
 
 app.include_router(extension_api_router)
 app.include_router(ledger_api_router)
+app.include_router(mlb_api_router)
 
 
 # ---------------------------------------------------------------------------

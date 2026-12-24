@@ -1,5 +1,5 @@
 // PropStein Service Worker (offline shell only; market data always fails closed)
-const CACHE_NAME = 'propstein-v308-mlb-rust-radar';
+const CACHE_NAME = 'propstein-v309-mlb-linelab-api';
 const STATIC_ASSETS = [
   '/tokens.css?v=2026_v307',
   '/index.html',
@@ -24,7 +24,7 @@ const STATIC_ASSETS = [
   '/ufc.css?v=2026_v203',
   '/js/ufc-fighter.js?v=2026_v199',
   '/js/front-page.js?v=2026_v307',
-  '/js/line-lab.js?v=2026_v307',
+  '/js/line-lab.js?v=2026_v309',
   '/js/radar-replay.js?v=2026_v308',
   '/r/receipt.css?v=2026_v282',
   '/r/receipt.js?v=2026_v282',
