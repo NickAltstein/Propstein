@@ -5,8 +5,8 @@
 | --- | --- | --- |
 | Phase 0 | Reproduce reference audit (`52edf769`) & establish baseline | IMPLEMENTED AND VERIFIED |
 | Phase 1 | Repair public receipt verification (`/verify`, `/r/:hash`) | IMPLEMENTED AND VERIFIED |
-| Phase 2 | Canonical sports data identity & quarantine | NOT STARTED |
-| Phase 3 | Single authoritative qualification service | NOT STARTED |
+| Phase 2 | Canonical sports data identity & quarantine | IMPLEMENTED AND VERIFIED |
+| Phase 3 | Single authoritative qualification service | IMPLEMENTED AND VERIFIED |
 | Phase 4 | Modular design system | NOT STARTED |
 | Phase 5 | Primary research workflow redesign | NOT STARTED |
 | Phase 6 | Interactive Line Lab | NOT STARTED |

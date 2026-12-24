@@ -74,6 +74,16 @@ if str(ROOT) not in sys.path:
 # Named slate states shared with feed_age, the props sweep and the freshness
 # check (scripts/slate_state.py owns the definitions).
 from scripts import slate_state  # noqa: E402
+from src.contracts.canonical_identity import (  # noqa: E402
+    DataHealthReport,
+    match_quote_to_slate_row,
+)
+from src.services.qualification import (  # noqa: E402
+    EDGE_HURDLE,
+    QUALIFICATION_POLICY_VERSION,
+    compute_expected_return,
+    evaluate_qualification,
+)
 
 COLLISION_LOG_PATH = DATA_DIR / "polymarket_line_collisions.json"
 COLLISION_LOG_MAX_ENTRIES = 1000
@@ -267,12 +277,40 @@ def compute_evaluation(slate_row: dict, market_id: str, line: float,
         side_odds = over_odds
     dec = side_odds / 100.0 + 1 if side_odds > 0 else 100.0 / abs(side_odds) + 1
     break_even = 1.0 / dec
-    expected_return = p_side_model * dec - 1.0
+    expected_return = compute_expected_return(
+        model_probability=p_side_model,
+        venue_type="prediction_market",
+        prediction_market_ask=p_side_market,
+    )
+    if expected_return is None:
+        expected_return = p_side_model * dec - 1.0
+    directional_edge = p_side_model - p_side_market
+
+    # Ingestion adapters publish observations; ONLY the canonical qualification
+    # service decides qualification. Polymarket single-venue quotes remain OBSERVED
+    # and therefore never qualify here.
+    decision = evaluate_qualification(
+        event_id=str(slate_row.get("game_id") or ""),
+        market_id=f"{market_id}:{best_side}:{line}",
+        model_snapshot_id=str(slate_row.get("snapshot_id") or slate_row.get("player_id") or "slate"),
+        quote_receipt_id=None,
+        verification_status="OBSERVED",
+        freshness_status="FRESH",
+        model_probability=p_side_model,
+        market_probability=p_side_market,
+        expected_return=expected_return,
+        event_matched=True,
+        edge_hurdle=EDGE_HURDLE,
+    )
     return {
-        "is_qualified": abs(prob_edge) >= 0.05,
+        "is_qualified": decision.is_qualified,
+        "decision_status": decision.decision_status,
+        "policy_version": QUALIFICATION_POLICY_VERSION,
+        "rejection_reasons": list(decision.rejection_reasons),
         "status": "OBSERVED",
         "best_side": best_side,
         "prob_edge": round(prob_edge, 4),
+        "directional_probability_edge": round(directional_edge, 4),
         "break_even_adv": round(p_side_model - break_even, 4),
         "expected_return": round(expected_return, 4),
         "actionable_stake": 0.0,
@@ -571,7 +609,9 @@ def collect_quotes(min_liquidity: float = 0.0, stats: dict | None = None) -> lis
     stats = stats if stats is not None else {}
     events = fetch_events()
     stats["events"] = len(events)
-    slate_idx = index_slate(load_slate())
+    slate_rows = load_slate()
+    health = DataHealthReport()
+    quarantined_samples: list[dict] = []
     quotes: list[dict] = []
     matched, skipped_liq, skipped_nomatch = 0, 0, 0
     # Two different failures, counted apart: a market whose outcome tokens
@@ -585,18 +625,36 @@ def collect_quotes(min_liquidity: float = 0.0, stats: dict | None = None) -> lis
     seen_tokens = set()
     for event in events:
         for market in event.get("markets", []):
+            health.fetched += 1
             parsed = parse_market(market.get("question") or "")
             if parsed is None:
                 continue  # stat out of v1 scope (TD, passing, rushing...)
+            health.parsed += 1
             outcome_ids = outcome_token_ids(market)
             if outcome_ids is None:
                 unparsed_ids.append(str(market.get("id") or "?"))
                 continue
             player, stat, _line = parsed
-            row = slate_idx.get(_norm_name(player))
+            row, quarantine = match_quote_to_slate_row(
+                player_name=player,
+                event_title=event.get("title"),
+                market_slug=market.get("slug"),
+                slate_rows=slate_rows,
+                event_start_utc=event.get("endDate") or event.get("startDate"),
+            )
             if row is None:
                 skipped_nomatch += 1
+                if quarantine is not None:
+                    health.record_quarantine(quarantine.reason)
+                    if len(quarantined_samples) < 25:
+                        quarantined_samples.append({
+                            "player": quarantine.raw_player_name,
+                            "event_title": quarantine.raw_event_title,
+                            "reason": quarantine.reason.value,
+                            "detail": quarantine.detail,
+                        })
                 continue
+            health.matched += 1
             candidates.append((market, event, row, stat, outcome_ids))
             for token_id in outcome_ids:
                 if token_id not in seen_tokens:
@@ -625,6 +683,8 @@ def collect_quotes(min_liquidity: float = 0.0, stats: dict | None = None) -> lis
     quotes, collisions = exclude_line_collisions(quotes)
     stats["collisions"] = collisions
     stats["matched"] = len(quotes)
+    stats["data_health"] = health.to_dict()
+    stats["quarantined_samples"] = quarantined_samples
     stats["counters"] = {
         "events": len(events),
         "matched": matched,

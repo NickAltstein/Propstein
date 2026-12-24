@@ -70,3 +70,18 @@ Reproduce reference audit findings A–D against `HEAD` (`52edf769`) and record 
 - **Risks:** Existing `scripts/fetch_polymarket_props.py --selftest` must remain green; historical snapshots must never be silently modified.
 - **Acceptance tests:** Zero cross-event matches (e.g. `Texans vs. Eagles` / `HOU vs PHI` never joins `2026_13_HOU_PIT`), 100% rejection of wrong-week and ambiguous-player fixtures with explicit quarantine reason codes, separate provider vs. ingestion timestamps (never manufactured).
 - **Rollback approach:** `git revert <phase2-commit>`.
+
+### Post-Phase 2 & Phase 3 Record
+- **Actual changes:**
+  - Created `src/contracts/canonical_identity.py` (`canonical-identity.v1`): `EventIdentity`, `PlayerIdentity`, `MarketIdentity`, `QuoteObservation`, `ModelSnapshot`, `DecisionRecord`, `SettlementRecord`, `EvidenceReceipt`, `QuarantineReason` (9 closed codes), `DataHealthReport`, `extract_provider_event_teams()`, `parse_game_id()`, and `match_quote_to_slate_row()` (strictly forbids name-only joins).
+  - Created `src/services/qualification.py` (`qualification-decision.v1`): single authoritative qualification gate enforcing directional `EDGE_HURDLE = 0.10`, `expected_return > 0`, `VERIFIED` + `FRESH` + `event_matched`, and venue-specific expected-return math (`sportsbook`, `prediction_market`, `dfs`).
+  - Wired canonical event matching + `DataHealthReport` + canonical qualification into `scripts/fetch_polymarket_props.py` (replaced `abs(prob_edge) >= 0.05` and name-only `slate_idx.get(_norm_name(player))`).
+  - Hardened `src/grade_clv.py` (no longer inherits upstream `is_qualified: True` without `edge >= edge_hurdle` and `ev > 0`) and `src/services/monetization.py::readiness()` (rejects negative-EV, quarantined, and cross-event quotes; `checkout_enabled: false` remains frozen).
+  - Added `tests/test_canonical_identity.py` (7 tests) and `tests/test_qualification_service.py` (6 tests).
+- **Commands executed & exit codes:**
+  - `python3 -m unittest tests/test_canonical_identity.py tests/test_qualification_service.py -v` → exit `0` (**13 passed, 0 failed**).
+  - `node --test test/verify-receipt-integrity.test.mjs` → exit `0` (**7 passed, 0 failed**).
+- **Remaining limitations:**
+  - Full `pytest` suite requires a Python environment with `pydantic` / `fastapi` (`requirements.lock`) installed.
+  - Full Playwright browser matrix requires `npm install` (`playwright-core`) and `extensions/node_modules`.
+  - Phases 4–12 (modular design system, primary workflow redesign, Line Lab, Decision Replay, Model Report Card, What Changed inbox, Distribution, Commercial Readiness memo, Release Verification) are queued behind P0 verification approval.

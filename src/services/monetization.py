@@ -14,6 +14,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from src.contracts.canonical_identity import extract_provider_event_teams, parse_game_id
+
 ROOT = Path(__file__).resolve().parents[2]
 POLICY_PATH = ROOT / "config" / "monetization.json"
 FEED_PATH = ROOT / "viewer" / "live_odds_feed.json"
@@ -70,13 +72,33 @@ def readiness(feed: dict[str, Any] | None = None, *, now: datetime | None = None
                 and _age_seconds(q.get("observed_at"), now) < max_age]
     qualified = []
     for q in verified:
+        if q.get("quarantine_reason"):
+            continue
+        # Canonical event identity check: if provider event metadata & game_id exist,
+        # team pairs MUST match (never allow cross-event quotes to open checkout).
+        ev_teams, _ = extract_provider_event_teams(
+            q.get("event_title"), q.get("source_url") or q.get("market_slug")
+        )
+        gid_parsed = parse_game_id(q.get("game_id"))
+        if ev_teams and gid_parsed and ev_teams != gid_parsed[2]:
+            continue
         evaluation = q.get("evaluation")
         if not isinstance(evaluation, dict) or evaluation.get("is_qualified") is not True:
             continue
+        raw_edge = evaluation.get("directional_probability_edge")
+        if raw_edge is None:
+            raw_edge = evaluation.get("prob_edge")
         try:
-            edge = float(evaluation.get("prob_edge"))
+            edge = float(raw_edge)
         except (TypeError, ValueError):
             continue
+        raw_ev = evaluation.get("expected_return")
+        if raw_ev is not None:
+            try:
+                if float(raw_ev) <= 0.0:
+                    continue
+            except (TypeError, ValueError):
+                continue
         if edge >= cfg["min_edge_fraction"]:
             qualified.append(q)
     checks = {

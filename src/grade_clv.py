@@ -136,9 +136,20 @@ def grade_clv_snapshots(
         for r in records:
             q = r.get("quote", {})
             e = q.get("evaluation") or {}
-            edge = e.get("prob_edge") or 0.0
-            is_qualified = e.get("is_qualified") or (edge >= edge_hurdle)
-            is_verified = (q.get("status") == "verified")
+            raw_edge = e.get("directional_probability_edge")
+            if raw_edge is None:
+                raw_edge = e.get("prob_edge")
+            try:
+                edge = float(raw_edge) if raw_edge is not None else 0.0
+            except (TypeError, ValueError):
+                edge = 0.0
+            raw_ev = e.get("expected_return")
+            try:
+                ev_ok = True if raw_ev is None else float(raw_ev) > 0.0
+            except (TypeError, ValueError):
+                ev_ok = False
+            is_qualified = (edge >= edge_hurdle) and ev_ok
+            is_verified = (str(q.get("status", "")).lower() == "verified")
 
             if is_verified and is_qualified:
                 trigger_record = r
