@@ -1,0 +1,18 @@
+[package]
+name = "propstein-mlb-engine"
+version = "0.1.0"
+edition = "2021"
+description = "Deterministic Rust quantitative baseball pricing engine for PropStein (Zero external dependencies)"
+
+[lib]
+name = "propstein_mlb_engine"
+path = "src/lib.rs"
+
+[[bin]]
+name = "mlb-engine"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

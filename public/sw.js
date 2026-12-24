@@ -1,5 +1,5 @@
 // PropStein Service Worker (offline shell only; market data always fails closed)
-const CACHE_NAME = 'propstein-v307-line-lab-2027';
+const CACHE_NAME = 'propstein-v308-mlb-rust-radar';
 const STATIC_ASSETS = [
   '/tokens.css?v=2026_v307',
   '/index.html',
@@ -7,9 +7,9 @@ const STATIC_ASSETS = [
   '/app.js',
   '/style.css?v=2026_v267',
   '/feed-status.css?v=2026_v260',
-  '/app.js?v=2026_v306',
+  '/app.js?v=2026_v308',
   '/design-system.css?v=2026_v231',
-  '/terminal-ui.css?v=2026_v307',
+  '/terminal-ui.css?v=2026_v308',
   '/js/market-status.js?v=2026_v5',
   '/js/price-state.js?v=2026_v2',
   '/js/instrument-panel.js?v=2026_v1',
@@ -25,6 +25,7 @@ const STATIC_ASSETS = [
   '/js/ufc-fighter.js?v=2026_v199',
   '/js/front-page.js?v=2026_v307',
   '/js/line-lab.js?v=2026_v307',
+  '/js/radar-replay.js?v=2026_v308',
   '/r/receipt.css?v=2026_v282',
   '/r/receipt.js?v=2026_v282',
   '/r/tailcheck.js?v=2026_v284',
@@ -44,6 +45,7 @@ const STATIC_ASSETS = [
   '/js/sports/registry.js?v=2026_v179',
   '/js/sports/nfl.js?v=2026_v181',
   '/js/sports/nba.js?v=2026_v221',
+  '/js/sports/mlb.js?v=2026_v308',
   // brand marks: PropStein lighter ice-blue logo suite
   '/propstein-header-ice.png?v=2026_v250',
   '/propstein-logo-dark.webp?v=2026_v249',

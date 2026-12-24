@@ -56,20 +56,22 @@
   <link rel="stylesheet" href="/feed-status.css?v=2026_v260">
   <link rel="stylesheet" href="/refresh-2026.css?v=2026_r19">
   <link rel="stylesheet" href="/design-system.css?v=2026_v231">
-  <link rel="stylesheet" href="/terminal-ui.css?v=2026_v307">
+  <link rel="stylesheet" href="/terminal-ui.css?v=2026_v308">
   <script src="/js/sports/registry.js?v=2026_v179" defer></script>
   <script src="/js/sports/nfl.js?v=2026_v181" defer></script>
   <script src="/js/sports/nba.js?v=2026_v221" defer></script>
+  <script src="/js/sports/mlb.js?v=2026_v308" defer></script>
   <script src="/js/quant-math.js?v=2026_v215" defer></script>
   <script src="/js/feed-status.js?v=2026_v260" defer></script>
   <script src="/js/market-status.js?v=2026_v5" defer></script>
   <script src="/js/price-state.js?v=2026_v2" defer></script>
-  <script src="/app.js?v=2026_v306" defer></script>
+  <script src="/app.js?v=2026_v308" defer></script>
   <script src="/js/instrument-panel.js?v=2026_v1" defer></script>
   <script src="/js/sports/ufc.js?v=2026_v200" defer></script>
   <script src="/js/today-schedule.js?v=2026_v276" defer></script>
   <script src="/js/front-page.js?v=2026_v307" defer></script>
   <script src="/js/line-lab.js?v=2026_v307" defer></script>
+  <script src="/js/radar-replay.js?v=2026_v308" defer></script>
   <script src="/js/refresh-2026.js?v=2026_r2" defer></script>
 </head>
 <body class="terminal-ui">
@@ -554,6 +556,7 @@
           <button type="button" class="line-lab-btn" id="labResetBtn">Reset to Published</button>
           <button type="button" class="line-lab-btn" id="labCopyBtn">Copy Summary</button>
           <button type="button" class="line-lab-btn" id="labShareBtn">Share URL</button>
+          <button type="button" class="line-lab-btn" id="openReplayBtn">Decision Replay ↗</button>
         </div>
         <div class="line-lab-saved-list" id="labSavedList" aria-label="Saved user scenarios"></div>
       </div>
@@ -925,6 +928,36 @@
       <span>More</span>
     </button>
   </nav>
+
+  <!-- PropStein Radar ("What Changed?") Dialog -->
+  <dialog class="detail-dialog radar-dialog" id="radarDialog" aria-labelledby="radarTitle">
+    <form method="dialog" class="dialog-shell">
+      <div class="dialog-sheet-handle" aria-hidden="true"></div>
+      <div class="dialog-header">
+        <div>
+          <div class="eyebrow">PropStein Radar · Context &amp; Availability Feed</div>
+          <h2 id="radarTitle">What Changed?</h2>
+        </div>
+        <button type="submit" class="icon-button" value="cancel" aria-label="Close radar">×</button>
+      </div>
+      <div class="dialog-body" id="radarFeedBody"></div>
+    </form>
+  </dialog>
+
+  <!-- Decision Replay Dialog -->
+  <dialog class="detail-dialog replay-dialog" id="replayDialog" aria-labelledby="replayTitle">
+    <form method="dialog" class="dialog-shell">
+      <div class="dialog-sheet-handle" aria-hidden="true"></div>
+      <div class="dialog-header">
+        <div>
+          <div class="eyebrow">Decision Replay · Chronological Audit</div>
+          <h2 id="replayTitle">Snapshot &amp; Gate Reconstruction</h2>
+        </div>
+        <button type="submit" class="icon-button" value="cancel" aria-label="Close replay">×</button>
+      </div>
+      <div class="dialog-body" id="replayBody"></div>
+    </form>
+  </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 </body>

@@ -2003,3 +2003,77 @@ html[data-theme="light"] body.terminal-ui .ps-scan-value-book {
   font: 500 var(--fs-1)/1.3 var(--terminal-mono);
   cursor: pointer;
 }
+
+/* ===== PropStein Radar & Decision Replay ===== */
+.radar-card {
+  padding: var(--sp-3);
+  border-radius: var(--r-2);
+  border: 1px solid var(--terminal-border);
+  background: var(--terminal-canvas);
+  margin-bottom: var(--sp-2);
+}
+.radar-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  font-family: var(--terminal-mono);
+  font-size: var(--fs-1);
+  color: var(--terminal-muted);
+}
+.radar-badge {
+  padding: 2px 6px;
+  border-radius: var(--r-1);
+  border: 1px solid var(--terminal-border);
+  font-weight: 700;
+}
+.radar-badge.is-high { border-color: var(--warn); color: var(--warn); }
+.radar-badge.is-medium { border-color: var(--terminal-cyan); color: var(--terminal-cyan); }
+.radar-title { margin: 6px 0 4px; font-size: var(--fs-4); color: var(--terminal-text); }
+.radar-detail { margin: 0 0 8px; font-size: var(--fs-2); color: var(--terminal-muted); line-height: 1.5; }
+.radar-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  font-size: var(--fs-1);
+  color: var(--terminal-muted);
+}
+.radar-empty {
+  padding: var(--sp-4);
+  border-radius: var(--r-2);
+  border: 1px solid var(--terminal-border);
+  background: var(--terminal-canvas);
+  color: var(--terminal-muted);
+  font-size: var(--fs-2);
+}
+.replay-header-meta {
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-2);
+  background: var(--terminal-canvas);
+  border: 1px solid var(--terminal-border);
+  font-size: var(--fs-2);
+  margin-bottom: var(--sp-3);
+}
+.replay-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.replay-timeline li {
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-2);
+  border-left: 2px solid var(--terminal-cyan);
+  background: var(--terminal-canvas);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: var(--fs-2);
+}
+.replay-timeline li span {
+  color: var(--terminal-muted);
+  font-family: var(--terminal-mono);
+  font-size: var(--fs-1);
+}
