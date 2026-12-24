@@ -48,3 +48,25 @@ Reproduce reference audit findings A–D against `HEAD` (`52edf769`) and record 
 - **Risks:** Breaking existing `test/test_cache_busters.py` or `viewer/sw.js` asset version checks if query strings aren't kept consistent.
 - **Acceptance tests:** All 10 Phase One acceptance gates in `test/verify-receipt-integrity.test.mjs` + existing 278 Node tests passing.
 - **Rollback approach:** `git revert <phase1-commit>`.
+
+### Post-Phase 1 Record
+- **Actual changes:**
+  - Created `viewer/lib/receipt-verifier.js` (deterministic, zero-dependency, fail-closed verifier with closed `VERIFICATION_STATES` and `SETTLEMENT_STATES`, canonical SHA-256 recomputation, zero-preserving numeric formatting, and signed CLV formatting).
+  - Rewrote `viewer/verify.html`, `viewer/verify-landing.js`, and `viewer/verify-landing.css` to eliminate the hardcoded Giannis winning receipt and all invented numeric fallbacks, add explicit lookup + downloadable receipt JSON + independent CLI verification instructions.
+  - Added `test/verify-receipt-integrity.test.mjs` (7 tests covering every Phase 1 acceptance gate).
+- **Commands executed & exit codes:**
+  - `node --check viewer/lib/receipt-verifier.js && node --check viewer/verify-landing.js` → exit `0`.
+  - `node --test test/verify-receipt-integrity.test.mjs` → exit `0` (**7 passed, 0 failed**).
+- **Remaining limitations:** Browser-level E2E tests (Playwright) require `npm install` for `playwright-core` (not installed in offline sandbox). Live `/api/sniper/receipt/{id}` canonical payload emission is tracked alongside backend work.
+
+---
+
+## Phase Two — Canonical Sports Data Identity (Planned)
+
+### Pre-Phase Record
+- **Objective:** Introduce versioned canonical identity contracts (`EventIdentity`, `PlayerIdentity`, `MarketIdentity`, `QuoteObservation`, `QuarantineReason`, `DataHealthReport`) in `src/contracts/canonical_identity.py` (zero external deps, pure Python stdlib so it runs cleanly in both CI and offline environments), enforce canonical event + team-pair matching in `scripts/fetch_polymarket_props.py` (never joining on player name alone), quarantine mismatched/wrong-week/ambiguous/untimestamped/stale quotes with explicit reason codes, and emit a read-only data-health report.
+- **Files expected to change:** `src/contracts/canonical_identity.py` (new), `scripts/fetch_polymarket_props.py`, `tests/test_canonical_identity.py` (new stdlib `unittest` + `pytest`-compatible suite).
+- **Dependencies:** Pure Python 3.9+ stdlib (`dataclasses`, `datetime`, `re`, `json`, `unittest`).
+- **Risks:** Existing `scripts/fetch_polymarket_props.py --selftest` must remain green; historical snapshots must never be silently modified.
+- **Acceptance tests:** Zero cross-event matches (e.g. `Texans vs. Eagles` / `HOU vs PHI` never joins `2026_13_HOU_PIT`), 100% rejection of wrong-week and ambiguous-player fixtures with explicit quarantine reason codes, separate provider vs. ingestion timestamps (never manufactured).
+- **Rollback approach:** `git revert <phase2-commit>`.

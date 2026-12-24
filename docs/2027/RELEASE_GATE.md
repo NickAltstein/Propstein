@@ -4,7 +4,7 @@
 | Phase | Scope | Status |
 | --- | --- | --- |
 | Phase 0 | Reproduce reference audit (`52edf769`) & establish baseline | IMPLEMENTED AND VERIFIED |
-| Phase 1 | Repair public receipt verification (`/verify`, `/r/:hash`) | NOT STARTED |
+| Phase 1 | Repair public receipt verification (`/verify`, `/r/:hash`) | IMPLEMENTED AND VERIFIED |
 | Phase 2 | Canonical sports data identity & quarantine | NOT STARTED |
 | Phase 3 | Single authoritative qualification service | NOT STARTED |
 | Phase 4 | Modular design system | NOT STARTED |
