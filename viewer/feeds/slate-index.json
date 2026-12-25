@@ -1,10 +1,10 @@
 {
   "schema_version": "slate-index.v1",
-  "generated_at": "2026-12-22T02:29:12Z",
+  "generated_at": "2026-12-25T03:15:56Z",
   "source": "scripts/autopilot.py",
   "sports": {
     "nfl": {
-      "default_slate": "2026_w15",
+      "default_slate": "2026_w16",
       "slates": {
         "2026_w1": {
           "season": 2026,
@@ -89,18 +89,34 @@
         "2026_w15": {
           "season": 2026,
           "week": 15,
-          "shortLabel": "W15 Research",
-          "state": "Model refresh blocked: untimestamped game context",
+          "shortLabel": "W15 Audit",
+          "state": "Historical audit \u00b7 Dec 17-21",
           "slate": "slate_2026_w15.json",
           "games": "games_2026_w15.json",
-          "picks": null,
+          "picks": "current_picks_2026_w15.json",
           "livePicks": null,
-          "injuries": "injuries_2026_w15.json",
+          "injuries": null,
           "odds": null,
           "snapshots": "snapshots_2026_w15.json",
+          "historical": true,
+          "modelContextStatus": "AVAILABLE",
+          "actionLocked": false
+        },
+        "2026_w16": {
+          "season": 2026,
+          "week": 16,
+          "shortLabel": "W16 Live",
+          "state": "Upcoming slate \u00b7 Dec 24-28",
+          "slate": "slate_2026_w16.json",
+          "games": "games_2026_w16.json",
+          "picks": "current_picks_2026_w16.json",
+          "livePicks": null,
+          "injuries": "injuries_2026_w16.json",
+          "odds": "live_odds_feed.json",
+          "snapshots": "snapshots_2026_w16.json",
           "historical": false,
-          "modelContextStatus": "BLOCKED_UNTIMESTAMPED",
-          "actionLocked": true
+          "modelContextStatus": "AVAILABLE",
+          "actionLocked": false
         },
         "2026_w7": {
           "season": 2026,
@@ -741,26 +757,6 @@
           "status": "ufc_status_2026-12-12.json",
           "snapshots": "ufc_snapshots_2026-12-12.json",
           "historical": true
-        }
-      }
-    },
-    "mlb": {
-      "default_slate": "2026-04-02",
-      "slates": {
-        "2026-04-02": {
-          "season": 2026,
-          "date": "2026-04-02",
-          "shortLabel": "Apr 2 Opening",
-          "state": "MLB Research Engine (Rust mlb-dist-v1.0) \u00b7 2026-04-02",
-          "slate": "mlb_slate_2026-04-02.json",
-          "games": "mlb_games_2026-04-02.json",
-          "picks": null,
-          "injuries": "mlb_injuries_2026-04-02.json",
-          "odds": null,
-          "snapshots": null,
-          "historical": false,
-          "timezone": "America/New_York",
-          "fixture": true
         }
       }
     }
