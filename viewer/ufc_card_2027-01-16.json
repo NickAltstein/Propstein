@@ -1,0 +1,967 @@
+{
+  "schema_version": "ufc-card.v1",
+  "sport": "ufc",
+  "generated_at": "2026-12-26T00:45:50Z",
+  "event_id": "600062421",
+  "event_name": "UFC Fight Night: Rodriguez vs. Garcia",
+  "date": "2027-01-16",
+  "honesty": "NO EDGE · model unbacktested vs closing lines",
+  "sources": {
+    "card": "ESPN UFC scoreboard",
+    "odds": "The Odds API (mma_mixed_martial_arts: h2h, totals; region us)"
+  },
+  "fights": [
+    {
+      "fight_id": "401936039",
+      "start": "2027-01-16T22:00Z",
+      "weight_class": "Bantamweight",
+      "sched_rounds": 3,
+      "result": null,
+      "end_round": null,
+      "went_distance": null,
+      "fighters": [
+        {
+          "id": "5369414",
+          "name": "John Garza",
+          "record": "6-2-0",
+          "flag": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+          "winner": false,
+          "age": 24,
+          "reach_in": 68.0,
+          "stance": "Orthodox",
+          "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/5369414.png"
+        },
+        {
+          "id": "5068617",
+          "name": "Toshiomi Kazama",
+          "record": "11-5-0",
+          "flag": "https://a.espncdn.com/i/teamlogos/countries/500/jpn.png",
+          "winner": false,
+          "age": 29,
+          "reach_in": 69.0,
+          "stance": "Orthodox",
+          "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/5068617.png"
+        }
+      ],
+      "model": {
+        "p": [
+          0.5614,
+          0.4386
+        ],
+        "elo": [
+          1486.8,
+          1460.9
+        ],
+        "fights": [
+          1,
+          4
+        ],
+        "adjustments": [
+          {
+            "reach": -4.0
+          },
+          {
+            "reach": 4.0,
+            "layoff": -25.0
+          }
+        ],
+        "fair_american": [
+          -128,
+          128
+        ],
+        "p_finish": 0.5069,
+        "p_over_by_line": {
+          "1.5": 0.6602,
+          "2.5": 0.5328
+        }
+      },
+      "market": null,
+      "totals": [],
+      "status": "scheduled",
+      "status_events": [],
+      "short_notice": false,
+      "void": false,
+      "edge": "NO EDGE"
+    },
+    {
+      "fight_id": "401936041",
+      "start": "2027-01-16T22:00Z",
+      "weight_class": "W Strawweight",
+      "sched_rounds": 3,
+      "result": null,
+      "end_round": null,
+      "went_distance": null,
+      "fighters": [
+        {
+          "id": "4348673",
+          "name": "Sam Hughes",
+          "record": "11-7-0",
+          "flag": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+          "winner": false,
+          "age": 34,
+          "reach_in": 64.5,
+          "stance": "Orthodox",
+          "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/4348673.png"
+        },
+        {
+          "id": "3102702",
+          "name": "Karolina Kowalkiewicz",
+          "record": "16-10-0",
+          "flag": "https://a.espncdn.com/i/teamlogos/countries/500/pol.png",
+          "winner": false,
+          "age": 41,
+          "reach_in": 64.0,
+          "stance": "Orthodox",
+          "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/3102702.png"
+        }
+      ],
+      "model": {
+        "p": [
+          0.6863,
+          0.3137
+        ],
+        "elo": [
+          1515.7,
+          1492.8
+        ],
+        "fights": [
+          12,
+          9
+        ],
+        "adjustments": [
+          {
+            "reach": 2.0,
+            "age": -24.0
+          },
+          {
+            "reach": -2.0,
+            "age": -108.0,
+            "layoff": -25.0
+          }
+        ],
+        "fair_american": [
+          -219,
+          219
+        ],
+        "p_finish": 0.3435,
+        "p_over_by_line": {
+          "1.5": 0.7697,
+          "2.5": 0.6833
+        }
+      },
+      "market": null,
+      "totals": [],
+      "status": "scheduled",
+      "status_events": [],
+      "short_notice": false,
+      "void": false,
+      "edge": "NO EDGE"
+    },
+    {
+      "fight_id": "401932035",
+      "start": "2027-01-16T22:00Z",
+      "weight_class": "Heavyweight",
+      "sched_rounds": 3,
+      "result": null,
+      "end_round": null,
+      "went_distance": null,
+      "fighters": [
+        {
+          "id": "4245094",
+          "name": "Kennedy Nzechukwu",
+          "record": "14-7-1",
+          "flag": "https://a.espncdn.com/i/teamlogos/countries/500/ngr.png",
+          "winner": false,
+          "age": 34,
+          "reach_in": 83.0,
+          "stance": "Southpaw",
+          "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/4245094.png"
+        },
+        {
+          "id": "5293987",
+          "name": "Elisha Ellison",
+          "record": "5-3-0",
+          "flag": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+          "winner": false,
+          "age": 29,
+          "reach_in": 78.0,
+          "stance": "Orthodox",
+          "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/5293987.png"
+        }
+      ],
+      "model": {
+        "p": [
+          0.6055,
+          0.3945
+        ],
+        "elo": [
+          1514.0,
+          1455.5
+        ],
+        "fights": [
+          14,
+          2
+        ],
+        "adjustments": [
+          {
+            "reach": 20.0,
+            "age": -24.0
+          },
+          {
+            "reach": -20.0
+          }
+        ],
+        "fair_american": [
+          -153,
+          153
+        ],
+        "p_finish": 0.6674,
+        "p_over_by_line": {
+          "1.5": 0.5525,
+          "2.5": 0.3847
+        }
+      },
+      "market": null,
+      "totals": [],
+      "status": "scheduled",
+      "status_events": [],
+      "short_notice": false,
+      "void": false,
+      "edge": "NO EDGE"
+    },
+    {
+      "fight_id": "401936036",
+      "start": "2027-01-16T22:00Z",
+      "weight_class": "Flyweight",
+      "sched_rounds": 3,
+      "result": null,
+      "end_round": null,
+      "went_distance": null,
+      "fighters": [
+        {
+          "id": "5099732",
+          "name": "Alden Coria",
+          "record": "13-4-0",
+          "flag": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+          "winner": false,
+          "age": 28,
+          "reach_in": 67.0,
+          "stance": "Orthodox",
+          "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/5099732.png"
+        },
+        {
+          "id": "5142304",
+          "name": "Michael Aljarouj",
+          "record": "13-4-0",
+          "flag": "https://a.espncdn.com/i/teamlogos/countries/500/fra.png",
+          "winner": false,
+          "age": 29,
+          "reach_in": 66.0,
+          "stance": "Orthodox",
+          "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/5142304.png"
+        }
+      ],
+      "model": {
+        "p": [
+          0.5862,
+          0.4138
+        ],
+        "elo": [
+          1532.5,
+          1480.0
+        ],
+        "fights": [
+          4,
+          1
+        ],
+        "adjustments": [
+          {
+            "reach": 4.0
+          },
+          {
+            "reach": -4.0
+          }
+        ],
+        "fair_american": [
+          -142,
+          142
+        ],
+        "p_finish": 0.4795,
+        "p_over_by_line": {
+          "1.5": 0.6785,
+          "2.5": 0.558
+        }
+      },
+      "market": null,
+      "totals": [],
+      "status": "scheduled",
+      "status_events": [],
+      "short_notice": false,
+      "void": false,
+      "edge": "NO EDGE"
+    },
+    {
+      "fight_id": "401936034",
+      "start": "2027-01-16T22:00Z",
+      "weight_class": "Heavyweight",
+      "sched_rounds": 3,
+      "result": null,
+      "end_round": null,
+      "went_distance": null,
+      "fighters": [
+        {
+          "id": "3887606",
+          "name": "Ryan Spann",
+          "record": "24-12-0",
+          "flag": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+          "winner": false,
+          "age": 35,
+          "reach_in": 79.0,
+          "stance": "Orthodox",
+          "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/3887606.png"
+        },
+        {
+          "id": "5080572",
+          "name": "Louie Sutherland",
+          "record": "11-6-0",
+          "flag": "https://a.espncdn.com/i/teamlogos/countries/500/eng.png",
+          "winner": false,
+          "age": 32,
+          "reach_in": 76.0,
+          "stance": "Orthodox",
+          "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/5080572.png"
+        }
+      ],
+      "model": {
+        "p": [
+          0.543,
+          0.457
+        ],
+        "elo": [
+          1502.8,
+          1460.8
+        ],
+        "fights": [
+          14,
+          4
+        ],
+        "adjustments": [
+          {
+            "reach": 12.0,
+            "age": -36.0
+          },
+          {
+            "reach": -12.0
+          }
+        ],
+        "fair_american": [
+          -119,
+          119
+        ],
+        "p_finish": 0.6695,
+        "p_over_by_line": {
+          "1.5": 0.5512,
+          "2.5": 0.3829
+        }
+      },
+      "market": null,
+      "totals": [],
+      "status": "scheduled",
+      "status_events": [],
+      "short_notice": false,
+      "void": false,
+      "edge": "NO EDGE"
+    },
+    {
+      "fight_id": "401936035",
+      "start": "2027-01-16T22:00Z",
+      "weight_class": "Middleweight",
+      "sched_rounds": 3,
+      "result": null,
+      "end_round": null,
+      "went_distance": null,
+      "fighters": [
+        {
+          "id": "4375574",
+          "name": "Gilbert Urbina",
+          "record": "8-5-0",
+          "flag": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+          "winner": false,
+          "age": 30,
+          "reach_in": 75.0,
+          "stance": "Orthodox",
+          "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/4375574.png"
+        },
+        {
+          "id": "4686237",
+          "name": "Robert Valentin",
+          "record": "13-6-0",
+          "flag": "https://a.espncdn.com/i/teamlogos/countries/500/sui.png",
+          "winner": false,
+          "age": 31,
+          "reach_in": 77.0,
+          "stance": "Orthodox",
+          "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/4686237.png"
+        }
+      ],
+      "model": {
+        "p": [
+          0.433,
+          0.567
+        ],
+        "elo": [
+          1462.6,
+          1493.5
+        ],
+        "fights": [
+          6,
+          5
+        ],
+        "adjustments": [
+          {
+            "reach": -8.0
+          },
+          {
+            "reach": 8.0
+          }
+        ],
+        "fair_american": [
+          131,
+          -131
+        ],
+        "p_finish": 0.6779,
+        "p_over_by_line": {
+          "1.5": 0.5455,
+          "2.5": 0.3751
+        }
+      },
+      "market": null,
+      "totals": [],
+      "status": "scheduled",
+      "status_events": [],
+      "short_notice": false,
+      "void": false,
+      "edge": "NO EDGE"
+    },
+    {
+      "fight_id": "401936040",
+      "start": "2027-01-16T22:00Z",
+      "weight_class": "Heavyweight",
+      "sched_rounds": 3,
+      "result": null,
+      "end_round": null,
+      "went_distance": null,
+      "fighters": [
+        {
+          "id": "5239615",
+          "name": "Steven Asplund",
+          "record": "8-2-0",
+          "flag": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+          "winner": false,
+          "age": 28,
+          "reach_in": 78.0,
+          "stance": "Orthodox",
+          "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/5239615.png"
+        },
+        {
+          "id": "4588192",
+          "name": "Gokhan Saricam",
+          "record": "12-2-0",
+          "flag": "https://a.espncdn.com/i/teamlogos/countries/500/tur.png",
+          "winner": false,
+          "age": 35,
+          "reach_in": 76.0,
+          "stance": "Orthodox",
+          "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/4588192.png"
+        }
+      ],
+      "model": {
+        "p": [
+          0.6033,
+          0.3967
+        ],
+        "elo": [
+          1543.9,
+          1523.0
+        ],
+        "fights": [
+          4,
+          1
+        ],
+        "adjustments": [
+          {
+            "reach": 8.0
+          },
+          {
+            "reach": -8.0,
+            "age": -36.0
+          }
+        ],
+        "fair_american": [
+          -152,
+          152
+        ],
+        "p_finish": 0.6156,
+        "p_over_by_line": {
+          "1.5": 0.5873,
+          "2.5": 0.4326
+        }
+      },
+      "market": null,
+      "totals": [],
+      "status": "scheduled",
+      "status_events": [],
+      "short_notice": false,
+      "void": false,
+      "edge": "NO EDGE"
+    },
+    {
+      "fight_id": "401936038",
+      "start": "2027-01-17T01:00Z",
+      "weight_class": "Lightweight",
+      "sched_rounds": 3,
+      "result": null,
+      "end_round": null,
+      "went_distance": null,
+      "fighters": [
+        {
+          "id": "5311034",
+          "name": "Magomed Zaynukov",
+          "record": "9-0-0",
+          "flag": "https://a.espncdn.com/i/teamlogos/countries/500/rus.png",
+          "winner": false,
+          "age": 31,
+          "reach_in": 68.0,
+          "stance": "Orthodox",
+          "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/5311034.png"
+        },
+        {
+          "id": "5369736",
+          "name": "Piero Guaylupo",
+          "record": "12-0-0",
+          "flag": "https://a.espncdn.com/i/teamlogos/countries/500/per.png",
+          "winner": false,
+          "age": 22,
+          "reach_in": 68.0,
+          "stance": "Switch",
+          "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/5369736.png"
+        }
+      ],
+      "model": {
+        "p": [
+          0.5271,
+          0.4729
+        ],
+        "elo": [
+          1538.8,
+          1520.0
+        ],
+        "fights": [
+          2,
+          1
+        ],
+        "adjustments": [
+          {
+            "reach": 0.0
+          },
+          {
+            "reach": 0.0
+          }
+        ],
+        "fair_american": [
+          -111,
+          111
+        ],
+        "p_finish": 0.5096,
+        "p_over_by_line": {
+          "1.5": 0.6583,
+          "2.5": 0.5302
+        }
+      },
+      "market": null,
+      "totals": [],
+      "status": "scheduled",
+      "status_events": [],
+      "short_notice": false,
+      "void": false,
+      "edge": "NO EDGE"
+    },
+    {
+      "fight_id": "401936037",
+      "start": "2027-01-17T01:00Z",
+      "weight_class": "Lightweight",
+      "sched_rounds": 3,
+      "result": null,
+      "end_round": null,
+      "went_distance": null,
+      "fighters": [
+        {
+          "id": "3026133",
+          "name": "Diego Ferreira",
+          "record": "20-7-0",
+          "flag": "https://a.espncdn.com/i/teamlogos/countries/500/bra.png",
+          "winner": false,
+          "age": 41,
+          "reach_in": 74.0,
+          "stance": "Orthodox",
+          "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/3026133.png"
+        },
+        {
+          "id": "5157668",
+          "name": "MarQuel Mederos",
+          "record": "12-1-1",
+          "flag": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+          "winner": false,
+          "age": 30,
+          "reach_in": 69.5,
+          "stance": "Orthodox",
+          "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/5157668.png"
+        }
+      ],
+      "model": {
+        "p": [
+          0.2795,
+          0.7205
+        ],
+        "elo": [
+          1495.5,
+          1588.0
+        ],
+        "fights": [
+          9,
+          6
+        ],
+        "adjustments": [
+          {
+            "reach": 18.0,
+            "age": -108.0
+          },
+          {
+            "reach": -18.0
+          }
+        ],
+        "fair_american": [
+          258,
+          -258
+        ],
+        "p_finish": 0.5514,
+        "p_over_by_line": {
+          "1.5": 0.6303,
+          "2.5": 0.4917
+        }
+      },
+      "market": null,
+      "totals": [],
+      "status": "scheduled",
+      "status_events": [],
+      "short_notice": false,
+      "void": false,
+      "edge": "NO EDGE"
+    },
+    {
+      "fight_id": "401936033",
+      "start": "2027-01-17T01:00Z",
+      "weight_class": "Welterweight",
+      "sched_rounds": 3,
+      "result": null,
+      "end_round": null,
+      "went_distance": null,
+      "fighters": [
+        {
+          "id": "3111997",
+          "name": "Geoff Neal",
+          "record": "16-8-0",
+          "flag": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+          "winner": false,
+          "age": 36,
+          "reach_in": 75.0,
+          "stance": "Southpaw",
+          "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/3111997.png"
+        },
+        {
+          "id": "2984770",
+          "name": "Chris Curtis",
+          "record": "32-13-0",
+          "flag": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+          "winner": false,
+          "age": 39,
+          "reach_in": 75.5,
+          "stance": "Orthodox",
+          "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/2984770.png"
+        }
+      ],
+      "model": {
+        "p": [
+          0.4568,
+          0.5432
+        ],
+        "elo": [
+          1478.5,
+          1540.5
+        ],
+        "fights": [
+          9,
+          12
+        ],
+        "adjustments": [
+          {
+            "reach": -2.0,
+            "age": -48.0
+          },
+          {
+            "reach": 2.0,
+            "age": -84.0
+          }
+        ],
+        "fair_american": [
+          119,
+          -119
+        ],
+        "p_finish": 0.5044,
+        "p_over_by_line": {
+          "1.5": 0.6618,
+          "2.5": 0.535
+        }
+      },
+      "market": null,
+      "totals": [],
+      "status": "scheduled",
+      "status_events": [],
+      "short_notice": false,
+      "void": false,
+      "edge": "NO EDGE"
+    },
+    {
+      "fight_id": "401934436",
+      "start": "2027-01-17T01:00Z",
+      "weight_class": "Welterweight",
+      "sched_rounds": 3,
+      "result": null,
+      "end_round": null,
+      "went_distance": null,
+      "fighters": [
+        {
+          "id": "2959422",
+          "name": "Chidi Njokuani",
+          "record": "26-12-0",
+          "flag": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+          "winner": false,
+          "age": 37,
+          "reach_in": 80.0,
+          "stance": "Orthodox",
+          "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/2959422.png"
+        },
+        {
+          "id": "4038116",
+          "name": "Ignacio Bahamondes",
+          "record": "18-7-0",
+          "flag": "https://a.espncdn.com/i/teamlogos/countries/500/chi.png",
+          "winner": false,
+          "age": 29,
+          "reach_in": 75.0,
+          "stance": "Orthodox",
+          "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/4038116.png"
+        }
+      ],
+      "model": {
+        "p": [
+          0.4109,
+          0.5891
+        ],
+        "elo": [
+          1530.7,
+          1573.3
+        ],
+        "fights": [
+          12,
+          12
+        ],
+        "adjustments": [
+          {
+            "reach": 20.0,
+            "age": -60.0
+          },
+          {
+            "reach": -20.0
+          }
+        ],
+        "fair_american": [
+          143,
+          -143
+        ],
+        "p_finish": 0.5372,
+        "p_over_by_line": {
+          "1.5": 0.6398,
+          "2.5": 0.5048
+        }
+      },
+      "market": null,
+      "totals": [],
+      "status": "scheduled",
+      "status_events": [],
+      "short_notice": false,
+      "void": false,
+      "edge": "NO EDGE"
+    },
+    {
+      "fight_id": "401934435",
+      "start": "2027-01-17T01:00Z",
+      "weight_class": "Welterweight",
+      "sched_rounds": 3,
+      "result": null,
+      "end_round": null,
+      "went_distance": null,
+      "fighters": [
+        {
+          "id": "4426312",
+          "name": "Daniel Rodriguez",
+          "record": "20-6-0",
+          "flag": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+          "winner": false,
+          "age": 39,
+          "reach_in": 74.0,
+          "stance": "Southpaw",
+          "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/4426312.png"
+        },
+        {
+          "id": "4274796",
+          "name": "Roberto Soldić",
+          "record": "22-4-0",
+          "flag": "https://a.espncdn.com/i/teamlogos/countries/500/cro.png",
+          "winner": false,
+          "age": 31,
+          "reach_in": 73.0,
+          "stance": "Southpaw",
+          "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/4274796.png"
+        }
+      ],
+      "model": {
+        "p": [
+          0.4498,
+          0.5502
+        ],
+        "elo": [
+          1564.3,
+          1523.2
+        ],
+        "fights": [
+          15,
+          1
+        ],
+        "adjustments": [
+          {
+            "reach": 4.0,
+            "age": -84.0
+          },
+          {
+            "reach": -4.0
+          }
+        ],
+        "fair_american": [
+          122,
+          -122
+        ],
+        "p_finish": 0.5036,
+        "p_over_by_line": {
+          "1.5": 0.6623,
+          "2.5": 0.5357
+        }
+      },
+      "market": null,
+      "totals": [],
+      "status": "scheduled",
+      "status_events": [],
+      "short_notice": false,
+      "void": false,
+      "edge": "NO EDGE"
+    },
+    {
+      "fight_id": "401932014",
+      "start": "2027-01-17T01:00Z",
+      "weight_class": "Featherweight",
+      "sched_rounds": 5,
+      "result": null,
+      "end_round": null,
+      "went_distance": null,
+      "fighters": [
+        {
+          "id": "3155420",
+          "name": "Yair Rodriguez",
+          "record": "21-5-0",
+          "flag": "https://a.espncdn.com/i/teamlogos/countries/500/mex.png",
+          "winner": false,
+          "age": 34,
+          "reach_in": 71.0,
+          "stance": "Orthodox",
+          "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/3155420.png"
+        },
+        {
+          "id": "3023804",
+          "name": "Steve Garcia",
+          "record": "19-6-0",
+          "flag": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png",
+          "winner": false,
+          "age": 34,
+          "reach_in": 75.0,
+          "stance": "Southpaw",
+          "headshot": "https://a.espncdn.com/i/headshots/mma/players/full/3023804.png"
+        }
+      ],
+      "model": {
+        "p": [
+          0.3098,
+          0.6902
+        ],
+        "elo": [
+          1499.5,
+          1581.6
+        ],
+        "fights": [
+          6,
+          11
+        ],
+        "adjustments": [
+          {
+            "reach": -16.0,
+            "age": -24.0,
+            "layoff": -25.0
+          },
+          {
+            "reach": 16.0,
+            "age": -24.0
+          }
+        ],
+        "fair_american": [
+          223,
+          -223
+        ],
+        "p_finish": 0.6248,
+        "p_over_by_line": {
+          "1.5": 0.7299,
+          "2.5": 0.5444,
+          "3.5": 0.4761,
+          "4.5": 0.398
+        }
+      },
+      "market": null,
+      "totals": [],
+      "status": "scheduled",
+      "status_events": [],
+      "short_notice": false,
+      "void": false,
+      "edge": "NO EDGE"
+    }
+  ],
+  "odds_meter": {
+    "skipped": "outside 48h window or --no-odds"
+  },
+  "market_as_of": null,
+  "backtest": {
+    "n": 3575,
+    "brier": 0.2431,
+    "log_loss": 0.6792,
+    "coinflip_brier": 0.25,
+    "coinflip_log_loss": 0.6931,
+    "type": "walk-forward results-only (not closing-line CLV)"
+  }
+}
