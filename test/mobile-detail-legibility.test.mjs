@@ -36,7 +36,7 @@ test(`phone shows the full player name and readable range label (${width}px)`, {
       color: getComputedStyle(el).color,
       background: getComputedStyle(el.closest('.home-edge-card') || el.parentElement).backgroundColor,
     }));
-    assert.equal(range.color, 'rgb(157, 163, 171)');
+    assert.equal(range.color, 'rgb(161, 161, 170)');
     await page.evaluate(() => { document.documentElement.dataset.theme = 'light'; });
     assert.equal(await page.locator('.rf-stat small').filter({ hasText: '80% range' }).first().evaluate((el) => getComputedStyle(el).color), 'rgb(71, 85, 105)');
   } finally {

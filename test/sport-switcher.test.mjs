@@ -92,7 +92,7 @@ test('NBA boot integration: default slate loads, renders, evaluates without thro
 
   // Switcher items derive from the registry with the active sport flagged.
   const items = JSON.parse(JSON.stringify(P.sportSwitcherItems()));
-  assert.deepEqual(items.map((i) => i.id), ['nfl', 'nba']);
+  assert.deepEqual(items.map((i) => i.id), ['nfl', 'nba', 'mlb']);
   assert.equal(items.find((i) => i.id === 'nba').active, true);
   assert.equal(items.find((i) => i.id === 'nba').label, 'NBA');
   assert.equal(items.find((i) => i.id === 'nfl').active, false);

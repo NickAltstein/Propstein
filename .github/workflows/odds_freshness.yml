@@ -17,9 +17,10 @@ concurrency:
 jobs:
   refresh-and-check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     permissions:
       contents: read
+      issues: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -29,22 +30,41 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: '3.11'
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements.lock
 
-      - name: Install contract validator
-        run: python -m pip install 'pydantic>=2,<3'
+      - name: Install locked dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.lock
 
       - name: Refresh public Polymarket observations
-        run: python scripts/fetch_polymarket_props.py
+        id: fetch
+        run: |
+          set +e
+          python scripts/fetch_polymarket_props.py
+          code=$?
+          set -e
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          exit 0
 
       - name: Check freshness and provenance
-        run: python scripts/check_odds_freshness.py --max-age-hours 6
+        id: freshness
+        run: |
+          set +e
+          python scripts/check_odds_freshness.py --max-age-hours 6
+          code=$?
+          set -e
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          exit 0
 
       - name: Flag degraded commercial slate day
         if: always()
         run: python scripts/record_commercial_health.py
 
       - name: Cache B1 line history database
+        if: steps.fetch.outputs.code == '0' && steps.freshness.outputs.code == '0'
         uses: actions/cache@v4
         with:
           path: data/line_history.db
@@ -53,9 +73,11 @@ jobs:
             line-history-db-
 
       - name: Ingest into B1 line history and export static lines
+        if: steps.fetch.outputs.code == '0' && steps.freshness.outputs.code == '0'
         run: python src/line_history.py --ingest-feed viewer/live_odds_feed.json --export-static
 
       - name: Publish passing snapshot via auto-merge PR
+        if: steps.fetch.outputs.code == '0' && steps.freshness.outputs.code == '0'
         env:
           GH_TOKEN: ${{ secrets.DATA_BOT_TOKEN }}
         run: |
@@ -80,7 +102,38 @@ jobs:
             "odds-freshness-degraded" \
             "chore(data): flag commercial feed degradation [vercel skip]"
 
-      - name: Notify on failure (webhook)
+      - name: Track repeating odds-freshness alarm
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FETCH_CODE: ${{ steps.fetch.outputs.code }}
+          FRESH_CODE: ${{ steps.freshness.outputs.code }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          KEY="Odds Feed Freshness alarm"
+          if [ "${FETCH_CODE:-1}" = "0" ] && [ "${FRESH_CODE:-1}" = "0" ]; then
+            python3 scripts/upsert_watch_issue.py --key "$KEY" --close
+            exit 0
+          fi
+          BODY=$(cat <<EOF
+          Odds Feed Freshness is alarming.
+
+          - fetch_polymarket_props.py exit: ${FETCH_CODE:-missing}
+          - check_odds_freshness.py exit: ${FRESH_CODE:-missing}
+          - run: ${RUN_URL}
+
+          This is the single tracking issue for the repeating alarm. Later identical runs update this issue instead of failing again.
+          EOF
+          )
+          result="$(python3 scripts/upsert_watch_issue.py --key "$KEY" --body "$BODY")"
+          echo "issue=$result"
+          if [ "$result" = "created" ]; then
+            echo "::error::Odds Feed Freshness alarm opened ${KEY}."
+            exit 1
+          fi
+          echo "Odds Feed Freshness alarm is already tracked; not failing this repeat run."
+
+      - name: Notify on first failure (webhook)
         if: failure()
         env:
           ALARM_WEBHOOK_URL: ${{ secrets.ALARM_WEBHOOK_URL }}

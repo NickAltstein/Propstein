@@ -284,6 +284,7 @@ export function loadApp(sandbox) {
     ['viewer/js/sports/registry.js', path.join(VIEWER, 'js', 'sports', 'registry.js')],
     ['viewer/js/sports/nfl.js', path.join(VIEWER, 'js', 'sports', 'nfl.js')],
     ['viewer/js/sports/nba.js', path.join(VIEWER, 'js', 'sports', 'nba.js')],
+    ['viewer/js/sports/mlb.js', path.join(VIEWER, 'js', 'sports', 'mlb.js')],
     ['viewer/js/quant-math.js', path.join(VIEWER, 'js', 'quant-math.js')],
     ['viewer/js/market-status.js', path.join(VIEWER, 'js', 'market-status.js')],
     ['viewer/js/price-state.js', path.join(VIEWER, 'js', 'price-state.js')],
