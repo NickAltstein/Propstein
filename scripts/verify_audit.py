@@ -144,8 +144,9 @@ def verify_close_tape_gate() -> None:
     })
     if probe.get("verified") is True or probe.get("state") == "VERIFIED":
         raise ValueError("reveal set verified without a close tape")
-    page = (ROOT / "viewer" / "verify" / "index.html").read_text(encoding="utf-8")
-    script = (ROOT / "viewer" / "verify" / "precommit.js").read_text(encoding="utf-8")
+    # Precommit UI moved off /verify so the receipt page can own that route.
+    page = (ROOT / "viewer" / "precommit" / "index.html").read_text(encoding="utf-8")
+    script = (ROOT / "viewer" / "precommit" / "precommit.js").read_text(encoding="utf-8")
     if "COMMITTED and AWAITING_CLOSE only" not in page:
         raise ValueError("precommit page no longer refuses a grade without a close tape")
     if 'found.state === "VERIFIED" && found.verified === true' not in script:

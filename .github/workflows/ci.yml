@@ -149,6 +149,8 @@ jobs:
           npm ci
           npm ci --prefix extensions --ignore-scripts
           npm ci --prefix terminal --ignore-scripts
+      - name: Build MLB Rust engine
+        run: cargo build --release --manifest-path engines/mlb-rust/Cargo.toml
       - name: make verify
         env:
           LEDGER_ADMIN_URL: postgresql://postgres:postgres@localhost:5432/postgres
@@ -207,6 +209,8 @@ jobs:
           pip install -r requirements.lock pytest pip-audit
       - name: Run pip-audit (fail on high/critical)
         run: python scripts/pip_audit_gate.py
+      - name: Build MLB Rust engine
+        run: cargo build --release --manifest-path engines/mlb-rust/Cargo.toml
       - name: Run pytest (includes tests/test_dependency_lock.py — lock/spec drift fails here)
         env:
           LEDGER_ADMIN_URL: postgresql://postgres:postgres@localhost:5432/postgres

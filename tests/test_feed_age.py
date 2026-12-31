@@ -475,3 +475,21 @@ def test_main_reads_the_last_status_file_to_hold_repeats(tmp_path, monkeypatch):
     assert json.loads(status.read_text())["sports"]["nfl"]["blocked_page"]["last_paged_at"] == stamp(NOW)
     assert feed_age.main(args + ["--now", stamp(NOW + timedelta(minutes=30))]) == 0
     assert [a for a in sent[1] if "BLOCKED SLATE" in a] == []
+    held = json.loads(status.read_text())
+    assert held["generated_at"] == stamp(NOW)
+    assert held["sports"]["nfl"]["blocked_page"]["last_paged_at"] == stamp(NOW)
+
+
+def test_status_semantic_compare_ignores_clock_counters():
+    from scripts.feed_age import status_semantically_changed
+    prior = {
+        "generated_at": "2026-12-22T16:56:40Z",
+        "sports": {"nba": {"level": "critical", "age_hours": 14.46, "quotes": 97}},
+    }
+    current = {
+        "generated_at": "2026-12-31T15:01:32Z",
+        "sports": {"nba": {"level": "critical", "age_hours": 228.54, "quotes": 97}},
+    }
+    assert status_semantically_changed(prior, current) is False
+    current["sports"]["nba"]["level"] = "ok"
+    assert status_semantically_changed(prior, current) is True

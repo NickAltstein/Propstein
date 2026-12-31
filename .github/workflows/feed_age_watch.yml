@@ -9,6 +9,10 @@ name: Feed age watch
 #                    degraded or critical. Unset means the red job is the alarm.
 # FEED_AGE_UPTIME_URL optional. GET on every run, including a healthy one.
 #                    An external monitor should page if that ping stops.
+#
+# A repeating known alarm opens or updates one tracking issue. The first
+# firing fails the job; later identical ticks stay green so GitHub does not
+# email every 30 minutes.
 
 on:
   schedule:
@@ -17,6 +21,7 @@ on:
 
 permissions:
   contents: read
+  issues: write
 
 concurrency:
   group: feed-age-watch-data
@@ -33,6 +38,7 @@ jobs:
           persist-credentials: false
 
       - name: Check feed age and open auto-merge PR if status changed
+        id: age
         env:
           ALARM_WEBHOOK_URL: ${{ secrets.ALARM_WEBHOOK_URL }}
           FEED_AGE_UPTIME_URL: ${{ secrets.FEED_AGE_UPTIME_URL }}
@@ -47,18 +53,61 @@ jobs:
           bash scripts/open_automerge_data_pr.sh \
             "feed-age-watch" \
             "chore(data): feed age status ${DAY}"
-          exit "$code"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          exit 0
 
       # The checks above read the repo. This one reads what propstein.com
       # actually serves, so a stalled deploy path (rate limit, deploy gate,
       # broken hook) alarms even while the repo feed is fresh.
       - name: Check the live site's odds feed
+        id: live
         if: always()
         env:
           ALARM_WEBHOOK_URL: ${{ secrets.ALARM_WEBHOOK_URL }}
-        run: python3 scripts/check_live_feed.py --max-age-hours 6
+        run: |
+          set +e
+          python3 scripts/check_live_feed.py --max-age-hours 6
+          code=$?
+          set -e
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          exit 0
 
-      - name: Notify on failure (webhook)
+      - name: Track repeating feed-age alarm
+        id: track
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          AGE_CODE: ${{ steps.age.outputs.code }}
+          LIVE_CODE: ${{ steps.live.outputs.code }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          KEY="Feed age watch alarm"
+          if [ "${AGE_CODE:-0}" = "0" ] && [ "${LIVE_CODE:-0}" = "0" ]; then
+            python3 scripts/upsert_watch_issue.py --key "$KEY" --close
+            echo "repeat=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          BODY=$(cat <<EOF
+          Feed age watch is alarming.
+
+          - feed_age.py exit: ${AGE_CODE:-missing}
+          - live site check exit: ${LIVE_CODE:-missing}
+          - run: ${RUN_URL}
+
+          This is the single tracking issue for the repeating alarm. Later identical runs update this issue instead of failing again.
+          EOF
+          )
+          result="$(python3 scripts/upsert_watch_issue.py --key "$KEY" --body "$BODY")"
+          echo "issue=$result"
+          if [ "$result" = "created" ]; then
+            echo "repeat=false" >> "$GITHUB_OUTPUT"
+            echo "::error::Feed age watch alarm opened ${KEY}."
+            exit 1
+          fi
+          echo "repeat=true" >> "$GITHUB_OUTPUT"
+          echo "Feed age watch alarm is already tracked; not failing this repeat run."
+
+      - name: Notify on first failure (webhook)
         if: failure()
         env:
           ALARM_WEBHOOK_URL: ${{ secrets.ALARM_WEBHOOK_URL }}

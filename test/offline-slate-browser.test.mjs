@@ -13,6 +13,10 @@ test('reopened offline slate shows cached timestamp without live quotes', { time
   if (!chrome) return t.skip('Chrome/Chromium unavailable');
   const server = http.createServer((req, res) => {
     const pathname = new URL(req.url, 'http://localhost').pathname;
+    // Pin the built-in W7 registry, same as the parity harness. The live
+    // slate-index now marks W7 historical, and historical slates are not
+    // written to the offline cache.
+    if (pathname === '/feeds/slate-index.json') return res.writeHead(404).end();
     const file = path.resolve(root, `.${pathname === '/' ? '/index.html' : pathname}`);
     if (!file.startsWith(`${root}${path.sep}`) || !fs.existsSync(file) || !fs.statSync(file).isFile()) return res.writeHead(404).end();
     const type = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml' }[path.extname(file)];
@@ -34,6 +38,9 @@ test('reopened offline slate shows cached timestamp without live quotes', { time
     assert.ok(saved.rows.length > 0);
     await page.evaluate(() => navigator.serviceWorker.ready);
     await context.setOffline(true);
+    // Service-worker fetches can still reach a local origin after
+    // context.setOffline(), so drop the server to make the origin unreachable.
+    await new Promise((resolve) => server.close(resolve));
     await page.reload({ waitUntil: 'load' });
     await page.waitForFunction(() => window.__PROP_WIRE_READY__ && document.querySelector('#offlineSlateNotice')?.hidden === false, null, { timeout: 15000 }).catch(async (error) => {
       const details = await page.evaluate(async () => ({ ready: window.__PROP_WIRE_READY__, online: navigator.onLine, notice: document.querySelector('#offlineSlateNotice')?.textContent, hidden: document.querySelector('#offlineSlateNotice')?.hidden, key: window.__PROP_WIRE_STATE__?.slateKey, cached: localStorage.getItem('propstein_last_viewed_slate_v1')?.length, cache: await caches.keys() }));

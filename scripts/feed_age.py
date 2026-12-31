@@ -534,6 +534,24 @@ def deliver(alerts: list[str], webhook: str | None, uptime: str | None,
     return warnings
 
 
+VOLATILE_STATUS_KEYS = {"generated_at", "age_hours", "blocked_hours", "decision"}
+
+
+def _without_volatile(value):
+    if isinstance(value, dict):
+        return {k: _without_volatile(v) for k, v in value.items() if k not in VOLATILE_STATUS_KEYS}
+    if isinstance(value, list):
+        return [_without_volatile(v) for v in value]
+    return value
+
+
+def status_semantically_changed(prior: dict | None, current: dict) -> bool:
+    """True when the published status changed beyond clock-driven counters."""
+    if not prior:
+        return True
+    return _without_volatile(prior) != _without_volatile(current)
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--check", action="store_true")
@@ -555,7 +573,13 @@ def main(argv=None) -> int:
     report = check(args.viewer, load_heartbeat(hb_path), now, cfg, prior_status=prior_status)
     status = {k: v for k, v in report.items() if k != "alerts"}
     if args.status_out:
-        save_json(args.status_out, status)
+        # Age counters tick every run. Rewriting them opens a new data PR even
+        # when the alarm state is unchanged, so keep the previous file unless
+        # the semantic status moved.
+        if prior_status and not status_semantically_changed(prior_status, status):
+            print("feed status unchanged except age counters; leaving status file as-is")
+        else:
+            save_json(args.status_out, status)
     for line in report["alerts"]:
         print(line)
     warnings = deliver(report["alerts"], os.environ.get("ALARM_WEBHOOK_URL", "").strip() or None,

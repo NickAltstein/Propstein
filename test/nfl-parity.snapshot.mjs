@@ -45,6 +45,9 @@ import { canonical, normalizeTokens, buildSandbox, loadApp, attachSyntheticQuote
  *  10. Detail edge consistency: the detail golden changes only where the hero,
  *      probability comparison and simulator now use the same quoted side and
  *      model distribution. Board evaluations and ledger entries remain pinned.
+ *  11. MLB sport adapter: the harness loads mlb.js in the same order as
+ *      index.html. The sport switcher shows a live MLB tab instead of the
+ *      retired "Coming soon" placeholder. NFL model outputs stay pinned.
  */
 
 process.env.TZ = 'America/New_York';
